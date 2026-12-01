@@ -276,6 +276,12 @@ export default async function MediaPostPage({ params }: Props) {
               </div>
               <div className="guest-feature-episode-summary__body">
                 {post.episodeSummary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {post.id === "moshimo-talk-20261126" && (
+                  <p>
+                    前回は「究極の二択」に挑戦。かっしーときんちゃん、それぞれの選択と理由も、あわせてお楽しみください。<br />
+                    <Link href="/media/kyukyoku-nitaku-20261112" className="guest-feature-text-link">前回の放送紹介を読む ↗</Link>
+                  </p>
+                )}
                 {post.id === "q-mndi4y_99" && (
                   <p>
                     やよいさんの2回目の出演では、ウォークキャンプと子どもたちの挑戦について伺いました。<br />
