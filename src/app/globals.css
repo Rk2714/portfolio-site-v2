@@ -2963,6 +2963,23 @@ summary:focus-visible {
   margin-bottom: 0;
 }
 
+.guest-feature-story-block {
+  padding-top: clamp(20px, 3vw, 32px);
+  border-top: 1px solid var(--guest-line);
+}
+
+.guest-feature-story-block + .guest-feature-story-block {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.guest-feature-story-block h3 {
+  margin: 0 0 14px;
+  color: var(--guest-ink);
+  font-family: var(--font-serif-jp), serif;
+  font-size: clamp(1.18rem, 1.8vw, 1.5rem);
+  line-height: 1.55;
+}
+
 .guest-feature-role {
   margin: 18px 0 0;
   color: var(--guest-coral);
@@ -3722,6 +3739,10 @@ summary:focus-visible {
 }
 
 @media (max-width: 760px) {
+  .guest-feature-page:has(.guest-feature-story-block) .guest-feature-hero h1.guest-feature-episode-title {
+    font-size: clamp(1.47rem, 7.2vw, 2.2rem);
+  }
+
   .guest-feature-shell {
     width: min(100% - 40px, 620px);
   }

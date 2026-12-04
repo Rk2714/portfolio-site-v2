@@ -275,7 +275,16 @@ export default async function MediaPostPage({ params }: Props) {
                 <p><time dateTime={post.date}>{post.date}</time>放送分。ゲストのお話と放送の見どころをご紹介します。</p>
               </div>
               <div className="guest-feature-episode-summary__body">
-                {post.episodeSummary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {post.episodeSummary.map((part) =>
+                  typeof part === "string" ? (
+                    <p key={part}>{part}</p>
+                  ) : (
+                    <section key={part.heading} className="guest-feature-story-block">
+                      <h3>{part.heading}</h3>
+                      {part.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    </section>
+                  )
+                )}
                 {post.id === "moshimo-talk-20261126" && (
                   <p>
                     前回は「究極の二択」に挑戦。かっしーときんちゃん、それぞれの選択と理由も、あわせてお楽しみください。<br />
