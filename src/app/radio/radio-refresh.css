@@ -98,6 +98,12 @@
   .radio-refresh .radio-hero__lead { font-size: .88rem; }
   .radio-refresh .radio-hero__actions { gap: 12px; }
   .radio-refresh .radio-hero__onair { min-width: 120px; padding: 10px 13px; }
+  .radio-refresh img[src$="/gaku-tar-asia-20261210-trio.jpg"] ~ .radio-hero__onair {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 10px;
+  }
   .radio-refresh .radio-hero__onair strong { font-size: 1.05rem; }
   .radio-refresh .radio-section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
   .radio-refresh .radio-latest, .radio-refresh .radio-archive { padding-block: 52px 60px; }

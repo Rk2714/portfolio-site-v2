@@ -107,7 +107,7 @@ export const mediaPosts: MediaPost[] = [
     "title": "FM21｜いえろーかっし～｜「1試合に1点」ガクくん、タイのピッチへ",
     "excerpt": "「みんなが連動して動くところ」。チームの強みをそう話す小学5年生のガクくん。福井の合宿でできた友達、初めての海外遠征で決めたいゴール、いつかスペインでプレーする夢を、ラジオで聞きました。",
     "youtubeUrl": "https://www.youtube.com/embed/uvCdyUuN4-o",
-    "thumbnail": "/images/radio/gaku-tar-asia-20261210-portrait.jpg",
+    "thumbnail": "/images/radio/gaku-tar-asia-20261210-trio.jpg",
     "programLabel": "FM21｜いえろーかっし～",
     "episodeTitle": "「1試合に1点」\nガクくん、タイのピッチへ",
     "episodeSummary": [
