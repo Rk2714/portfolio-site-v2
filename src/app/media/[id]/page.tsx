@@ -209,8 +209,20 @@ export default async function MediaPostPage({ params }: Props) {
               <div className="guest-feature-hero__actions">
                 {watchUrl && (
                   <a href={watchUrl} target="_blank" rel="noopener noreferrer" className="guest-feature-button">
-                    <Play size={15} fill="currentColor" aria-hidden="true" />
-                    この回を聴く
+                    {post.id === "gaku-tar-asia-20261210" ? (
+                      <>
+                        <svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true" focusable="false">
+                          <rect width="24" height="17" rx="4" fill="#ff0033" />
+                          <path d="M10 4.5v8l7-4z" fill="white" />
+                        </svg>
+                        YouTubeでラジオを視聴
+                      </>
+                    ) : (
+                      <>
+                        <Play size={15} fill="currentColor" aria-hidden="true" />
+                        この回を聴く
+                      </>
+                    )}
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 )}
