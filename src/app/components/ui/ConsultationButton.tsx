@@ -9,7 +9,7 @@ export default function ConsultationButton({ position }: { position: string }) {
       eventName="contact_cta_click"
       eventParams={{ page_type: "home", position, cta_target: "line_initial_consultation" }}
     >
-      初回相談を申し込む（60分・5,000円）<ArrowUpRight size={17} aria-hidden="true" />
+      LINEで初回相談を申し込む（60分・5,000円）<ArrowUpRight size={17} aria-hidden="true" />
     </Button>
   );
 }

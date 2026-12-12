@@ -14,7 +14,7 @@ export default function TrainingOverview() {
     <div className="training-preview__prices">
       <p className="training-kicker">スタート記念価格 / 1組・税込</p>
       {TRAINING_OFFERS.map(offer => <div key={offer.id}><span>{offer.name}・{offer.minutes}分</span><strong>{offer.price.toLocaleString("ja-JP")}<small>円</small></strong></div>)}
-      <p className="training-small">2〜5名は同一料金。6名以上・クリエイティブ分野は個別見積。訪問交通費等は別途ご案内します。</p>
+      <p className="training-small">2〜5名は同一料金。6名以上はお問い合わせください。訪問交通費等は別途ご案内します。</p>
     </div>
   </section>;
 }

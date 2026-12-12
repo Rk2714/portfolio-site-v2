@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
@@ -14,7 +14,7 @@ import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
 import StatCounter from "./components/ui/StatCounter";
 import StickyCta from "./components/ui/StickyCta";
-import ToolMarquee from "./components/ui/ToolMarquee";
+import ToolList from "./components/ui/ToolList";
 import { BeforeAfterChart, ConcernIllustration, ProcessDiagram } from "./components/ui/Visuals";
 import { careerTimeline, siteContacts, siteProfile } from "../lib/site-data";
 import { SITE_URL } from "../lib/site-config";
@@ -24,9 +24,8 @@ import profilePhoto from "../../public/images/headshot.webp";
 import "./homepage-refresh.css";
 
 const title = "沖縄のAI導入・業務改善｜Yazirusi";
-const description = "沖縄の小さな事業所向けに、記録・請求・集計などの事務をAIと今ある道具で改善します。初回AI活用相談は60分5,000円（税込）、次の一手をまとめた方針メモ付き。";
+const description = "現場は頑張っているのに事務が追いつかない。沖縄の小さな事業所向けに、記録・請求・集計などの事務をAIと今ある道具で改善します。初回AI活用相談は60分5,000円（税込）、次の一手をまとめた方針メモ付き。";
 const firstSession = supportProduct("consultation", 1);
-const practiceSession = supportProduct("practice", 1);
 const yen = (amount: number) => `${amount.toLocaleString("ja-JP")}円`;
 
 export const metadata: Metadata = {
@@ -102,7 +101,7 @@ const structuredData = {
         {
           "@type": "Offer",
           priceCurrency: "JPY",
-          price: practiceSession.price,
+          price: supportProduct("practice", 1).price,
           url: `${SITE_URL}/pricing`,
           itemOffered: { "@type": "Service", name: "実践・開発サポート", description: "90分の実践・開発サポート。10,000円（税込）。" },
         },
@@ -111,7 +110,7 @@ const structuredData = {
           priceCurrency: "JPY",
           price: 100000,
           url: `${SITE_URL}/#pricing`,
-          itemOffered: { "@type": "Service", name: "法人伴走", description: "2時間×月4回、月10万円（税抜／税込110,000円）。現場またはオンライン。まず1か月から。" },
+          itemOffered: { "@type": "Service", name: "法人伴走", description: "週1回2時間×月4回、月10万円（税抜／税込110,000円）。現場またはオンライン。まず1か月から。" },
         },
       ],
     },
@@ -151,7 +150,7 @@ const reasons = [
 const questions = [
   ["何を相談するか、まだまとまっていなくても大丈夫ですか？", "普段の仕事で気になっていることをお聞かせください。困りごとを一つ選び、次の一手を方針メモにまとめます。"],
   ["初回相談の後に必ず申し込む必要がありますか？", "初回相談だけで終了できます。方針メモを持ち帰って、事業所内でご検討いただけます。"],
-  ["無料相談はありますか？", "通常の初回AI活用相談は60分5,000円（税込）です。講義やキャンペーンなどの特別オファーがあるときは、その都度ご案内します。"],
+  ["無料相談はありますか？", "通常はありません。初回AI活用相談は60分5,000円（税込）です。講義やキャンペーンなどの特別オファーがあるときに限り、その都度ご案内します。"],
   ["医療・介護の事業所でも頼めますか？", "はい。病院や訪問看護、介護、オンライン診療の現場経験を活かして対応します。建設、農場、サウナなどの対応事例もあります。"],
   ["個人情報はどのように取り扱いますか？", "原則として個人情報は扱いません。業務で扱う必要がある場合は、契約・アクセス権限・保存場所を先に確認してから進めます。"],
 ];
@@ -170,8 +169,8 @@ export default function Home() {
           <section className="refresh-hero refresh-shell" id="home-hero" aria-labelledby="home-title">
             <div>
               <p className="refresh-badge" data-hero-item>沖縄｜AI導入・業務改善コンサルタント</p>
-              <h1 id="home-title"><span data-hero-line>小さな事業所の事務を、</span><span data-hero-line>AIで一緒に減らす。</span></h1>
-              <p className="refresh-hero__intro" data-hero-item>記録・請求・集計。毎日の事務で手が止まる所を一つ選んで、60分で整理します。看護師として現場で働いてきた金城が、今のやり方を活かしながら、手間を減らせる所を一緒に考えます。</p>
+              <h1 id="home-title"><span data-hero-line>現場は頑張っているのに、</span><span data-hero-line>事務が追いつかない。</span></h1>
+              <p className="refresh-hero__intro" data-hero-item>うまく回っていないと分かっているのに、どこから手をつければいいか分からない。そんな現場の事務を、記録・請求・集計から一つ選んで、60分で整理します。看護師として現場で働いてきた金城が、今のやり方を活かしながら、手間を減らせる所を一緒に考えます。</p>
               <div data-hero-item>
                 <div className="refresh-actions">
                   <ConsultationButton position="home_hero" />
@@ -190,8 +189,6 @@ export default function Home() {
             </div>
           </section>
 
-          <ToolMarquee />
-
           <section className="refresh-section" aria-labelledby="concerns-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="concerns-title">よくある相談のきっかけ</SectionHeading>
@@ -205,6 +202,8 @@ export default function Home() {
               </div>
             </div>
           </section>
+
+          <ToolList />
 
           <section id="process" className="refresh-section refresh-tint" aria-labelledby="process-title">
             <div className="refresh-shell" data-reveal>
@@ -230,16 +229,11 @@ export default function Home() {
           <section id="pricing" className="refresh-section" aria-labelledby="pricing-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="pricing-title">サービスと料金</SectionHeading>
-              <div className="refresh-grid refresh-grid--four">
+              <div className="refresh-grid refresh-grid--two">
                 <PriceCard title="初回AI活用相談" price={yen(firstSession.price)} terms={`${firstSession.minutes}分／税込`}>
                   <p>困りごとを一つ選び、改善の方向と次の一手を方針メモにまとめます。</p>
                 </PriceCard>
-                <PriceCard id="personal" title="実践・開発サポート" price={yen(practiceSession.price)} terms={`${practiceSession.minutes}分／税込`}>
-                  <p>画面を共有して、操作・設定・試作を一緒に進めます。</p>
-                  <p>4回パックは{supportProduct("practice", 4).discountPercent}％引き、8回パックは{supportProduct("practice", 8).discountPercent}％引き。担当者1名の実践用です。チーム全体への定着は法人伴走で支援します。</p>
-                  <Link href="/pricing#price-overview">回数パックの料金を見る</Link>
-                </PriceCard>
-                <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜／税込110,000円・2時間×月4回" featured>
+                <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜（税込110,000円）・週1回2時間×月4回" featured>
                   <p>現場またはオンラインで、チームの業務改善と定着を支援します。まず1か月から。</p>
                   <ul className="refresh-price__styles">
                     <li>現場で伴走するスタイル</li>
@@ -247,12 +241,11 @@ export default function Home() {
                     <li>セッション・セミナースタイル</li>
                   </ul>
                   <p>月末レポート付き。回と回の間もLINEで相談できます。現場での時間内の設定・開発は料金に含み、持ち帰り作業は別途お見積もりします。</p>
-                </PriceCard>
-                <PriceCard title="AI・PC研修" price="27,500円〜" terms="2名から／税込">
-                  <p>90分 27,500円／120分 44,000円。業務と参加者に合わせた内容で行います。</p>
-                  <Link href="/training">研修の詳細を見る</Link>
+                  <p>請求書払い・見積書の発行に対応</p>
+                  <Button href={siteContacts.lineOfficial} variant="secondary" style={{ whiteSpace: "nowrap" }} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></Button>
                 </PriceCard>
               </div>
+              <p className="refresh-section__note">実践・開発サポート（90分・10,000円・税込）とAI・PC研修（2〜5名・1回あたり、90分27,500円／120分44,000円・税込）の詳細は<Link href="/pricing">料金ページ</Link>をご覧ください。</p>
               <p className="refresh-section__note">アプリ開発・納品は、要件を確認して個別にお見積もりします。</p>
               <p className="refresh-section__note">お支払いは事前振込です。法人は請求書払い（銀行振込）・Stripe決済に対応します。支払い方法は申込時にご案内します。</p>
             </div>

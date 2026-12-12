@@ -69,7 +69,7 @@ export default function TrainingPage() {
 
       <section id="training-plans" className="training-section training-plans home-shell" aria-labelledby="training-plans-title">
         <p className="training-kicker">スタート記念価格 / 1組あたり・税込</p><h2 id="training-plans-title">2名でも、5名でも。<br />同じ料金で学べます。</h2>
-        <p>6名以上は人数と内容に応じてお見積りします。オンライン・訪問のどちらもご相談いただけます。</p>
+        <p>6名以上はお問い合わせください。人数と内容に応じて、相場に合わせてお見積りします。オンライン・訪問のどちらもご相談いただけます。</p>
         <div className="training-cards">{TRAINING_OFFERS.map(offer => <article id={offer.id} key={offer.id}>
           <p className="training-kicker">{offer.minutes}分 / 2〜5名</p><h3>{offer.name}</h3><p>{offer.description}</p>
           <p className="training-price"><strong>{offer.price.toLocaleString("ja-JP")}</strong><span>円（税込・1組）</span></p>

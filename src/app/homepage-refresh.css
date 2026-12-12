@@ -106,6 +106,18 @@
   font-size: .78rem;
 }
 
+.refresh-chip--favorite {
+  border-color: var(--refresh-green);
+  border-width: 2px;
+  font-weight: 700;
+}
+
+.refresh-tools-list__lead { color: var(--refresh-muted); margin-bottom: 18px; }
+.refresh-tools-list { display: grid; gap: 16px; }
+.refresh-tools-list__label { font-size: .8rem; font-weight: 700; margin-bottom: 8px; }
+.refresh-tools-list ul { display: flex; flex-wrap: wrap; gap: 7px; }
+.refresh-tools-list__note { margin-top: 16px; color: var(--refresh-muted); font-size: .85rem; }
+
 .refresh-tools { background: var(--refresh-green); color: #fff; }
 .refresh-tools__inner { display: flex; align-items: center; gap: 18px; min-height: 50px; font-size: .8rem; }
 .refresh-tools h2 { flex: none; font-weight: 700; }

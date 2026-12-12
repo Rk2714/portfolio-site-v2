@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     locale: "ja_JP",
     siteName: "Yazirusi",
     title: "沖縄のAI導入・業務改善｜Yazirusi",
-    description: "沖縄の小さな事業所の事務を、AIで一緒に減らします。",
+    description: "現場は頑張っているのに、事務が追いつかない。沖縄の小さな事業所の事務をAIと今ある道具で改善します。",
     images: [{ url: "/images/og-yazirusi.jpg", width: 1200, height: 630, alt: "Yazirusi代表 金城竜弥" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "沖縄のAI導入・業務改善｜Yazirusi",
-    description: "沖縄の小さな事業所の事務を、AIで一緒に減らします。",
+    description: "現場は頑張っているのに、事務が追いつかない。沖縄の小さな事業所の事務をAIと今ある道具で改善します。",
     images: ["/images/og-yazirusi.jpg"],
   },
   icons: {
