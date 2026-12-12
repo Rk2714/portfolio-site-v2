@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/noto-sans-jp";
-import "@fontsource-variable/noto-serif-jp";
+// Noto Serif JP: only the latin subset is loaded site-wide (brand / footer
+// wordmark, see site-refresh.css). Pages with Japanese serif headings
+// (radio, media) import the full package themselves, so other pages do not
+// pay for its ~98KB of @font-face CSS.
 import "./globals.css";
 import "./site-refresh.css";
 import AnalyticsProvider from "./components/AnalyticsProvider";

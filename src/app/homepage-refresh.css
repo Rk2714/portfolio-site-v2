@@ -54,6 +54,12 @@
   overflow-wrap: anywhere;
 }
 .refresh-hero h1 span { display: block; }
+/* Hero entrance in CSS (was GSAP): starts at first paint, no JS needed.
+   Disabled under prefers-reduced-motion by the block at the end of file. */
+@keyframes refresh-hero-in { from { opacity: 0; transform: translateY(8px); } }
+[data-hero-line] { animation: refresh-hero-in 420ms ease-out both; }
+[data-hero-line]:nth-child(2) { animation-delay: 80ms; }
+[data-hero-item] { animation: refresh-hero-in 420ms ease-out 120ms both; }
 .refresh-hero__intro { max-width: 48ch; color: var(--refresh-muted); }
 .refresh-hero__photo {
   align-self: stretch;
@@ -169,7 +175,11 @@
 .refresh-faq { border: 1px solid var(--refresh-border); border-radius: 12px; background: #fff; }
 .refresh-faq button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; text-align: left; padding: 14px 18px; font-weight: 700; }
 .refresh-faq button span { color: var(--refresh-green); flex: none; }
-.refresh-faq__answer { overflow: hidden; }
+.refresh-faq__icon { display: inline-flex; transition: transform 250ms ease-out; }
+.refresh-faq__icon[data-open="true"] { transform: rotate(45deg); }
+.refresh-faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms ease-out; }
+.refresh-faq__panel[data-open="true"] { grid-template-rows: 1fr; }
+.refresh-faq__answer { overflow: hidden; min-height: 0; }
 .refresh-faq__answer p { padding: 0 18px 16px; color: var(--refresh-muted); }
 .refresh-booking { border-top: 1px solid var(--refresh-border); }
 .refresh-step { display: block; margin-bottom: 6px; color: var(--refresh-green); font-size: .74rem; font-weight: 750; }

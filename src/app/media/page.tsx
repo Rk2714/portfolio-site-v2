@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navigation from "../components/Navigation";
+import "@fontsource-variable/noto-serif-jp"; // Japanese serif headings on this page
 import Footer from "../components/Footer";
 import TrackedLink from "../components/TrackedLink";
 import MediaCategoryFilter from "./MediaCategoryFilter";

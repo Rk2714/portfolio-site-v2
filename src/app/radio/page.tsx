@@ -17,6 +17,7 @@ import Footer from "../components/Footer";
 import TrackedLink from "../components/TrackedLink";
 import { getAllMediaFromCMS, getSafeYouTubeEmbedUrl, type MediaPost } from "../../lib/media-data";
 import "./radio-refresh.css";
+import "@fontsource-variable/noto-serif-jp"; // Japanese serif headings on this page
 import { SITE_URL } from "../../lib/site-config";
 
 export const metadata: Metadata = {

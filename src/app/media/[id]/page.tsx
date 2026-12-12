@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "@fontsource-variable/noto-serif-jp"; // Japanese serif headings on this page
 import { notFound } from "next/navigation";
 import {
   ArrowUpRight,
