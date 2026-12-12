@@ -106,6 +106,13 @@ const structuredData = {
           url: `${SITE_URL}/pricing`,
           itemOffered: { "@type": "Service", name: "実践・開発サポート", description: "90分の実践・開発サポート。10,000円（税込）。" },
         },
+        {
+          "@type": "Offer",
+          priceCurrency: "JPY",
+          price: 100000,
+          url: `${SITE_URL}/#pricing`,
+          itemOffered: { "@type": "Service", name: "法人伴走", description: "2時間×月4回、月10万円（税抜／税込110,000円）。現場またはオンライン。まず1か月から。" },
+        },
       ],
     },
   ],
@@ -130,11 +137,11 @@ const stats = [
   { title: "プレゼン資料作成", before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", afterPercent: 13, detail: "ひな形を使い、確認と修正まで。" },
 ];
 const cases = [
-  { industry: "歯科医院", problem: "院長・スタッフが日々の業務でAIをどう使うか。", work: "院長・スタッフのAI活用を支援。", outcome: "取り組む業務に合わせてAIの使い方を整理。" },
-  { industry: "介護施設", problem: "職員が日々の記録にかける手間。", work: "職員への実践指導。", outcome: "記録のどこに手間がかかるかを整理。" },
-  { industry: "建設会社", problem: "業務の見直しとスタッフの育成。", work: "現場の業務改善とスタッフ育成を支援。", outcome: "業務の見直しをスタッフ育成と並行して進行。" },
-  { industry: "農場", problem: "入出庫と在庫を把握したい。", work: "在庫管理アプリを構築。", outcome: "入出庫をアプリで確認できる形に。" },
-  { industry: "サウナ", problem: "受付から精算までの流れを整えたい。", work: "受付・会計システムを構築。", outcome: "受付から精算までを扱える仕組みに。" },
+  { industry: "歯科医院", problem: "院長・スタッフが日々の業務でAIをどう使うか。", outcome: "取り組む業務に合わせてAIの使い方を整理。" },
+  { industry: "介護施設", problem: "職員が日々の記録にかける手間。", outcome: "記録のどこに手間がかかるかを整理。" },
+  { industry: "建設会社", problem: "業務の見直しとスタッフの育成。", outcome: "業務の見直しをスタッフ育成と並行して進行。" },
+  { industry: "農場", problem: "入出庫と在庫を把握したい。", outcome: "入出庫をアプリで確認できる形に。" },
+  { industry: "サウナ", problem: "受付から精算までの流れを整えたい。", outcome: "受付から精算までを扱える仕組みに。" },
 ];
 const reasons = [
   ["現場と人に合わせる", "看護師として約15年の現場経験とオンライン診療の運営経験があります。国家資格キャリアコンサルタントとして、担当者ごとの経験や役割に合わせ、続けられる手順を一緒に考えます。"],
@@ -233,8 +240,13 @@ export default function Home() {
                   <Link href="/pricing#price-overview">回数パックの料金を見る</Link>
                 </PriceCard>
                 <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜／税込110,000円・2時間×月4回" featured>
-                  <p>訪問またはオンラインで、チームの業務改善と定着を支援します。まず1か月から。</p>
-                  <p>月末レポート付き。回と回の間もLINEで相談できます。訪問時間内の設定・開発は料金に含み、持ち帰り作業は別途お見積もりします。</p>
+                  <p>現場またはオンラインで、チームの業務改善と定着を支援します。まず1か月から。</p>
+                  <ul className="refresh-price__styles">
+                    <li>現場で伴走するスタイル</li>
+                    <li>現場スタッフの底上げスタイル</li>
+                    <li>セッション・セミナースタイル</li>
+                  </ul>
+                  <p>月末レポート付き。回と回の間もLINEで相談できます。現場での時間内の設定・開発は料金に含み、持ち帰り作業は別途お見積もりします。</p>
                 </PriceCard>
                 <PriceCard title="AI・PC研修" price="27,500円〜" terms="2名から／税込">
                   <p>90分 27,500円／120分 44,000円。業務と参加者に合わせた内容で行います。</p>
@@ -242,6 +254,7 @@ export default function Home() {
                 </PriceCard>
               </div>
               <p className="refresh-section__note">アプリ開発・納品は、要件を確認して個別にお見積もりします。</p>
+              <p className="refresh-section__note">お支払いは事前振込です。法人は請求書払い（銀行振込）・Stripe決済に対応します。支払い方法は申込時にご案内します。</p>
             </div>
           </section>
 

@@ -279,7 +279,7 @@ export const hosts: Record<string, Host> = {
   },
   kinjo: {
     name: "金城竜弥",
-    role: "医療・介護現場の業務改善パートナー / Yazirusi 代表",
+    role: "代表／AI導入・業務改善コンサルタント",
     links: [{ label: "Instagram", url: siteContacts.instagram }],
   },
   kinchan: {

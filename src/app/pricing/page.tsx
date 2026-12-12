@@ -75,6 +75,7 @@ export default function PricingPage() {
             <tbody>{SUPPORT_PRODUCTS.filter(p => p.service === service).map(p => <tr key={p.id}><th scope="row">{p.pack}回</th><td>{p.price.toLocaleString("ja-JP")}円</td><td>{p.expiryMonths}か月</td></tr>)}</tbody>
           </table>)}
         </div>
+        <p className="pr-payment-note">お支払いは事前振込です。法人は請求書払い（銀行振込）・Stripe決済に対応します。支払い方法は申込時にご案内します。</p>
         <a className="pr-text-link" href="#plans">内容を比べてプランを選ぶ <ArrowDown size={17} aria-hidden="true" /></a>
       </section>
 
