@@ -164,6 +164,7 @@
 .refresh-price__styles { list-style: none; margin: 12px 0 0; padding: 0; font-size: .85rem; line-height: 1.8; }
 .refresh-price__styles li::before { content: "・"; }
 .refresh-price a { display: inline-block; font-size: .83rem; margin-top: 12px; }
+.refresh-price a.refresh-button { display: inline-flex; margin-top: 12px; }
 .refresh-section__note { color: var(--refresh-muted); margin-top: 18px; font-size: .88rem; }
 .refresh-stat__number { font-variant-numeric: tabular-nums; }
 .refresh-cases-title { margin-block: 32px 12px; }

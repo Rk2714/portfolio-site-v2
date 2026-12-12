@@ -242,7 +242,7 @@ export default function Home() {
                   </ul>
                   <p>月末レポート付き。回と回の間もLINEで相談できます。現場での時間内の設定・開発は料金に含み、持ち帰り作業は別途お見積もりします。</p>
                   <p>請求書払い・見積書の発行に対応</p>
-                  <Button href={siteContacts.lineOfficial} variant="secondary" style={{ whiteSpace: "nowrap" }} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></Button>
+                  <Button href={siteContacts.lineOfficial} variant="secondary" eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></Button>
                 </PriceCard>
               </div>
               <p className="refresh-section__note">実践・開発サポート（90分・10,000円・税込）とAI・PC研修（2〜5名・1回あたり、90分27,500円／120分44,000円・税込）の詳細は<Link href="/pricing">料金ページ</Link>をご覧ください。</p>
