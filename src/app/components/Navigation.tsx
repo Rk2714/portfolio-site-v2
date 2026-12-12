@@ -76,7 +76,7 @@ export default function Navigation() {
               {item.label}
             </Link>
           ))}
-          <Link href="/#contact" className="site-nav__cta">
+          <Link href="/consultation" className="site-nav__cta">
             初回相談（60分・5,000円）
           </Link>
         </nav>
@@ -112,7 +112,7 @@ export default function Navigation() {
             </Link>
           ))}
           <Link
-            href="/#contact"
+            href="/consultation"
             className="site-mobile-nav__cta"
             onClick={() => setIsOpen(false)}
           >

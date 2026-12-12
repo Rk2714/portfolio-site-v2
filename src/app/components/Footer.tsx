@@ -16,7 +16,8 @@ export default function Footer() {
           <Link href="/pricing">料金・支援内容</Link>
           <Link href="/training">AI・PC研修（2名から）</Link>
           <Link href="/radio">ラジオ番組</Link>
-          <Link href="/#contact">初回相談（60分・5,000円）</Link>
+          <Link href="/consultation">初回相談（60分・5,000円）</Link>
+          <Link href="/line">LINEでの申し込み方</Link>
           <a href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">購入済みの方：LINEで日程を相談</a>
         </nav>
         <p className="site-footer__copyright">

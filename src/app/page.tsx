@@ -334,6 +334,7 @@ export default function Home() {
                 <ConsultationButton position="home_booking" />
                 <BusinessInquiry />
               </div>
+              <p className="refresh-section__note">初回相談の内容や60分の流れは<Link href="/consultation">初回AI活用相談のページ</Link>、LINEでの申し込み方は<Link href="/line">LINE案内のページ</Link>をご覧ください。</p>
             </div>
           </section>
         </main>

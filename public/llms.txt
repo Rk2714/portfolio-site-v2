@@ -52,6 +52,8 @@
 ## 主要ページ
 
 - [ホーム](https://yazirusi.com/): サービス概要、料金、事例、プロフィール、FAQ、申し込みの流れ
+- [初回AI活用相談](https://yazirusi.com/consultation): 60分・5,000円（税込）の相談内容、60分の流れ、申し込みの流れ、よくある質問
+- [LINEでの申し込み方](https://yazirusi.com/line): 公式LINEでの申し込み方法、登録後の流れ
 - [料金・支援内容](https://yazirusi.com/pricing): 相談・実践サポートの料金
 - [AI・PC研修](https://yazirusi.com/training): 2名からの研修内容と料金
 - [メディア](https://yazirusi.com/media): ラジオ出演などの活動記録
