@@ -70,7 +70,7 @@ const structuredData = {
       url: SITE_URL,
       image: `${SITE_URL}/images/headshot.webp`,
       jobTitle: siteProfile.title,
-      description: "看護師として約15年の現場経験を持ち、沖縄の小さな事業所のAI導入と業務改善を支援するYazirusi代表。",
+      description: "沖縄の小さな事業所のAI導入と業務改善を支援するYazirusi代表。看護師として約15年の現場経験と、国家資格キャリアコンサルタントとして人の定着を支えてきた経験を土台に、AIを現場の仕事に落とし込みます。",
       worksFor: { "@id": `${SITE_URL}/#service` },
       knowsAbout: ["AI導入", "業務改善", "記録・請求・集計の事務改善", "医療・介護現場の運用"],
       hasCredential: [
@@ -177,7 +177,7 @@ export default function Home() {
                   <Button href="#process" variant="secondary">料金と進め方を見る<ArrowDown size={16} aria-hidden="true" /></Button>
                 </div>
                 <p className="refresh-hero__note">方針メモ付き。相談だけで終わっても大丈夫です。</p>
-                <p className="refresh-hero__credentials">代表 金城竜弥／看護師・国家資格キャリアコンサルタント</p>
+                <p className="refresh-hero__credentials">代表 金城竜弥／AI導入・業務改善コンサルタント</p>
               </div>
             </div>
             <div className="refresh-hero__photo">
@@ -287,13 +287,16 @@ export default function Home() {
 
           <section id="about" className="refresh-section refresh-tint" aria-labelledby="about-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="about-title">プロフィール・会社概要</SectionHeading>
+              <SectionHeading id="about-title">代表プロフィール・会社概要</SectionHeading>
               <div className="refresh-profile">
                 <Image src={profilePhoto} alt="金城竜弥のプロフィール写真" sizes="(max-width: 760px) 180px, 240px" />
                 <div>
                   <h3>{siteProfile.name}</h3>
-                  <p>{siteProfile.title}</p>
-                  <p>看護師・国家資格キャリアコンサルタント</p>
+                  <p className="refresh-profile__title">{siteProfile.title}</p>
+                  <p className="refresh-profile__lead">沖縄の小さな事業所の事務を、AIと今ある道具で、現場に合う形に整えます。</p>
+                  <p className="refresh-profile__bridge">看護師として現場で働き、キャリアコンサルタントとして人の定着を支えてきたからこそ、AIを現場の仕事に落とし込めます。</p>
+                  <p className="refresh-profile__backing"><span>現場を知る裏付け</span>看護師・国家資格キャリアコンサルタント</p>
+                  <h4 className="refresh-profile__history">経歴</h4>
                   <ol className="refresh-timeline">
                     {careerTimeline.map(({ year, title, subtitle }) => (
                       <li key={title}><span>{year}</span><div><strong>{title}</strong><p>{subtitle}</p></div></li>

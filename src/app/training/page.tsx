@@ -81,7 +81,7 @@ export default function TrainingPage() {
 
       <section className="training-host home-shell" aria-labelledby="training-host-title">
         <Image src="/images/kinjo-working.webp" alt="Yazirusi代表・講師の金城竜弥" width={600} height={450} sizes="(max-width: 760px) 100vw, 40vw" />
-        <div><p className="training-kicker">講師について</p><h2 id="training-host-title">金城 竜弥<span>Yazirusi代表 / 看護師経験 約15年</span></h2><p>医療・介護をはじめとする現場での経験をもとに、業務の整理とAIの活用を支援しています。操作の不安や経験の違いを伺い、普段の仕事で試せる内容に整えます。</p><Link className="training-text-link" href="/#profile">プロフィールを見る →</Link></div>
+        <div><p className="training-kicker">講師について</p><h2 id="training-host-title">金城 竜弥<span>AI導入・業務改善コンサルタント／看護師経験 約15年</span></h2><p>医療・介護をはじめとする現場での経験をもとに、業務の整理とAIの活用を支援しています。操作の不安や経験の違いを伺い、普段の仕事で試せる内容に整えます。</p><Link className="training-text-link" href="/#profile">プロフィールを見る →</Link></div>
       </section>
 
       <section className="training-section home-shell" aria-labelledby="training-faq-title">

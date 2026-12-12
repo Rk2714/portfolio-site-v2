@@ -195,6 +195,12 @@
 .refresh-profile { display: grid; grid-template-columns: minmax(110px, .85fr) minmax(240px, 1.75fr) minmax(210px, 1fr); align-items: start; gap: 24px; }
 .refresh-profile img { width: 100%; height: auto; border-radius: 12px; }
 .refresh-profile h3 { font-size: 1.875rem; font-weight: 800; }
+.refresh-profile__title { margin-top: 2px; font-size: 1.25rem; font-weight: 800; color: var(--refresh-green); }
+.refresh-profile__lead { margin-top: 10px; font-size: 1rem; font-weight: 700; }
+.refresh-profile__bridge { margin-top: 8px; }
+.refresh-profile__backing { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--refresh-border); color: var(--refresh-muted); font-size: .82rem; }
+.refresh-profile__backing span { display: block; margin-bottom: 2px; font-size: .75rem; font-weight: 750; color: var(--refresh-green); }
+.refresh-profile__history { margin-top: 16px; font-size: .82rem; font-weight: 750; color: var(--refresh-muted); }
 .refresh-profile p, .refresh-timeline { font-size: .88rem; }
 .refresh-timeline { margin-top: 16px; border-top: 1px solid var(--refresh-border); }
 .refresh-timeline li { display: grid; grid-template-columns: minmax(74px, 25%) 1fr; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--refresh-border); font-size: .82rem; }

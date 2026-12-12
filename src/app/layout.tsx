@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s｜Yazirusi",
   },
   description:
-    "沖縄の小さな事業所向けに、記録・請求・集計などの事務をAIと今ある道具で改善するYazirusi。代表は看護師・国家資格キャリアコンサルタントの金城竜弥です。",
+    "沖縄の小さな事業所向けに、記録・請求・集計などの事務をAIと今ある道具で改善するYazirusi。代表の金城竜弥はAI導入・業務改善コンサルタントで、看護師・国家資格キャリアコンサルタントとしての現場経験を土台にしています。",
   authors: [{ name: "金城竜弥", url: SITE_URL }],
   creator: "金城竜弥",
   publisher: "Yazirusi",

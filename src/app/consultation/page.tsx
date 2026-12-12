@@ -76,7 +76,7 @@ export default function ConsultationPage() {
                 <Button href="/line" variant="secondary">LINEでの申し込み方を見る<ArrowDown size={16} aria-hidden="true" /></Button>
               </div>
               <p className="refresh-hero__note">方針メモ付き。相談だけで終わっても大丈夫です。</p>
-              <p className="refresh-hero__credentials">代表 {siteProfile.name}／看護師・国家資格キャリアコンサルタント</p>
+              <p className="refresh-hero__credentials">代表 {siteProfile.name}／AI導入・業務改善コンサルタント</p>
             </div>
           </div>
           <div>
