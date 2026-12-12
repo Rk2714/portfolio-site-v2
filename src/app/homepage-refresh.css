@@ -112,6 +112,11 @@
   font-weight: 700;
 }
 
+.refresh-chip--nocode {
+  border-style: dashed;
+  color: var(--refresh-muted);
+}
+
 .refresh-tools-list__lead { color: var(--refresh-muted); margin-bottom: 18px; }
 .refresh-tools-list { display: grid; gap: 16px; }
 .refresh-tools-list__label { font-size: .8rem; font-weight: 700; margin-bottom: 8px; }
