@@ -4367,6 +4367,7 @@ async function fetchFromMicroCMS<T>(endpoint: string, fallback: T): Promise<T> {
       {
         headers: { "X-MICROCMS-API-KEY": API_KEY },
         next: { revalidate: 60 },
+        signal: AbortSignal.timeout(5000),
       }
     );
     if (!res.ok) return fallback;
@@ -4414,6 +4415,7 @@ export async function getAllMediaFromCMS(): Promise<MediaPost[]> {
 
 export async function getMediaByIdFromCMS(id: string): Promise<MediaPost | undefined> {
   if (!isValidMediaId(id)) return undefined;
+  if (!API_KEY || !SERVICE_ID) return mediaPosts.find((p) => p.id === id);
 
   try {
     const res = await fetch(
@@ -4421,6 +4423,7 @@ export async function getMediaByIdFromCMS(id: string): Promise<MediaPost | undef
       {
         headers: { "X-MICROCMS-API-KEY": API_KEY },
         next: { revalidate: 60 },
+        signal: AbortSignal.timeout(5000),
       }
     );
     if (!res.ok) return mediaPosts.find((p) => p.id === id);

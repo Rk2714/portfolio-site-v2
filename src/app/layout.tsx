@@ -9,11 +9,11 @@ import { SITE_URL } from "../lib/site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Yazirusi｜金城竜弥 / RYUYA KINJO",
+    default: "沖縄のAI導入・業務改善｜Yazirusi（金城竜弥）",
     template: "%s｜Yazirusi",
   },
   description:
-    "法人・事業所の業務改善と、個人に合ったAI活用を支援するYazirusi。無理なく続けられる仕組みと使い方を一緒に整えます。",
+    "沖縄の小さな事業所向けに、記録・請求・集計などの事務をAIと今ある道具で改善するYazirusi。代表は看護師・国家資格キャリアコンサルタントの金城竜弥です。",
   authors: [{ name: "金城竜弥", url: SITE_URL }],
   creator: "金城竜弥",
   publisher: "Yazirusi",
@@ -23,6 +23,22 @@ export const metadata: Metadata = {
     email: false,
     address: false,
     telephone: false,
+  },
+  keywords: ["沖縄", "AI導入", "業務改善", "小さな事業所", "Yazirusi"],
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: "Yazirusi",
+    title: "沖縄のAI導入・業務改善｜Yazirusi",
+    description: "沖縄の小さな事業所の事務を、AIで一緒に減らします。",
+    images: [{ url: "/images/og-yazirusi.jpg", width: 1200, height: 630, alt: "Yazirusi代表 金城竜弥" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "沖縄のAI導入・業務改善｜Yazirusi",
+    description: "沖縄の小さな事業所の事務を、AIで一緒に減らします。",
+    images: ["/images/og-yazirusi.jpg"],
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],

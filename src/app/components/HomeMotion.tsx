@@ -45,6 +45,36 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
         });
       }
 
+      gsap.utils.toArray<HTMLElement>("[data-chart-bar]").forEach((bar) => {
+        gsap.from(bar, {
+          scaleX: 0,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: { trigger: bar, start: "top 92%", once: true },
+        });
+      });
+
+      const flowLine = root.current?.querySelector<SVGPathElement>("[data-flow-line]");
+      if (flowLine) {
+        const length = flowLine.getTotalLength();
+        gsap.fromTo(flowLine,
+          { strokeDasharray: length, strokeDashoffset: length },
+          {
+            strokeDashoffset: 0,
+            duration: 1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: flowLine, start: "top 88%", once: true },
+          });
+        gsap.from("[data-flow-node]", {
+          opacity: 0,
+          y: 10,
+          stagger: 0.18,
+          duration: 0.45,
+          ease: "power2.out",
+          scrollTrigger: { trigger: flowLine, start: "top 88%", once: true },
+        });
+      }
+
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
           opacity: 0,

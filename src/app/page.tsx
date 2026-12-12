@@ -15,6 +15,7 @@ import SectionHeading from "./components/ui/SectionHeading";
 import StatCounter from "./components/ui/StatCounter";
 import StickyCta from "./components/ui/StickyCta";
 import ToolMarquee from "./components/ui/ToolMarquee";
+import { BeforeAfterChart, ConcernIllustration, ProcessDiagram } from "./components/ui/Visuals";
 import { careerTimeline, siteContacts, siteProfile } from "../lib/site-data";
 import { SITE_URL } from "../lib/site-config";
 import { supportProduct } from "../lib/support-catalog";
@@ -31,14 +32,23 @@ const yen = (amount: number) => `${amount.toLocaleString("ja-JP")}円`;
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
+  keywords: ["沖縄", "AI導入", "業務改善", "小さな事業所", "事務改善", "AI活用相談", "Yazirusi"],
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title,
     description,
     url: "/",
     type: "website",
     locale: "ja_JP",
+    siteName: "Yazirusi",
     images: [{ url: "/images/og-yazirusi.jpg", width: 1200, height: 630, alt: "Yazirusi代表 金城竜弥" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/og-yazirusi.jpg"],
   },
 };
 
@@ -46,12 +56,29 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Yazirusi",
+      alternateName: "Yazirusi（沖縄のAI導入・業務改善）",
+      url: SITE_URL,
+      inLanguage: "ja-JP",
+      publisher: { "@id": `${SITE_URL}/#service` },
+    },
+    {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: siteProfile.name,
       url: SITE_URL,
       image: `${SITE_URL}/images/headshot.webp`,
       jobTitle: siteProfile.title,
+      description: "看護師として約15年の現場経験を持ち、沖縄の小さな事業所のAI導入と業務改善を支援するYazirusi代表。",
+      worksFor: { "@id": `${SITE_URL}/#service` },
+      knowsAbout: ["AI導入", "業務改善", "記録・請求・集計の事務改善", "医療・介護現場の運用"],
+      hasCredential: [
+        { "@type": "EducationalOccupationalCredential", credentialCategory: "国家資格", name: "看護師" },
+        { "@type": "EducationalOccupationalCredential", credentialCategory: "国家資格", name: "キャリアコンサルタント" },
+      ],
+      sameAs: [siteContacts.instagram],
     },
     {
       "@type": ["LocalBusiness", "ProfessionalService"],
@@ -64,23 +91,32 @@ const structuredData = {
       address: { "@type": "PostalAddress", addressLocality: "中城村", addressRegion: "沖縄県", addressCountry: "JP" },
       email: siteContacts.email,
       image: `${SITE_URL}/images/kinjo-working.webp`,
-      makesOffer: {
-        "@type": "Offer",
-        priceCurrency: "JPY",
-        price: firstSession.price,
-        url: `${SITE_URL}/#contact`,
-        itemOffered: { "@type": "Service", name: "初回AI活用相談", description: "60分の相談と方針メモ。5,000円（税込）。" },
-      },
+      makesOffer: [
+        {
+          "@type": "Offer",
+          priceCurrency: "JPY",
+          price: firstSession.price,
+          url: `${SITE_URL}/#contact`,
+          itemOffered: { "@type": "Service", name: "初回AI活用相談", description: "60分の相談と方針メモ。5,000円（税込）。" },
+        },
+        {
+          "@type": "Offer",
+          priceCurrency: "JPY",
+          price: practiceSession.price,
+          url: `${SITE_URL}/pricing`,
+          itemOffered: { "@type": "Service", name: "実践・開発サポート", description: "90分の実践・開発サポート。10,000円（税込）。" },
+        },
+      ],
     },
   ],
 };
 
 const industries = ["歯科医院", "介護施設", "建設会社", "農場", "サウナ", "中小サービス業"];
 const concerns = [
-  ["転記", "同じ情報を何度も入力している", "記録・請求・集計のたびに、同じ内容を打ち直している。"],
-  ["月末", "売上や入金をすぐに確認できない", "数字をそろえるだけで時間がかかり、月末に作業が重なる。"],
-  ["引き継ぎ", "資料や情報の保存場所がバラバラ", "どこにあるか分かる人が限られ、担当者が休むと探すのに時間がかかる。"],
-  ["定着", "AIを試しても、仕事に組み込めない", "どの作業で使えばいいか決まらず、職員が使い続けられない。"],
+  ["copy", "転記", "同じ情報を何度も入力している", "記録・請求・集計のたびに、同じ内容を打ち直している。"],
+  ["calendar", "月末", "売上や入金をすぐに確認できない", "数字をそろえるだけで時間がかかり、月末に作業が重なる。"],
+  ["folder", "引き継ぎ", "資料や情報の保存場所がバラバラ", "どこにあるか分かる人が限られ、担当者が休むと探すのに時間がかかる。"],
+  ["sprout", "定着", "AIを試しても、仕事に組み込めない", "どの作業で使えばいいか決まらず、職員が使い続けられない。"],
 ];
 const nextOptions = [
   ["個別AIセッション", "担当者と一対一で、操作や設定を進める。"],
@@ -89,9 +125,9 @@ const nextOptions = [
   ["アプリ開発・納品", "必要な機能を整理して、仕事に合う仕組みをつくる。"],
 ];
 const stats = [
-  { title: "請求書作成", before: "15〜20分", prefix: "", value: 5, suffix: "分以内", detail: "過去履歴との照合と最終確認を含む、1枚あたりの時間。" },
-  { title: "会計・領収書整理", before: "年間43〜60時間", prefix: "年間", value: 15, suffix: "時間未満", detail: "年末に集中していた領収書の整理を月末に分散。" },
-  { title: "プレゼン資料作成", before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", detail: "ひな形を作り、内容確認と修正を加えて仕上げるまで。" },
+  { title: "請求書作成", before: "15〜20分", prefix: "", value: 5, suffix: "分以内", afterPercent: 29, detail: "照合と最終確認を含む1枚あたり。" },
+  { title: "会計・領収書整理", before: "年間43〜60時間", prefix: "年間", value: 15, suffix: "時間未満", afterPercent: 29, detail: "年末の集中作業を月末に分散。" },
+  { title: "プレゼン資料作成", before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", afterPercent: 13, detail: "ひな形を使い、確認と修正まで。" },
 ];
 const cases = [
   { industry: "歯科医院", problem: "院長・スタッフが日々の業務でAIをどう使うか。", work: "院長・スタッフのAI活用を支援。", outcome: "取り組む業務に合わせてAIの使い方を整理。" },
@@ -106,11 +142,11 @@ const reasons = [
   ["自分の事業で運用してから提案", "請求書づくりや領収書の整理は、Yazirusi自身も毎月行う仕事です。自分で使って、確かめる手順やつまずきやすい所も含めてお伝えします。"],
 ];
 const questions = [
-  ["何を相談するか、まだまとまっていません。", "普段の仕事で気になっていることをお聞かせください。困りごとを一つ選び、次の一手を方針メモにまとめます。"],
+  ["何を相談するか、まだまとまっていなくても大丈夫ですか？", "普段の仕事で気になっていることをお聞かせください。困りごとを一つ選び、次の一手を方針メモにまとめます。"],
   ["初回相談の後に必ず申し込む必要がありますか？", "初回相談だけで終了できます。方針メモを持ち帰って、事業所内でご検討いただけます。"],
   ["無料相談はありますか？", "通常の初回AI活用相談は60分5,000円（税込）です。講義やキャンペーンなどの特別オファーがあるときは、その都度ご案内します。"],
   ["医療・介護の事業所でも頼めますか？", "はい。病院や訪問看護、介護、オンライン診療の現場経験を活かして対応します。建設、農場、サウナなどの対応事例もあります。"],
-  ["情報はどのように取り扱いますか？", "原則として個人情報は扱いません。業務で扱う必要がある場合は、契約・アクセス権限・保存場所を先に確認してから進めます。"],
+  ["個人情報はどのように取り扱いますか？", "原則として個人情報は扱いません。業務で扱う必要がある場合は、契約・アクセス権限・保存場所を先に確認してから進めます。"],
 ];
 const bookingSteps = [
   ["LINEで「初回相談」と送る", "日程と支払い方法をご案内します。法人の方はフォームからもお申し込みいただけます。"],
@@ -153,8 +189,11 @@ export default function Home() {
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="concerns-title">よくある相談のきっかけ</SectionHeading>
               <div className="refresh-grid refresh-grid--four">
-                {concerns.map(([scene, heading, copy]) => (
-                  <article key={scene} className="refresh-card refresh-concern"><p>{scene}</p><h3>{heading}</h3><p>{copy}</p></article>
+                {concerns.map(([kind, scene, heading, copy]) => (
+                  <article key={scene} className="refresh-card refresh-concern">
+                    <ConcernIllustration kind={kind as "copy" | "calendar" | "folder" | "sprout"} label={`${scene}の場面`} />
+                    <p>{scene}</p><h3>{heading}</h3><p>{copy}</p>
+                  </article>
                 ))}
               </div>
             </div>
@@ -163,16 +202,11 @@ export default function Home() {
           <section id="process" className="refresh-section refresh-tint" aria-labelledby="process-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="process-title">初回相談の進め方</SectionHeading>
+              <ProcessDiagram />
               <div className="refresh-flow">
                 <article className="refresh-card refresh-featured">
                   <h3>初回相談 60分</h3>
                   <p>困りごとを一つ整理し、次の一手を方針メモにまとめます。</p>
-                  <dl className="refresh-timings">
-                    <dt>ヒアリング</dt><dd>10分</dd>
-                    <dt>事例を交えた対話</dt><dd>30分</dd>
-                    <dt>振り返り</dt><dd>10分</dd>
-                    <dt>次の提案</dt><dd>10分</dd>
-                  </dl>
                 </article>
                 <ArrowRight className="refresh-flow__arrow" size={24} aria-hidden="true" />
                 <div>
@@ -215,10 +249,10 @@ export default function Home() {
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="cases-title">自分の事業で減らした手間</SectionHeading>
               <div className="refresh-grid refresh-grid--three">
-                {stats.map(({ title, before, prefix, value, suffix, detail }) => (
+                {stats.map(({ title, before, prefix, value, suffix, afterPercent, detail }) => (
                   <article className="refresh-card refresh-stat" key={title}>
                     <h3>{title}</h3>
-                    <p>{before} →</p>
+                    <BeforeAfterChart beforeLabel={before} afterLabel={`${prefix}${value}${suffix}`} afterPercent={afterPercent} />
                     <p className="refresh-stat__after">{prefix}<StatCounter value={value} />{suffix}</p>
                     <p>{detail}</p>
                   </article>
@@ -301,6 +335,24 @@ export default function Home() {
       <Footer />
       <StickyCta />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "FAQPage",
+            "@id": `${SITE_URL}/#faq`,
+            mainEntity: questions.map(([question, answer]) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [{ "@type": "ListItem", position: 1, name: "ホーム", item: SITE_URL }],
+          },
+        ],
+      }).replace(/</g, "\\u003c") }} />
     </div>
   );
 }
