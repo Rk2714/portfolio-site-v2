@@ -6,11 +6,10 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "法人向け", href: "/#business" },
-  { label: "個人向け", href: "/#personal" },
-  { label: "AI・PC研修", href: "/training" },
-  { label: "支援例", href: "/#case-study" },
-  { label: "料金・支援内容", href: "/pricing" },
+  { label: "進め方", href: "/#process" },
+  { label: "事例", href: "/#case-study" },
+  { label: "料金", href: "/#pricing" },
+  { label: "プロフィール", href: "/#about" },
 ];
 
 export default function Navigation() {
@@ -78,7 +77,7 @@ export default function Navigation() {
             </Link>
           ))}
           <Link href="/#contact" className="site-nav__cta">
-            30分無料相談
+            初回相談（60分・5,000円）
           </Link>
         </nav>
 
@@ -117,7 +116,7 @@ export default function Navigation() {
             className="site-mobile-nav__cta"
             onClick={() => setIsOpen(false)}
           >
-            30分無料相談
+            初回相談（60分・5,000円）
           </Link>
         </nav>
       )}

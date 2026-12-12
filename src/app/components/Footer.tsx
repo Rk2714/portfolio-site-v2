@@ -8,14 +8,15 @@ export default function Footer() {
         <div>
           <strong>Yazirusi</strong>
           <p>金城竜弥 / RYUYA KINJO</p>
-          <p>現場にも、一人ひとりにも。続けられる変化を。</p>
+          <p>代表／AI導入・業務改善コンサルタント</p>
         </div>
         <nav aria-label="フッターナビゲーション">
-          <Link href="/">ホーム</Link>
+          <Link href="/#about">事業者情報</Link>
+          <Link href="/#faq">情報の取り扱い</Link>
           <Link href="/pricing">料金・支援内容</Link>
           <Link href="/training">AI・PC研修（2名から）</Link>
           <Link href="/radio">ラジオ番組</Link>
-          <Link href="/#contact">初めての方：無料相談</Link>
+          <Link href="/#contact">初回相談（60分・5,000円）</Link>
           <a href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">購入済みの方：LINEで日程を相談</a>
         </nav>
         <p className="site-footer__copyright">

@@ -1,109 +1,62 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
 export default function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      gsap.registerPlugin(ScrollTrigger);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.1, anchors: true });
+    let frame = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, []);
 
-      const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const isMobile = window.matchMedia("(max-width: 760px)").matches;
-        const heroLines =
-          gsap.utils.toArray<HTMLElement>("[data-hero-line]");
-        const heroItems =
-          gsap.utils.toArray<HTMLElement>("[data-hero-item]");
-        const heroKicker = root.current?.querySelector("[data-hero-kicker]");
-        const heroPortrait =
-          root.current?.querySelector("[data-hero-portrait]");
+  useGSAP(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
+      const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-item]");
+      const portrait = root.current?.querySelector("[data-hero-portrait]");
 
-        if (heroLines.length > 0) {
-          const heroTimeline = gsap.timeline({
-            defaults: { ease: "power2.out" },
-          });
+      gsap.timeline({ defaults: { ease: "power2.out", duration: 0.42 } })
+        .from(heroLines, { opacity: 0, y: 8, stagger: 0.08 }, 0)
+        .from(heroItems, { opacity: 0, y: 8, stagger: 0.05 }, 0.12);
 
-          if (heroKicker) {
-            heroTimeline.fromTo(
-              heroKicker,
-              { autoAlpha: 0, y: isMobile ? 8 : 12 },
-              { autoAlpha: 1, y: 0, duration: 0.42 },
-            );
-          }
+      if (portrait) {
+        gsap.fromTo(portrait, { y: 0 }, {
+          y: 12,
+          ease: "none",
+          scrollTrigger: { trigger: portrait.parentElement, start: "top top", end: "bottom top", scrub: true },
+        });
+      }
 
-          heroTimeline
-            .fromTo(
-              heroLines,
-              { autoAlpha: 0, y: isMobile ? 16 : 26 },
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: isMobile ? 0.52 : 0.68,
-                stagger: 0.09,
-              },
-              "-=0.22",
-            )
-            .fromTo(
-              heroItems,
-              { autoAlpha: 0, y: isMobile ? 8 : 14 },
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.42,
-                stagger: 0.07,
-              },
-              "-=0.28",
-            );
-
-          if (heroPortrait) {
-            heroTimeline.fromTo(
-              heroPortrait,
-              {
-                autoAlpha: 0,
-                y: isMobile ? 12 : 20,
-                scale: isMobile ? 1.01 : 1.025,
-              },
-              {
-                autoAlpha: 1,
-                y: 0,
-                scale: 1,
-                duration: isMobile ? 0.58 : 0.78,
-              },
-              isMobile ? "-=0.2" : "-=0.62",
-            );
-          }
-        }
-
-        const revealElements =
-          gsap.utils.toArray<HTMLElement>("[data-reveal]");
-
-        revealElements.forEach((element) => {
-          gsap.fromTo(
-            element,
-            { y: 14 },
-            {
-              y: 0,
-              duration: isMobile ? 0.32 : 0.42,
-              ease: "power1.out",
-              scrollTrigger: {
-                trigger: element,
-                start: "top 90%",
-                once: true,
-              },
-            },
-          );
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+        gsap.from(element, {
+          opacity: 0,
+          y: 16,
+          duration: 0.48,
+          ease: "power2.out",
+          scrollTrigger: { trigger: element, start: "top 94%", once: true },
         });
       });
-
-      return () => media.revert();
-    },
-    { scope: root },
-  );
+    });
+    return () => media.revert();
+  }, { scope: root });
 
   return <div ref={root}>{children}</div>;
 }

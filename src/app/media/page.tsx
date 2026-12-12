@@ -129,17 +129,17 @@ export default async function MediaPage({ searchParams }: Props) {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="pencil-title mb-4">あなたの仕事のことも、<br />聞かせてください。</h2>
             <p className="pencil-body mx-auto mb-6 max-w-2xl">
-              業務の困りごとや、AIをどう使うか。まずは30分無料相談で、今の状況と次の一歩を一緒に整理します。公式LINEを友だち追加し、「予約」と送ってください。
+              業務の困りごとや、AIをどう使うか。初回相談は60分5,000円（税込）です。今の状況と次の一手を整理し、方針メモをお渡しします。公式LINEで「初回相談」と送ってください。
             </p>
             <TrackedLink
               href={siteContacts.lineOfficial}
               target="_blank"
               rel="noopener noreferrer"
               eventName="contact_cta_click"
-              eventParams={{ page_type: "media_list", position: "media_list_footer", cta_target: "line_free_consultation" }}
+              eventParams={{ page_type: "media_list", position: "media_list_footer", cta_target: "line_initial_consultation" }}
               className="pencil-button"
             >
-              LINEで30分無料相談を予約
+              初回相談を申し込む（60分・5,000円）
               <ExternalLink size={14} aria-hidden="true" />
             </TrackedLink>
             <p className="pencil-body mt-4">相談だけでも大丈夫です。</p>

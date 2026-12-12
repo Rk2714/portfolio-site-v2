@@ -75,6 +75,8 @@ git status --short --branch
 修正後にスマホ表示とビルドを確認してください。
 ```
 
+トップページの本文、法人伴走の料金、対応事例、会社概要、よくある質問は `src/app/page.tsx` にあります。初回AI活用相談・実践サポートの料金は `services/support/catalog.json`、LINEとメールの連絡先は `src/lib/site-data.ts`、対応ツールの候補は `src/app/components/ui/ToolMarquee.tsx` にあります。
+
 文章が決まっていない場合:
 
 ```text

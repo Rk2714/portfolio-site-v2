@@ -12,7 +12,7 @@ import "./pricing-refresh.css";
 
 export const metadata: Metadata = {
   title: "料金・支援内容",
-  description: "AI活用相談は60分5,000円、実践・開発サポートは90分10,000円。個人・法人共通、税込。単発・4回・8回から選べます。初めての方はLINEから30分無料相談へ。",
+  description: "AI活用相談は60分5,000円、実践・開発サポートは90分10,000円。個人・法人共通、税込。単発・4回・8回から選べます。初めての方は公式LINEから初回AI活用相談にお申し込みいただけます。",
   alternates: { canonical: "/pricing" },
   openGraph: {
     title: "料金・支援内容｜Yazirusi",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
 };
 const questions = [
-  ["初めてですが、どちらのプランを選べばよいですか？", "まずは30分無料相談で、困りごとと支援の相性を確認します。方針を整理したい方には60分の相談、操作・設定・試作を一緒に進めたい方には90分の実践をご案内します。無料相談だけのご利用でも構いません。"],
+  ["初めてですが、どちらのプランを選べばよいですか？", "まずは60分5,000円（税込）の初回AI活用相談で、困りごとと次の一手を整理します。方針メモをお渡しします。操作・設定・試作を一緒に進めたい方には90分の実践をご案内します。"],
   ["実践・開発では、完成したものを受け取れますか？", "今回のゴールを事前に決め、90分の中で制作を進めます。時間内に仕上がったプロンプト・設定・小さなプログラムなどはお渡しできます。完成の保証や時間外制作、完成までの開発代行は別見積です。"],
   ["法人の担当者は交代できますか？", "購入責任者からお知らせいただき、金城が初回確認した登録メンバーでパックを共有できます。各回の参加者は1名です。個人の購入分は共有できません。複数人で学ぶ場合は2名からのAI・PC研修をご利用いただけます。組織全体への導入は別途ご相談ください。"],
   ["以前購入したセッションや回数券はどうなりますか？", "購入済みのセッション・回数券・継続契約は、購入時の時間・料金・期限を維持します。新しい条件への一括変更は行いません。残回数や日程は公式LINEからお問い合わせください。"],
@@ -58,10 +58,10 @@ export default function PricingPage() {
           <aside className="pr-first-step" aria-label="初めての方へのご案内">
             <span className="pr-first-step__label">初めての方へ</span>
             <MessageCircle size={30} strokeWidth={1.4} aria-hidden="true" />
-            <h2>迷ったら、<br />30分の無料相談から。</h2>
+            <h2>初回AI活用相談<br />60分・5,000円（税込）</h2>
             <p>困りごとと、支援できる範囲を一緒に整理します。プランを決めてから相談する必要はありません。</p>
-            <a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">LINEで無料相談 <ArrowRight size={18} aria-hidden="true" /></a>
-            <small>友だち追加・無料相談で料金は発生しません。</small>
+            <a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">LINEで初回相談を申し込む <ArrowRight size={18} aria-hidden="true" /></a>
+            <small>LINEで「初回相談」と送ってください。日程と支払い方法をご案内します。</small>
           </aside>
         </div>
       </section>
@@ -84,7 +84,7 @@ export default function PricingPage() {
         <div className="pr-section-heading"><p className="pr-eyebrow">個別セッションのご利用の流れ</p><h2 id="start-title">内容を確かめてから、<br className="pr-mobile-break" />お申し込み。</h2><p>相談から当日のご案内まで、公式LINEでやり取りします。</p></div>
         <ol className="pr-steps">
           {[
-            ["01", "まずは無料相談", "初めての方は30分で、課題と支援の相性を確認します。"],
+            ["01", "初回相談に申し込む", "LINEで「初回相談」とお送りください。初回は60分5,000円（税込）です。"],
             ["02", "内容・料金を確認", "支援内容と回数を決め、お支払い方法をご案内します。"],
             ["03", "LINEで日程を調整", "ご希望の日時を伺い、日時と参加リンクをご案内します。"],
             ["04", "オンラインで実施", "相談の方針メモや、時間内で作ったものを共有します。"],
@@ -105,7 +105,7 @@ export default function PricingPage() {
         <div className="pr-section-heading"><p className="pr-eyebrow">ご利用前の確認</p><h2 id="faq-title">よくあるご質問</h2></div>
         <div className="pr-faq__items">{questions.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div>
       </section>
-      <section className="pr-contact"><div className="home-shell"><p className="pr-eyebrow">まずは今の困りごとから</p><h2>何を頼めるか、<br />話してから決めましょう。</h2><p>必要な支援と、次に取り組むことを一緒に整理します。</p><a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">LINEで30分無料相談 <ArrowRight size={18} aria-hidden="true" /></a><Link className="pr-back" href="/">ホームへ戻る</Link></div></section>
+      <section className="pr-contact"><div className="home-shell"><p className="pr-eyebrow">まずは今の困りごとから</p><h2>何を頼めるか、<br />話してから決めましょう。</h2><p>必要な支援と、次に取り組むことを一緒に整理します。</p><a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">初回相談を申し込む（60分・5,000円） <ArrowRight size={18} aria-hidden="true" /></a><Link className="pr-back" href="/">ホームへ戻る</Link></div></section>
     </main>
     <Footer />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

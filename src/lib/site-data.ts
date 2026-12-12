@@ -54,7 +54,7 @@ export const careerTimeline: TimelineItem[] = [
 
 export const siteProfile = {
   name: "金城竜弥",
-  title: "医療・介護現場の業務改善パートナー / Yazirusi 代表",
+  title: "代表／AI導入・業務改善コンサルタント",
   bio: "病院、訪問看護、介護老人保健施設、オンライン診療の現場で、記録、連絡、情報共有、データ活用にまつわるつまずきを見てきました。AIは目的ではなく、現場を少し楽にするための道具。ラジオや地域活動も含めて、人と現場に次の一歩をつくることを大切にしています。",
   location: "沖縄県中城村",
   heroTagline1: "医療・介護の現場に、",
@@ -116,12 +116,12 @@ export const audienceOffers: AudienceOffer[] = [
       "仕事への落とし込み",
       "一対一の実践サポート",
     ],
-    priceLabel: "はじめの相談 30分",
-    price: "無料",
+    priceLabel: "初回AI活用相談 60分",
+    price: `${supportProduct("consultation", 1).price.toLocaleString("ja-JP")}円（税込）`,
     priceNote: "相談60分5,000円／実践・開発90分10,000円（税込）。",
     pricingHref: "/pricing#personal",
     pricingCta: "個人向け料金を見る",
-    consultationCta: "LINEで30分無料相談を予約",
+    consultationCta: "初回相談を申し込む（60分・5,000円）",
   },
 ];
 
