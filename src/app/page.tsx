@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, Mic, Sparkles, Workflow } from "lucide-react";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
@@ -124,6 +124,12 @@ const concerns = [
   ["folder", "引き継ぎ", "資料の場所がバラバラ", "分かる人が限られ、担当者が休むと探すのに時間がかかる。"],
   ["sprout", "定着", "AIを仕事に組み込めない", "使う場面が決まらず、職員が使い続けられない。"],
 ];
+const trends = [
+  { icon: Mic, label: "音声から記録", heading: "録音からの記録づくり", copy: "会議や面談の録音から、記録の下書きを自動でつくります。人は内容を確認して整えるだけです。", tool: "PLAUD Note ＋ Gemini" },
+  { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料をもとに答える仕組み", copy: "マニュアルや過去の資料をもとに、根拠を示して答えます。調べ直しの手間が減ります。", tool: "NotebookLM ＋ Gemini" },
+  { icon: Workflow, label: "定型事務の自動化", heading: "小さな範囲の自動化", copy: "請求・集計・転記など、決まった流れを小さな範囲で自動化します。例外は人が見ます。", tool: "Google Workspace ＋ ノーコードツール" },
+  { icon: Sparkles, label: "今ある道具の中のAI", heading: "道具の中のAIを使いこなす", copy: "スプレッドシートや会計ソフトに入っているAI機能を、現場の手順に合わせて使います。", tool: "Google Workspace ＋ MoneyForward ＋ Excel" },
+];
 const nextOptions = [
   ["個別AIセッション", "担当者と一対一で、操作や設定を進める。"],
   ["チーム研修", "2名から。仕事で使う操作をみんなで試す。"],
@@ -204,6 +210,23 @@ export default function Home() {
           </section>
 
           <ToolList />
+
+          <section className="refresh-section" aria-labelledby="trends-title">
+            <div className="refresh-shell" data-reveal>
+              <SectionHeading id="trends-title">2026〜2027年に広がっている手法</SectionHeading>
+              <p className="refresh-section__lead">流行りの言葉ではなく、現場の事務で実際に使われているものを4つだけ。どれも「人が確認する」前提で、小さく始められます。</p>
+              <div className="refresh-grid refresh-grid--four">
+                {trends.map(({ icon: Icon, label, heading, copy, tool }) => (
+                  <article key={heading} className="refresh-card refresh-trend">
+                    <Icon className="refresh-trend__icon" size={28} aria-hidden="true" />
+                    <p>{label}</p><h3>{heading}</h3><p>{copy}</p>
+                    <p className="refresh-trend__tool">{tool}</p>
+                  </article>
+                ))}
+              </div>
+              <p className="refresh-section__note">2026〜2027年の動きとして、決まった範囲で複数の手順を進めるAIエージェント、音声からの記録、社内資料をもとにした回答が、中小企業の現場でも広がりつつあります。対応できる範囲は、初回相談で一緒に確認します。</p>
+            </div>
+          </section>
 
           <section id="process" className="refresh-section refresh-tint" aria-labelledby="process-title">
             <div className="refresh-shell" data-reveal>

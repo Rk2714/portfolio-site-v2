@@ -324,3 +324,10 @@
   .refresh-process-diagram__copy { font-size: 20px; }
   .refresh-illustration { width: 60px; }
 }
+
+.refresh-section__lead { color: var(--refresh-muted); max-width: 62ch; margin-bottom: 18px; line-height: 1.8; }
+.refresh-trend__icon { color: var(--refresh-green); margin-bottom: 10px; }
+.refresh-trend p:first-of-type { color: var(--refresh-green); font-weight: 750; margin-bottom: 7px; }
+.refresh-trend h3 { text-wrap: balance; line-height: 1.55; }
+.refresh-trend p { text-wrap: pretty; line-height: 1.8; }
+.refresh-trend__tool { color: var(--refresh-green) !important; font-weight: 700; font-size: .8rem !important; }
