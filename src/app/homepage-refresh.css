@@ -151,6 +151,8 @@
 .refresh-card p:not(:first-child) { margin-top: 8px; }
 .refresh-card p, .refresh-card dd { color: var(--refresh-muted); font-size: .87rem; }
 .refresh-concern p:first-child { color: var(--refresh-green); font-weight: 750; margin-bottom: 7px; }
+.refresh-concern h3 { text-wrap: balance; line-height: 1.55; overflow-wrap: normal; }
+.refresh-concern p:last-child { text-wrap: pretty; line-height: 1.8; }
 .refresh-featured { background: var(--refresh-green); border-color: var(--refresh-green); color: #fff; }
 .refresh-featured :is(p, dd) { color: #e4f0e5; }
 .refresh-flow { display: grid; grid-template-columns: minmax(230px, 1fr) auto 2fr; align-items: center; gap: 16px; }
