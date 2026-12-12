@@ -161,7 +161,9 @@
 .refresh-timings { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: .83rem; margin-top: 14px; }
 .refresh-text-link { display: inline-flex; gap: 6px; align-items: center; margin-top: 20px; }
 .refresh-main a:not(.refresh-button) { text-decoration: underline; text-underline-offset: .22em; color: var(--refresh-green); }
-.refresh-price { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+.refresh-price { position: relative; transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+.refresh-price__mark { position: absolute; top: 14px; right: 14px; color: #fff; opacity: .9; line-height: 0; }
+.refresh-featured.refresh-price h3 { padding-right: 40px; }
 @media (hover: hover) {
   .refresh-price:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #16453119; }
 }
@@ -284,7 +286,7 @@
 /* 図解・イラスト・グラフ（文字を置き換える） */
 .refresh-illustration { width: 72px; height: auto; color: var(--refresh-green); margin-bottom: 12px; }
 .refresh-process-diagram { margin: 4px 0 26px; }
-.refresh-process-diagram svg { width: 100%; height: auto; display: block; }
+.refresh-process-diagram > svg { width: 100%; height: auto; display: block; }
 .refresh-process-diagram__line { stroke: #9db8a2; stroke-width: 3; stroke-linecap: round; }
 .refresh-process-diagram circle { fill: #fff; stroke: var(--refresh-green); stroke-width: 2.5; }
 .refresh-process-diagram__number { fill: var(--refresh-green); font-size: 24px; font-weight: 800; }

@@ -1,3 +1,5 @@
+import { ClipboardList, Ear, FlaskConical } from "lucide-react";
+
 type ConcernKind = "copy" | "calendar" | "folder" | "sprout";
 
 const concernPaths: Record<ConcernKind, React.ReactNode> = {
@@ -7,6 +9,8 @@ const concernPaths: Record<ConcernKind, React.ReactNode> = {
       <rect x="30" y="6" width="38" height="46" rx="4" />
       <path d="M39 24h20M39 34h20M39 44h12" />
       <path d="M10 38h8M14 34l4 4-4 4" />
+      <circle cx="50" cy="52" r="7" />
+      <path d="M46.5 52l2.5 2.5 4.5-5" />
     </>
   ),
   calendar: (
@@ -17,6 +21,7 @@ const concernPaths: Record<ConcernKind, React.ReactNode> = {
       <circle cx="42" cy="42" r="3" />
       <circle cx="56" cy="42" r="3" />
       <path d="M24 58h22" />
+      <path d="M26 66v-7M36 66v-11M46 66v-5" />
     </>
   ),
   folder: (
@@ -25,6 +30,8 @@ const concernPaths: Record<ConcernKind, React.ReactNode> = {
       <path d="M8 36h68M28 48h28" />
       <circle cx="62" cy="54" r="7" />
       <path d="m67 59 7 7" />
+      <circle cx="24" cy="54" r="7" />
+      <path d="M24 50v4l3 2" />
     </>
   ),
   sprout: (
@@ -33,6 +40,10 @@ const concernPaths: Record<ConcernKind, React.ReactNode> = {
       <path d="M42 42C42 28 32 20 17 20c0 15 9 24 25 22Z" />
       <path d="M42 34c0-13 9-21 24-21 0 14-8 22-24 21Z" />
       <path d="M22 70h40" />
+      <path d="M28 70c0-7-5-11-11-11 0 7 4 11 11 11Z" />
+      <path d="M56 70c0-7 5-11 11-11 0 7-4 11-11 11Z" />
+      <circle cx="68" cy="12" r="4" />
+      <path d="M68 2v3M68 19v3M78 12h-3M61 12h-3" />
     </>
   ),
 };
@@ -49,21 +60,23 @@ export function ConcernIllustration({ kind, label }: { kind: ConcernKind; label:
 
 export function ProcessDiagram() {
   const steps = [
-    ["聞く", "困りごとを一つ選ぶ"],
-    ["整理する", "次の一手を方針メモに"],
-    ["試す", "必要な支援だけ選ぶ"],
+    { heading: "聞く", copy: "困りごとを一つ選ぶ", Icon: Ear },
+    { heading: "整理する", copy: "次の一手を方針メモに", Icon: ClipboardList },
+    { heading: "試す", copy: "必要な支援だけ選ぶ", Icon: FlaskConical },
   ];
   return (
     <figure className="refresh-process-diagram" aria-label="初回相談から次の支援までの流れ">
       <svg viewBox="0 0 900 132" role="img" aria-labelledby="process-diagram-title">
         <title id="process-diagram-title">聞く、整理する、試すの3段階</title>
         <path className="refresh-process-diagram__line" data-flow-line d="M150 48H750" />
-        {steps.map(([heading, copy], index) => {
+        {steps.map(({ heading, copy, Icon }, index) => {
           const x = 150 + index * 300;
           return (
             <g key={heading} data-flow-node>
               <circle cx={x} cy="48" r="34" />
-              <text x={x} y="55" textAnchor="middle" className="refresh-process-diagram__number">{index + 1}</text>
+              <g transform={`translate(${x - 13}, 35)`}>
+                <Icon width={26} height={26} strokeWidth={2} color="var(--refresh-green)" aria-hidden="true" />
+              </g>
               <text x={x} y="104" textAnchor="middle" className="refresh-process-diagram__heading">{heading}</text>
               <text x={x} y="126" textAnchor="middle" className="refresh-process-diagram__copy">{copy}</text>
             </g>
