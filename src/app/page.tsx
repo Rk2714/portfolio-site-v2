@@ -12,7 +12,6 @@ import ConsultationButton from "./components/ui/ConsultationButton";
 import FaqRow from "./components/ui/FaqRow";
 import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
-import StatCounter from "./components/ui/StatCounter";
 import StickyCta from "./components/ui/StickyCta";
 import ToolList from "./components/ui/ToolList";
 import { BeforeAfterChart, ConcernIllustration, ProcessDiagram } from "./components/ui/Visuals";
@@ -117,7 +116,7 @@ const structuredData = {
   ],
 };
 
-const industries = ["医療機関", "福祉施設", "建設の現場", "農業の現場", "温浴施設", "インソール製造・販売", "中小サービス業"];
+const industries = ["医療・介護の現場", "福祉の現場", "建設業", "畜産の現場", "レジャー施設", "インソール製造・販売", "中小サービス業"];
 const concerns = [
   ["copy", "転記", "同じ情報を何度も入力", "記録・請求・集計で、同じ内容を打ち直している。"],
   ["calendar", "月末", "月末の数字が見えにくい", "数字をそろえるだけで時間がかかり、作業が月末に集中する。"],
@@ -138,16 +137,16 @@ const nextOptions = [
   ["アプリ開発・納品", "必要な機能を整理して、仕事に合う仕組みをつくる。"],
 ];
 const stats = [
-  { title: "請求書作成", before: "15〜20分", prefix: "", value: 5, suffix: "分以内", afterPercent: 29, detail: "照合と最終確認を含む1枚あたり。" },
-  { title: "会計・領収書整理", before: "年間43〜60時間", prefix: "年間", value: 15, suffix: "時間未満", afterPercent: 29, detail: "年末の集中作業を月末に分散。" },
-  { title: "プレゼン資料作成", before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", afterPercent: 13, detail: "ひな形を使い、確認と修正まで。" },
+  { title: "請求書作成", before: "15〜20分", prefix: "", value: 5, suffix: "分以内", afterPercent: 29, badge: "3〜4分の1に", detail: "照合と最終確認を含む1枚あたり。" },
+  { title: "会計・領収書整理", before: "年間43〜60時間", prefix: "年間", value: 15, suffix: "時間未満", afterPercent: 29, badge: "年間28時間以上削減", detail: "年末の集中作業を月末に分散。" },
+  { title: "プレゼン資料作成", before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", afterPercent: 13, badge: "1日がかりが約1時間に", detail: "ひな形を使い、確認と修正まで。" },
 ];
 const cases = [
-  { industry: "医療機関", problem: "現場のスタッフが日々の業務でAIをどう使うか。", outcome: "取り組む業務に合わせてAIの使い方を整理。" },
-  { industry: "福祉施設", problem: "職員が日々の記録にかける手間。", outcome: "記録のどこに手間がかかるかを整理。" },
-  { industry: "建設の現場", problem: "業務の見直しとスタッフの育成。", outcome: "業務の見直しをスタッフ育成と並行して進行。" },
-  { industry: "農業の現場", problem: "入出庫と在庫を把握したい。", outcome: "入出庫をアプリで確認できる形に。" },
-  { industry: "温浴施設", problem: "受付から精算までの流れを整えたい。", outcome: "受付から精算までを扱える仕組みに。" },
+  { industry: "医療・介護の現場", problem: "現場のスタッフが日々の業務でAIをどう使うか。", outcome: "取り組む業務に合わせてAIの使い方を整理。" },
+  { industry: "福祉の現場", problem: "職員が日々の記録にかける手間。", outcome: "記録のどこに手間がかかるかを整理。" },
+  { industry: "建設業", problem: "業務の見直しとスタッフの育成。", outcome: "業務の見直しをスタッフ育成と並行して進行。" },
+  { industry: "畜産の現場", problem: "入出庫と在庫を把握したい。", outcome: "入出庫をアプリで確認できる形に。" },
+  { industry: "レジャー施設", problem: "受付から精算までの流れを整えたい。", outcome: "受付から精算までを扱える仕組みに。" },
 ];
 const reasons = [
   ["現場と人に合わせる", "看護師として約15年の現場経験とオンライン診療の運営経験があります。国家資格キャリアコンサルタントとして、担当者ごとの経験や役割に合わせ、続けられる手順を一緒に考えます。"],
@@ -158,7 +157,7 @@ const questions = [
   ["何を相談するか、まだまとまっていなくても大丈夫ですか？", "普段の仕事で気になっていることをお聞かせください。困りごとを一つ選び、次の一手を方針メモにまとめます。"],
   ["初回相談の後に必ず申し込む必要がありますか？", "初回相談だけで終了できます。方針メモを持ち帰って、事業所内でご検討いただけます。"],
   ["無料相談はありますか？", "通常はありません。初回AI活用相談は60分5,000円（税込）です。講義やキャンペーンなどの特別オファーがあるときに限り、その都度ご案内します。"],
-  ["医療・介護の事業所でも頼めますか？", "はい。医療・福祉の現場経験を活かして対応します。建設の現場、農業の現場、温浴施設、インソール製造・販売などの対応事例もあります。"],
+  ["医療・介護の事業所でも頼めますか？", "はい。医療・福祉の現場経験を活かして対応します。建設業、畜産の現場、レジャー施設、インソール製造・販売などの対応事例もあります。"],
   ["個人情報はどのように取り扱いますか？", "原則として個人情報は扱いません。業務で扱う必要がある場合は、契約・アクセス権限・保存場所を先に確認してから進めます。"],
 ];
 const bookingSteps = [
@@ -296,13 +295,15 @@ export default function Home() {
 
           <section id="case-study" className="refresh-section refresh-tint" aria-labelledby="cases-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="cases-title">自分の事業で減らした手間</SectionHeading>
+              <SectionHeading id="cases-title">まず、自分の会社で試しました。</SectionHeading>
+              <p className="refresh-section__lead">請求書づくりや領収書の整理は、Yazirusi自身も毎月行う仕事です。自分で使って確かめた分だけ、数字でお伝えします。</p>
               <div className="refresh-grid refresh-grid--three">
-                {stats.map(({ title, before, prefix, value, suffix, afterPercent, detail }) => (
+                {stats.map(({ title, before, prefix, value, suffix, afterPercent, badge, detail }) => (
                   <article className="refresh-card refresh-stat" key={title}>
                     <h3>{title}</h3>
+                    <p className="refresh-stat__badge">{badge}</p>
                     <BeforeAfterChart beforeLabel={before} afterLabel={`${prefix}${value}${suffix}`} afterPercent={afterPercent} />
-                    <p className="refresh-stat__after">{prefix}<StatCounter value={value} />{suffix}</p>
+                    <p className="refresh-stat__after">{prefix}{value}{suffix}</p>
                     <p>{detail}</p>
                   </article>
                 ))}
