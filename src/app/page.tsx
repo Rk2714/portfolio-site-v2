@@ -127,7 +127,7 @@ const concerns = [
 const combos = [
   { icon: Mic, label: "音声から記録", heading: "録音＋AIで、記録の下書きづくり", copy: "会議や面談の録音とAIを組み合わせ、記録の下書きをつくります。人は内容を確認して整えるだけです。", tool: "組み合わせ：PLAUD Note ＋ Gemini" },
   { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料＋AIで、根拠のある答え", copy: "マニュアルや過去の資料とAIを組み合わせ、根拠を示して答えます。調べ直しの手間が減ります。", tool: "組み合わせ：NotebookLM ＋ Gemini" },
-  { icon: Workflow, label: "定型事務の自動化", heading: "決まった流れ＋自動化", copy: "請求・集計・転記など、決まった流れと自動化を組み合わせ、小さな範囲から進めます。例外は人が見ます。", tool: "組み合わせ：Google Workspace ＋ ノーコードツール" },
+  { icon: Workflow, label: "定型事務の自動化", heading: "定型作業＋自動化", copy: "請求・集計・転記など、決まった流れと自動化を組み合わせ、小さな範囲から進めます。例外は人が見ます。", tool: "組み合わせ：Google Workspace ＋ ノーコードツール" },
   { icon: Sparkles, label: "今ある道具の中のAI", heading: "今ある道具＋AIで、手順のまま使う", copy: "スプレッドシートや会計ソフトのAI機能と現場の手順を組み合わせ、慣れた道具のまま使います。", tool: "組み合わせ：Google Workspace ＋ MoneyForward ＋ Excel" },
 ];
 const nextOptions = [
