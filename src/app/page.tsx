@@ -151,7 +151,7 @@ const cases = [
 const reasons = [
   ["現場と人に合わせる", "看護師として約15年の現場経験とオンライン診療の運営経験があります。国家資格キャリアコンサルタントとして、担当者ごとの経験や役割に合わせ、続けられる手順を一緒に考えます。"],
   ["いきなりシステムを入れない", "まずは普段の作業を見せていただきます。ExcelやGoogle Workspaceなど、今ある道具で転記や確認の手間を減らせるかを一緒に試します。"],
-  ["自分の事業で運用してから提案", "請求書づくりや領収書の整理は、Yazirusi自身も毎月行う仕事です。自分で使って、確かめる手順やつまずきやすい所も含めてお伝えします。"],
+  ["使い勝手を確かめてから提案", "請求書づくりや領収書の整理は、毎月行う仕事です。確かめた手順やつまずきやすい所も含めてお伝えします。"],
 ];
 const questions = [
   ["何を相談するか、まだまとまっていなくても大丈夫ですか？", "普段の仕事で気になっていることをお聞かせください。困りごとを一つ選び、次の一手を方針メモにまとめます。"],
@@ -295,8 +295,8 @@ export default function Home() {
 
           <section id="case-study" className="refresh-section refresh-tint" aria-labelledby="cases-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="cases-title">まず、自分の会社で試しました。</SectionHeading>
-              <p className="refresh-section__lead">請求書づくりや領収書の整理は、Yazirusi自身も毎月行う仕事です。自分で使って確かめた分だけ、数字でお伝えします。</p>
+              <SectionHeading id="cases-title">自社測定の結果</SectionHeading>
+              <p className="refresh-section__lead">請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
               <div className="refresh-grid refresh-grid--three">
                 {stats.map(({ title, before, prefix, value, suffix, afterPercent, badge, detail }) => (
                   <article className="refresh-card refresh-stat" key={title}>
