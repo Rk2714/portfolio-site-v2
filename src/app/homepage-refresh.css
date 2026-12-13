@@ -104,12 +104,18 @@
 .refresh-industries p { font-size: .8rem; font-weight: 700; margin-bottom: 8px; }
 .refresh-industries ul { display: flex; flex-wrap: wrap; gap: 7px; }
 .refresh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 5px 12px;
   border: 1px solid var(--refresh-border);
   border-radius: 20px;
   background: #fff;
   font-size: .875rem;
 }
+
+.refresh-chip__icon { width: 20px; height: 20px; flex: none; }
+.refresh-chip__icon--lucide { color: var(--refresh-green); }
 
 .refresh-chip--favorite {
   border-color: var(--refresh-green);
@@ -330,4 +336,6 @@
 .refresh-trend p:first-of-type { color: var(--refresh-green); font-weight: 750; margin-bottom: 7px; }
 .refresh-trend h3 { text-wrap: balance; line-height: 1.55; }
 .refresh-trend p { text-wrap: pretty; line-height: 1.8; }
-.refresh-trend__tool { color: var(--refresh-green) !important; font-weight: 700; font-size: .8rem !important; }
+.refresh-trend__tool { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--refresh-green) !important; font-weight: 700; font-size: .8rem !important; }
+.refresh-trend__tool-icon { width: 16px; height: 16px; flex: none; }
+.refresh-trend__tool-icon--lucide { color: var(--refresh-green); }

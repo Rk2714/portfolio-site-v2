@@ -124,11 +124,12 @@ const concerns = [
   ["folder", "引き継ぎ", "資料の場所がバラバラ", "分かる人が限られ、担当者が休むと探すのに時間がかかる。"],
   ["sprout", "定着", "AIを仕事に組み込めない", "使う場面が決まらず、職員が使い続けられない。"],
 ];
-const combos = [
-  { icon: Mic, label: "音声から記録", heading: "録音＋AIで、記録の下書きづくり", copy: "会議や面談の録音とAIを組み合わせ、記録の下書きをつくります。人は内容を確認して整えるだけです。", tool: "組み合わせ：PLAUD Note ＋ Gemini" },
-  { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料＋AIで、根拠のある答え", copy: "マニュアルや過去の資料とAIを組み合わせ、根拠を示して答えます。調べ直しの手間が減ります。", tool: "組み合わせ：NotebookLM ＋ Gemini" },
-  { icon: Workflow, label: "定型事務の自動化", heading: "定型作業＋自動化", copy: "請求・集計・転記など、決まった流れと自動化を組み合わせ、小さな範囲から進めます。例外は人が見ます。", tool: "組み合わせ：Google Workspace ＋ ノーコードツール" },
-  { icon: Sparkles, label: "今ある道具の中のAI", heading: "今ある道具＋AIで、手順のまま使う", copy: "スプレッドシートや会計ソフトのAI機能と現場の手順を組み合わせ、慣れた道具のまま使います。", tool: "組み合わせ：Google Workspace ＋ MoneyForward ＋ Excel" },
+type ComboTool = { label: string; brandIcon?: string; lineIcon?: "mic" | "workflow" };
+const combos: { icon: typeof Mic; label: string; heading: string; copy: string; tools: ComboTool[] }[] = [
+  { icon: Mic, label: "音声から記録", heading: "録音＋AIで、記録の下書きづくり", copy: "会議や面談の録音とAIを組み合わせ、記録の下書きをつくります。人は内容を確認して整えるだけです。", tools: [{ label: "PLAUD Note", lineIcon: "mic" }, { label: "Gemini", brandIcon: "/icons/brand/gemini.svg" }] },
+  { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料＋AIで、根拠のある答え", copy: "マニュアルや過去の資料とAIを組み合わせ、根拠を示して答えます。調べ直しの手間が減ります。", tools: [{ label: "NotebookLM", brandIcon: "/icons/brand/notebooklm.svg" }, { label: "Gemini", brandIcon: "/icons/brand/gemini.svg" }] },
+  { icon: Workflow, label: "定型事務の自動化", heading: "定型作業＋自動化", copy: "請求・集計・転記など、決まった流れと自動化を組み合わせ、小さな範囲から進めます。例外は人が見ます。", tools: [{ label: "Google Workspace", brandIcon: "/icons/brand/google-workspace.svg" }, { label: "ノーコードツール", lineIcon: "workflow" }] },
+  { icon: Sparkles, label: "今ある道具の中のAI", heading: "今ある道具＋AIで、手順のまま使う", copy: "スプレッドシートや会計ソフトのAI機能と現場の手順を組み合わせ、慣れた道具のまま使います。", tools: [{ label: "Google Workspace", brandIcon: "/icons/brand/google-workspace.svg" }, { label: "MoneyForward", brandIcon: "/icons/brand/moneyforward.svg" }, { label: "Excel", brandIcon: "/icons/brand/excel.svg" }] },
 ];
 const nextOptions = [
   ["個別AIセッション", "担当者と一対一で、操作や設定を進める。"],
@@ -216,11 +217,25 @@ export default function Home() {
               <SectionHeading id="combos-title">組み合わせると、AIがもっと働く。</SectionHeading>
               <p className="refresh-section__lead">道具を組み合わせると、1つずつ使うより事務が軽くなる例です。どれも「人が確認する」前提で、小さく始められます。</p>
               <div className="refresh-grid refresh-grid--four">
-                {combos.map(({ icon: Icon, label, heading, copy, tool }) => (
+                {combos.map(({ icon: Icon, label, heading, copy, tools }) => (
                   <article key={heading} className="refresh-card refresh-trend">
                     <Icon className="refresh-trend__icon" size={28} aria-hidden="true" />
                     <p>{label}</p><h3>{heading}</h3><p>{copy}</p>
-                    <p className="refresh-trend__tool">{tool}</p>
+                    <p className="refresh-trend__tool">組み合わせ：
+                      {tools.map((t, i) => (
+                        <span key={t.label} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                          {i > 0 ? "＋ " : ""}
+                          {t.brandIcon ? (
+                            <Image className="refresh-trend__tool-icon" src={t.brandIcon} alt="" width={16} height={16} />
+                          ) : t.lineIcon === "mic" ? (
+                            <Mic className="refresh-trend__tool-icon refresh-trend__tool-icon--lucide" size={14} aria-hidden="true" />
+                          ) : (
+                            <Workflow className="refresh-trend__tool-icon refresh-trend__tool-icon--lucide" size={14} aria-hidden="true" />
+                          )}
+                          {t.label}
+                        </span>
+                      ))}
+                    </p>
                   </article>
                 ))}
               </div>
