@@ -124,11 +124,11 @@ const concerns = [
   ["folder", "引き継ぎ", "資料の場所がバラバラ", "分かる人が限られ、担当者が休むと探すのに時間がかかる。"],
   ["sprout", "定着", "AIを仕事に組み込めない", "使う場面が決まらず、職員が使い続けられない。"],
 ];
-const trends = [
-  { icon: Mic, label: "音声から記録", heading: "録音からの記録づくり", copy: "会議や面談の録音から、記録の下書きを自動でつくります。人は内容を確認して整えるだけです。", tool: "PLAUD Note ＋ Gemini" },
-  { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料をもとに答える仕組み", copy: "マニュアルや過去の資料をもとに、根拠を示して答えます。調べ直しの手間が減ります。", tool: "NotebookLM ＋ Gemini" },
-  { icon: Workflow, label: "定型事務の自動化", heading: "小さな範囲の自動化", copy: "請求・集計・転記など、決まった流れを小さな範囲で自動化します。例外は人が見ます。", tool: "Google Workspace ＋ ノーコードツール" },
-  { icon: Sparkles, label: "今ある道具の中のAI", heading: "道具の中のAIを使いこなす", copy: "スプレッドシートや会計ソフトに入っているAI機能を、現場の手順に合わせて使います。", tool: "Google Workspace ＋ MoneyForward ＋ Excel" },
+const combos = [
+  { icon: Mic, label: "音声から記録", heading: "録音＋AIで、記録の下書きづくり", copy: "会議や面談の録音とAIを組み合わせ、記録の下書きをつくります。人は内容を確認して整えるだけです。", tool: "組み合わせ：PLAUD Note ＋ Gemini" },
+  { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料＋AIで、根拠のある答え", copy: "マニュアルや過去の資料とAIを組み合わせ、根拠を示して答えます。調べ直しの手間が減ります。", tool: "組み合わせ：NotebookLM ＋ Gemini" },
+  { icon: Workflow, label: "定型事務の自動化", heading: "決まった流れ＋自動化", copy: "請求・集計・転記など、決まった流れと自動化を組み合わせ、小さな範囲から進めます。例外は人が見ます。", tool: "組み合わせ：Google Workspace ＋ ノーコードツール" },
+  { icon: Sparkles, label: "今ある道具の中のAI", heading: "今ある道具＋AIで、手順のまま使う", copy: "スプレッドシートや会計ソフトのAI機能と現場の手順を組み合わせ、慣れた道具のまま使います。", tool: "組み合わせ：Google Workspace ＋ MoneyForward ＋ Excel" },
 ];
 const nextOptions = [
   ["個別AIセッション", "担当者と一対一で、操作や設定を進める。"],
@@ -211,12 +211,12 @@ export default function Home() {
 
           <ToolList />
 
-          <section className="refresh-section" aria-labelledby="trends-title">
+          <section className="refresh-section" aria-labelledby="combos-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="trends-title">2026〜2027年に広がっている手法</SectionHeading>
-              <p className="refresh-section__lead">流行りの言葉ではなく、現場の事務で実際に使われているものを4つだけ。どれも「人が確認する」前提で、小さく始められます。</p>
+              <SectionHeading id="combos-title">組み合わせると、AIがもっと働く。</SectionHeading>
+              <p className="refresh-section__lead">道具を組み合わせると、1つずつ使うより事務が軽くなる例です。どれも「人が確認する」前提で、小さく始められます。</p>
               <div className="refresh-grid refresh-grid--four">
-                {trends.map(({ icon: Icon, label, heading, copy, tool }) => (
+                {combos.map(({ icon: Icon, label, heading, copy, tool }) => (
                   <article key={heading} className="refresh-card refresh-trend">
                     <Icon className="refresh-trend__icon" size={28} aria-hidden="true" />
                     <p>{label}</p><h3>{heading}</h3><p>{copy}</p>
@@ -224,7 +224,7 @@ export default function Home() {
                   </article>
                 ))}
               </div>
-              <p className="refresh-section__note">2026〜2027年の動きとして、決まった範囲で複数の手順を進めるAIエージェント、音声からの記録、社内資料をもとにした回答が、中小企業の現場でも広がりつつあります。対応できる範囲は、初回相談で一緒に確認します。</p>
+              <p className="refresh-section__note">組み合わせの例は、現場の困りごとに合わせて選べます。対応できる範囲は、初回相談で一緒に確認します。</p>
             </div>
           </section>
 
