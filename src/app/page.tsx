@@ -295,8 +295,8 @@ export default function Home() {
 
           <section id="case-study" className="refresh-section refresh-tint" aria-labelledby="cases-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="cases-title">自社測定の結果</SectionHeading>
-              <p className="refresh-section__lead">請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
+              <h2 className="refresh-heading refresh-heading--small" id="cases-title">自社測定の結果</h2>
+              <p className="refresh-section__lead refresh-section__lead--small">請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
               <div className="refresh-grid refresh-grid--three">
                 {stats.map(({ title, before, prefix, value, suffix, afterPercent, badge, detail }) => (
                   <article className="refresh-card refresh-stat" key={title}>
