@@ -147,6 +147,7 @@ const cases = [
   { industry: "建設業", problem: "業務の見直しとスタッフの育成。", outcome: "業務の見直しをスタッフ育成と並行して進行。" },
   { industry: "畜産の現場", problem: "入出庫と在庫を把握したい。", outcome: "入出庫をアプリで確認できる形に。" },
   { industry: "レジャー施設", problem: "受付から精算までの流れを整えたい。", outcome: "受付から精算までを扱える仕組みに。" },
+  { industry: "インソール製造・販売", problem: "サイトからの予約につながりにくかった。", outcome: "サイトの動線を作ったことで予約が増えた。LLMO対応のサイトづくりをしたら、AI検索から来た人もいた。" },
 ];
 const reasons = [
   ["現場と人に合わせる", "看護師として約15年の現場経験とオンライン診療の運営経験があります。国家資格キャリアコンサルタントとして、担当者ごとの経験や役割に合わせ、続けられる手順を一緒に考えます。"],
@@ -309,7 +310,7 @@ export default function Home() {
                 ))}
               </div>
               <h3 className="refresh-subheading refresh-cases-title">対応事例（匿名）</h3>
-              <div className="refresh-grid refresh-grid--five">
+              <div className="refresh-grid refresh-grid--three">
                 {cases.map((item) => <CaseCard key={item.industry} {...item} />)}
               </div>
             </div>
