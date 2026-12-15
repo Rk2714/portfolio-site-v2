@@ -23,7 +23,7 @@
 .pricing-refresh .pr-text-link { display: inline-flex; align-items: center; gap: 24px; padding-block: 10px; border-bottom: 1px solid var(--pr-ink); color: var(--pr-ink); font-size: .9rem; font-weight: 650; text-decoration: none; }
 .pr-hero { padding: 170px 0 90px; border-bottom: 1px solid var(--pr-line); }
 .pr-hero__grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(300px,.85fr); gap: 90px; align-items: center; }
-.pricing-refresh .pr-hero h1 { font-size: clamp(2.5rem,4.8vw,4.25rem); line-height: 1.48; font-weight: 700; letter-spacing: -.055em; }
+.pricing-refresh .pr-hero h1 { font-size: clamp(2.5rem,4.8vw,4.25rem); line-height: 1.48; font-weight: 800; letter-spacing: -.055em; }
 .pr-hero h1 span { position: relative; }
 .pricing-refresh .pr-hero__copy { margin-top: 28px; font-size: 1.05rem; }
 .pr-hero__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
@@ -31,13 +31,13 @@
 .pr-first-step { position: relative; padding: 38px 32px 30px; border: 1px solid #d5dfd4; border-radius: 12px; background: #edf3ea; }
 .pr-first-step__label { position: absolute; inset: -13px auto auto 23px; padding: 4px 14px; background: #174f34; color: #fff; font-size: .75rem; font-weight: 700; }
 .pr-first-step > svg { color: var(--pr-ink); margin-bottom: 18px; }
-.pricing-refresh .pr-first-step h2 { margin-bottom: 18px; font-size: 1.62rem; line-height: 1.65; letter-spacing: -.03em; }
+.pricing-refresh .pr-first-step h2 { margin-bottom: 18px; font-size: 1.62rem; line-height: 1.65; font-weight: 800; letter-spacing: -.03em; }
 .pricing-refresh .pr-first-step > p { color: #485851; font-size: .88rem; }
 .pr-first-step .pr-button { width: 100%; margin-top: 24px; }
 .pr-first-step small { display: block; margin-top: 13px; color: #485851; font-size: .71rem; line-height: 1.7; }
 .pr-plans { padding-block: 88px; scroll-margin-top: 115px; }
 .pr-plan-top { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 36px; }
-.pricing-refresh .pr-plan-top h2, .pricing-refresh .pr-section-heading h2 { font-size: clamp(1.7rem,2.7vw,2.3rem); line-height: 1.6; letter-spacing: -.035em; }
+.pricing-refresh .pr-plan-top h2, .pricing-refresh .pr-section-heading h2 { font-size: clamp(1.7rem,2.7vw,2.3rem); line-height: 1.6; font-weight: 800; letter-spacing: -.035em; }
 .pr-plan-top > p { font-size: .9rem; color: var(--pr-muted); }
 .pr-audience { display: flex; border-bottom: 1px solid var(--pr-line); }
 .pr-audience button { position: relative; min-height: 55px; padding: 14px 32px; color: var(--pr-muted); background: transparent; border: 0; font-size: .95rem; font-weight: 650; cursor: pointer; }
@@ -62,10 +62,10 @@
 .pr-card__icon { display: grid; width: 48px; height: 48px; place-items: center; background: #edf3ea; border-radius: 50%; }
 .pr-card__duration { color: var(--pr-muted); font-size: .81rem; font-weight: 650; letter-spacing: .04em; }
 .pricing-refresh .pr-card__eyebrow { font-size: .78rem; color: #174f34; margin-bottom: 8px; }
-.pricing-refresh .pr-card h3 { font-size: clamp(1.22rem,2vw,1.65rem); line-height: 1.6; font-weight: 700; }
+.pricing-refresh .pr-card h3 { font-size: clamp(1.22rem,2vw,1.65rem); line-height: 1.6; font-weight: 800; }
 .pricing-refresh .pr-card__description { margin-top: 14px; color: var(--pr-muted); font-size: .88rem; min-height: 84px; }
 .pr-price { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-top: 24px; }
-.pr-price > strong { color: var(--pr-ink); font-size: clamp(2.6rem,4vw,3.7rem); font-weight: 550; letter-spacing: -.055em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.pr-price > strong { color: var(--pr-ink); font-size: clamp(2.6rem,4vw,3.7rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .pr-price > strong span { font-size: 1rem; margin-left: 5px; letter-spacing: 0; font-weight: 600; }
 .pr-price > span { font-size: .77rem; color: var(--pr-muted); }
 .pricing-refresh .pr-unit { margin-top: 6px; font-size: .82rem; }
