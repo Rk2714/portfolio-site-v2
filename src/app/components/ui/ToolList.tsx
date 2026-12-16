@@ -7,8 +7,7 @@ import SectionHeading from "./SectionHeading";
 // Google WorkspaceとGPTの組み合わせで実績あり。MoneyForward・NotebookLM・
 // 公式LINEは余裕。Google Workspaceに関することは全部大丈夫（カレンダー含む）。
 // ノーコード系は本人追加回答（2026-12-12 22:30）：n8n・Zapier・Make・Difyの
-// 4つで対応可。ただしサイト表示は相手が分からないためツール名を並べず
-// 「ノーコードツール」の表現にする。名前はllms.txtなど裏側にのみ入れる。
+// 4つで対応可。2026-12-16の依頼により個別のツール名とロゴアイコン付きで表示。
 // Copilotは「対応可（要相談）」として区別。PLAUD Noteは実績ありとして
 // 「録音からの整理」に分けて載せる。
 //
@@ -44,6 +43,12 @@ const provenTools: ToolItem[] = [
   { name: "Excel（マクロ含む）", brandIcon: "/icons/brand/excel.svg" },
 ];
 const recordingTools: ToolItem[] = [{ name: "PLAUD Note", lineIcon: "mic" }];
+const automationTools: ToolItem[] = [
+  { name: "Make", brandIcon: "/icons/brand/make.svg" },
+  { name: "Zapier", brandIcon: "/icons/brand/zapier.svg" },
+  { name: "n8n", brandIcon: "/icons/brand/n8n.svg" },
+  { name: "Dify", brandIcon: "/icons/brand/dify.svg" },
+];
 const consultTools: ToolItem[] = [{ name: "Copilot", brandIcon: "/icons/brand/copilot.svg" }];
 
 function ToolChip({ tool, tone }: { tool: ToolItem; tone?: string }) {
@@ -81,8 +86,8 @@ export default function ToolList() {
             <ul>{recordingTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>
-            <p className="refresh-tools-list__label">業務自動化の相談も可</p>
-            <ul><ToolChip tool={{ name: "ノーコードツール", lineIcon: "workflow" }} tone="refresh-chip--nocode" /></ul>
+            <p className="refresh-tools-list__label">業務自動化・ノーコード</p>
+            <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>
             <p className="refresh-tools-list__label">対応可（要相談）</p>
