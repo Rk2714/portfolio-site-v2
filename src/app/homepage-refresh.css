@@ -94,6 +94,8 @@
   transition: transform 150ms ease-out;
 }
 .refresh-button svg { flex: none; }
+.refresh-button__label { word-break: keep-all; }
+.refresh-button__price { white-space: nowrap; }
 .refresh-button:active { transform: scale(.98); }
 .refresh-button--primary { background: var(--refresh-green); color: #fff; }
 .refresh-button--primary:hover { background: #103b27; }
