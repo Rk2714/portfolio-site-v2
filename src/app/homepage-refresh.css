@@ -38,7 +38,7 @@
   padding-block: clamp(34px, 5.5vw, 82px) 36px;
   display: grid;
   grid-template-columns: 1.18fr 1fr;
-  align-items: center;
+  align-items: start;
   gap: 34px clamp(28px, 5vw, 84px);
 }
 .refresh-badge {
@@ -58,8 +58,10 @@
   line-height: 1.35;
   letter-spacing: -.03em;
   overflow-wrap: normal;
+  word-break: keep-all;
 }
-.refresh-hero h1 span { display: block; }
+.refresh-hero h1 [data-hero-line] { display: block; white-space: nowrap; }
+.refresh-hero__phrase { display: inline; }
 /* Hero entrance in CSS (was GSAP): starts at first paint, no JS needed.
    Disabled under prefers-reduced-motion by the block at the end of file. */
 @keyframes refresh-hero-in { from { opacity: 0; transform: translateY(8px); } }
@@ -75,7 +77,7 @@
   border-radius: 12px;
   background: #dce8db;
 }
-.refresh-hero__photo img { object-fit: cover; object-position: center; height: calc(100% + 12px) !important; top: -12px !important; }
+.refresh-hero__photo img { object-fit: cover; object-position: 70% center; height: calc(100% + 12px) !important; top: -12px !important; }
 .refresh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 24px 10px; }
 .refresh-button {
   display: inline-flex;
@@ -94,6 +96,8 @@
   transition: transform 150ms ease-out;
 }
 .refresh-button svg { flex: none; }
+.refresh-button__label { word-break: keep-all; }
+.refresh-button__price { white-space: nowrap; }
 .refresh-button:active { transform: scale(.98); }
 .refresh-button--primary { background: var(--refresh-green); color: #fff; }
 .refresh-button--primary:hover { background: #103b27; }
@@ -252,6 +256,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 @media (max-width: 760px) {
   .refresh-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .refresh-hero h1 { font-size: clamp(1.9rem, 7.4vw, 3rem); margin-block: 14px 16px; }
+  .refresh-hero h1 [data-hero-line] { display: inline; white-space: normal; }
+  .refresh-hero__phrase { white-space: nowrap; display: inline-block; }
   .refresh-heading { font-size: clamp(1.6rem, 6.4vw, 2rem); }
   .refresh-price p.refresh-price__amount { font-size: clamp(1.6rem, 7vw, 2.25rem); }
   .refresh-stat p.refresh-stat__after { font-size: clamp(1.8rem, 7.6vw, 2.5rem); }
@@ -320,12 +326,53 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 /* 図解・イラスト・グラフ（文字を置き換える） */
 .refresh-illustration { width: 72px; height: auto; color: var(--refresh-green); margin-bottom: 12px; }
 .refresh-process-diagram { margin: 4px 0 26px; }
-.refresh-process-diagram > svg { width: 100%; height: auto; display: block; }
+.refresh-process-diagram__desktop { width: 100%; height: auto; display: block; }
 .refresh-process-diagram__line { stroke: #9db8a2; stroke-width: 3; stroke-linecap: round; }
 .refresh-process-diagram circle { fill: #fff; stroke: var(--refresh-green); stroke-width: 2.5; }
 .refresh-process-diagram__number { fill: var(--refresh-green); font-size: 24px; font-weight: 800; }
 .refresh-process-diagram__heading { fill: var(--refresh-ink); font-size: 21px; font-weight: 800; }
 .refresh-process-diagram__copy { fill: var(--refresh-muted); font-size: 16px; }
+/* スマホ用縦並びレイアウト */
+.refresh-process-diagram__mobile { display: none; }
+.refresh-process-diagram__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--refresh-border);
+  border-radius: 12px;
+  background: #fff;
+}
+.refresh-process-diagram__step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.refresh-process-diagram__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 2px solid var(--refresh-green);
+  border-radius: 50%;
+  background: #fff;
+}
+.refresh-process-diagram__step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.refresh-process-diagram__step-text strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--refresh-ink);
+}
+.refresh-process-diagram__step-text span:last-child {
+  font-size: .85rem;
+  color: var(--refresh-muted);
+}
 .refresh-chart { display: grid; gap: 7px; margin-block: 14px 10px; font-size: .78rem; }
 .refresh-chart__row { display: grid; grid-template-columns: 1.4em 1fr auto; align-items: center; gap: 8px; }
 .refresh-chart__row > span:first-child { color: var(--refresh-muted); font-weight: 700; }
@@ -335,8 +382,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-chart__bar--before { background: #b9c6b4; }
 .refresh-chart__bar--after { background: var(--refresh-green); }
 @media (max-width: 760px) {
-  .refresh-process-diagram__heading { font-size: 26px; }
-  .refresh-process-diagram__copy { font-size: 20px; }
+  .refresh-process-diagram__desktop { display: none; }
+  .refresh-process-diagram__mobile { display: block; }
   .refresh-illustration { width: 60px; }
 }
 
