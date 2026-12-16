@@ -25,6 +25,7 @@ Next.js 16 + TypeScript + Tailwind CSS で構築した個人ポートフォリ�
 12. [Analytics・KPI計測](#12-analyticskpi計測)
 13. [引き継ぎメモ](#13-引き継ぎメモ)
 14. [TODO](#14-todo)
+15. [RKPC での開発の流れ](#15-rkpc-での開発の流れ)
 
 ---
 
@@ -655,3 +656,11 @@ Instagram Graph API または埋め込みウィジェットを使用。
 - [ ] 記事追加フローのスクリプト化
 - [ ] ダークモード対応
 - [ ] パフォーマンス最適化（画像のWebP変換など）
+
+---
+
+## 15. RKPC での開発の流れ
+
+- イシューに `rkpc` ラベルを付けると、RKPC の Antigravity CLI（agy）が作業します。
+- ブランチ `rkpc/issue-<番号>` で作業し、PR を作ります。PR の本文には `Closes #<番号>` を入れます。
+- マージは金城さんの OK のあとです。
