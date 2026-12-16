@@ -38,7 +38,7 @@
   padding-block: clamp(34px, 5.5vw, 82px) 36px;
   display: grid;
   grid-template-columns: 1.18fr 1fr;
-  align-items: center;
+  align-items: start;
   gap: 34px clamp(28px, 5vw, 84px);
 }
 .refresh-badge {
@@ -58,6 +58,7 @@
   line-height: 1.35;
   letter-spacing: -.03em;
   overflow-wrap: normal;
+  word-break: keep-all;
 }
 .refresh-hero h1 span { display: block; }
 /* Hero entrance in CSS (was GSAP): starts at first paint, no JS needed.
@@ -75,7 +76,7 @@
   border-radius: 12px;
   background: #dce8db;
 }
-.refresh-hero__photo img { object-fit: cover; object-position: center; height: calc(100% + 12px) !important; top: -12px !important; }
+.refresh-hero__photo img { object-fit: cover; object-position: 70% center; height: calc(100% + 12px) !important; top: -12px !important; }
 .refresh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 24px 10px; }
 .refresh-button {
   display: inline-flex;
