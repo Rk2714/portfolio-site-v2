@@ -87,7 +87,7 @@ export default function ToolList() {
           </div>
           <div>
             <p className="refresh-tools-list__label">業務自動化・ノーコード</p>
-            <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} tone="refresh-chip--nocode" />)}</ul>
+            <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>
             <p className="refresh-tools-list__label">対応可（要相談）</p>
