@@ -176,7 +176,7 @@ export default function Home() {
           <section className="refresh-hero refresh-shell" id="home-hero" aria-labelledby="home-title">
             <div>
               <p className="refresh-badge" data-hero-item>沖縄｜AI導入・業務改善コンサルタント</p>
-              <h1 id="home-title"><span data-hero-line>現場は頑張っているのに、</span><span data-hero-line>事務が追いつかない。</span></h1>
+              <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
               <p className="refresh-hero__intro" data-hero-item>うまく回っていないと分かっているのに、どこから手をつければいいか分からない。そんな現場の事務を、記録・請求・集計から一つ選んで、60分で整理します。看護師として現場で働いてきた金城が、今のやり方を活かしながら、手間を減らせる所を一緒に考えます。</p>
               <div data-hero-item>
                 <div className="refresh-actions">
