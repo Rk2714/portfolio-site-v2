@@ -66,8 +66,9 @@ export function ProcessDiagram() {
   ];
   return (
     <figure className="refresh-process-diagram" aria-label="初回相談から次の支援までの流れ">
-      <svg viewBox="0 0 900 132" role="img" aria-labelledby="process-diagram-title">
-        <title id="process-diagram-title">聞く、整理する、試すの3段階</title>
+      {/* PC幅用: 横並びSVG */}
+      <svg className="refresh-process-diagram__desktop" viewBox="0 0 900 132" role="img" aria-labelledby="process-diagram-title-desktop">
+        <title id="process-diagram-title-desktop">聞く、整理する、試すの3段階</title>
         <path className="refresh-process-diagram__line" data-flow-line d="M150 48H750" />
         {steps.map(({ heading, copy, Icon }, index) => {
           const x = 150 + index * 300;
@@ -83,6 +84,23 @@ export function ProcessDiagram() {
           );
         })}
       </svg>
+      {/* スマホ幅用: 縦並びHTML */}
+      <div className="refresh-process-diagram__mobile" role="img" aria-labelledby="process-diagram-title-mobile">
+        <span id="process-diagram-title-mobile" className="sr-only">聞く、整理する、試すの3段階</span>
+        <div className="refresh-process-diagram__steps">
+          {steps.map(({ heading, copy, Icon }) => (
+            <div key={heading} className="refresh-process-diagram__step">
+              <span className="refresh-process-diagram__icon">
+                <Icon width={22} height={22} strokeWidth={2} color="var(--refresh-green)" aria-hidden="true" />
+              </span>
+              <span className="refresh-process-diagram__step-text">
+                <strong>{heading}</strong>
+                <span>{copy}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
     </figure>
   );
 }

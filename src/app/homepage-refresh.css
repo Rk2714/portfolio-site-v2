@@ -320,12 +320,53 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 /* 図解・イラスト・グラフ（文字を置き換える） */
 .refresh-illustration { width: 72px; height: auto; color: var(--refresh-green); margin-bottom: 12px; }
 .refresh-process-diagram { margin: 4px 0 26px; }
-.refresh-process-diagram > svg { width: 100%; height: auto; display: block; }
+.refresh-process-diagram__desktop { width: 100%; height: auto; display: block; }
 .refresh-process-diagram__line { stroke: #9db8a2; stroke-width: 3; stroke-linecap: round; }
 .refresh-process-diagram circle { fill: #fff; stroke: var(--refresh-green); stroke-width: 2.5; }
 .refresh-process-diagram__number { fill: var(--refresh-green); font-size: 24px; font-weight: 800; }
 .refresh-process-diagram__heading { fill: var(--refresh-ink); font-size: 21px; font-weight: 800; }
 .refresh-process-diagram__copy { fill: var(--refresh-muted); font-size: 16px; }
+/* スマホ用縦並びレイアウト */
+.refresh-process-diagram__mobile { display: none; }
+.refresh-process-diagram__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--refresh-border);
+  border-radius: 12px;
+  background: #fff;
+}
+.refresh-process-diagram__step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.refresh-process-diagram__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 2px solid var(--refresh-green);
+  border-radius: 50%;
+  background: #fff;
+}
+.refresh-process-diagram__step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.refresh-process-diagram__step-text strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--refresh-ink);
+}
+.refresh-process-diagram__step-text span:last-child {
+  font-size: .85rem;
+  color: var(--refresh-muted);
+}
 .refresh-chart { display: grid; gap: 7px; margin-block: 14px 10px; font-size: .78rem; }
 .refresh-chart__row { display: grid; grid-template-columns: 1.4em 1fr auto; align-items: center; gap: 8px; }
 .refresh-chart__row > span:first-child { color: var(--refresh-muted); font-weight: 700; }
@@ -335,8 +376,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-chart__bar--before { background: #b9c6b4; }
 .refresh-chart__bar--after { background: var(--refresh-green); }
 @media (max-width: 760px) {
-  .refresh-process-diagram__heading { font-size: 26px; }
-  .refresh-process-diagram__copy { font-size: 20px; }
+  .refresh-process-diagram__desktop { display: none; }
+  .refresh-process-diagram__mobile { display: block; }
   .refresh-illustration { width: 60px; }
 }
 
