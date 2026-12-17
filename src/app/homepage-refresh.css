@@ -415,9 +415,9 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .before-after__arrow--mobile { display: none; }
 @media (max-width: 760px) {
   .before-after { flex-direction: column; gap: 20px; padding: 24px 16px; }
-  .before-after__items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 100%; }
-  .before-after__side--after .before-after__items { grid-template-columns: unset; max-width: 100%; }
-  .before-after__item { padding: 12px; font-size: .78rem; min-width: 80px; }
+  .before-after__items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; }
+  .before-after__side--after .before-after__items { grid-template-columns: repeat(3, 1fr); }
+  .before-after__item { padding: 12px; font-size: .78rem; }
   .before-after__icon { width: 44px; height: 44px; }
   .before-after__arrow--desktop { display: none; }
   .before-after__arrow--mobile { display: block; }
@@ -440,5 +440,5 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 @media (max-width: 760px) {
   .result-cards { grid-template-columns: 1fr; gap: 16px; }
   .result-card { padding: 20px; }
-  .result-card:last-child { max-width: 100%; }
+  .result-card:last-child { max-width: 100%; margin: 0; }
 }
