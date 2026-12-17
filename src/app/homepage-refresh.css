@@ -430,9 +430,14 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .result-card__number { font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 800; color: var(--refresh-green); line-height: 1; }
 .result-card__placeholder { font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 800; color: #aaa; line-height: 1; }
 .result-card__unit { font-size: 1rem; font-weight: 700; color: var(--refresh-green); white-space: nowrap; }
-.result-card__description { font-size: .85rem; color: var(--refresh-muted); line-height: 1.6; }
+.result-card__description { font-size: .85rem; color: var(--refresh-muted); line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }
 .result-card--placeholder { border-style: dashed; opacity: 0.7; }
+@media (max-width: 900px) {
+  .result-cards { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .result-card:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+}
 @media (max-width: 760px) {
   .result-cards { grid-template-columns: 1fr; gap: 16px; }
   .result-card { padding: 20px; }
+  .result-card:last-child { max-width: 100%; }
 }
