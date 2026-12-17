@@ -22,7 +22,7 @@ export default function BeforeAfterVisual() {
           {beforeItems.map(({ icon: Icon, label }) => (
             <div key={label} className="before-after__item">
               <span className="before-after__icon"><Icon size={24} aria-hidden="true" /></span>
-              <span>{label}</span>
+              <span className="nowrap">{label}</span>
             </div>
           ))}
         </div>
@@ -37,7 +37,7 @@ export default function BeforeAfterVisual() {
           {afterItems.map(({ icon: Icon, label }) => (
             <div key={label} className="before-after__item">
               <span className="before-after__icon"><Icon size={24} aria-hidden="true" /></span>
-              <span>{label}</span>
+              <span className="nowrap">{label}</span>
             </div>
           ))}
         </div>

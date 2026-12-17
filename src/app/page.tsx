@@ -201,7 +201,7 @@ export default function Home() {
           <section className="refresh-section refresh-tint" aria-labelledby="transform-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="transform-title">事務を軽くする</SectionHeading>
-              <p className="refresh-section__lead">紙や手入力に頼っていた作業を、自動化と連携で軽くします。</p>
+              <p className="refresh-section__lead"><span className="nowrap">紙や手入力に頼っていた作業を、</span><span className="nowrap">自動化と連携で軽くします。</span></p>
               <BeforeAfterVisual />
               <h3 className="refresh-subheading" style={{ marginTop: 40 }}>自社で測った結果</h3>
               <ResultCards />
