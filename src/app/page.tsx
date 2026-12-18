@@ -263,15 +263,35 @@ export default function Home() {
               </div>
               <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
               <div className="refresh-card refresh-dev-time">
+                <p className="refresh-dev-time__eyebrow">金城さんの考え方</p>
                 <h3>ツール作りに100時間かけない</h3>
-                <p>ゴールはツールを作ることではなく、業務改善です。ツール作りに時間をかけすぎると、本来の仕事が残ったままになります。僕が間に入って教えるので、ツール作りで止まりません。</p>
-                <div className="refresh-chart">
-                  <div className="refresh-chart__row"><span>やりがち</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>ツール作り 100時間</strong></div>
-                  <div className="refresh-chart__row"><span>やりがち</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>本来の仕事 100時間残ったまま</strong></div>
-                  <div className="refresh-chart__row"><span>このやり方</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></span><strong>ツール作り 10時間</strong></div>
-                  <div className="refresh-chart__row"><span>このやり方</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "100%" }} /></span><strong>残りの100時間を有効に使う</strong></div>
+                <p>ゴールはツールを作ることではなく、業務改善です。ツール作りが目的になると、作るほど時間が消えます。だから進め方を3つに分けています。</p>
+                <ol className="refresh-dev-time__steps">
+                  <li><strong>ゴールは業務改善</strong><span>ツールは手段。作ることが目的じゃない</span></li>
+                  <li><strong>完璧を先に作らない</strong><span>完璧なツールを先に作ると100時間かかる</span></li>
+                  <li><strong>10時間で使える形にする</strong><span>現場で使いながら、少しずつ直す</span></li>
+                </ol>
+                <p className="refresh-dev-time__example">たとえば、100時間の仕事の場合。</p>
+                <div className="refresh-dev-time__compare">
+                  <div className="refresh-dev-time__case refresh-dev-time__case--trap">
+                    <p className="refresh-dev-time__case-label">やりがちな形</p>
+                    <p className="refresh-dev-time__total"><strong>200</strong>時間<span>かかって、改善はまだゼロ</span></p>
+                    <div className="refresh-chart">
+                      <div className="refresh-chart__row"><span>ツール作り</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>100時間</strong></div>
+                      <div className="refresh-chart__row"><span>本来の仕事</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>100時間残ったまま</strong></div>
+                    </div>
+                  </div>
+                  <p className="refresh-dev-time__save">↓ 90時間浮く</p>
+                  <div className="refresh-dev-time__case refresh-dev-time__case--way">
+                    <p className="refresh-dev-time__case-label">金城さんのやり方</p>
+                    <p className="refresh-dev-time__total"><strong>110</strong>時間<span>で、改善が回り始める</span></p>
+                    <div className="refresh-chart">
+                      <div className="refresh-chart__row"><span>ツール作り</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></span><strong>10時間</strong></div>
+                      <div className="refresh-chart__row"><span>本来の仕事</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "100%" }} /></span><strong>100時間 ツールと一緒に有効に使う</strong></div>
+                    </div>
+                    <p className="refresh-dev-time__loop">↻ 使いながら直す。僕が間に入って教えるので、ツール作りで止まりません。</p>
+                  </div>
                 </div>
-                <p>10時間で作って、回しながらアップデート。残りの100時間を有効に使います。</p>
               </div>
             </div>
           </section>
