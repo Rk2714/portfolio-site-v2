@@ -246,7 +246,7 @@ export default function Home() {
           <section className="refresh-section" aria-labelledby="dev-support-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="dev-support-title">開発も、教えながら一緒に進めます。</SectionHeading>
-              <p className="refresh-section__lead">私はエンジニア出身ではありません。だからこそ、現場の人が分かる言葉で、教えながら一緒に作ります。講師の経験も活かして、作る過程そのものを一緒に進めます。大きく作らず、使う所から小さく始めます。</p>
+              <p className="refresh-section__lead">私はエンジニア出身ではありません。だからこそ、現場の人が分かる言葉で、教えながら一緒に作ります。看護師の頃から教育担当をしてきました。教えることが好きで、知識をみんなで共有するのが得意です。講師の経験も活かして、作る過程そのものを一緒に進めます。大きく作らず、使う所から小さく始めます。</p>
               <div className="refresh-grid refresh-grid--three">
                 <article className="refresh-card refresh-trend">
                   <AppWindow className="refresh-trend__icon" size={28} aria-hidden="true" />
@@ -262,6 +262,17 @@ export default function Home() {
                 </article>
               </div>
               <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
+              <div className="refresh-card refresh-dev-time">
+                <h3>ツール作りに100時間かけない</h3>
+                <p>ゴールはツールを作ることではなく、業務改善です。ツール作りに時間をかけすぎると、本来の仕事が残ったままになります。僕が間に入って教えるので、ツール作りで止まりません。</p>
+                <div className="refresh-chart">
+                  <div className="refresh-chart__row"><span>やりがち</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>ツール作り 100時間</strong></div>
+                  <div className="refresh-chart__row"><span>やりがち</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>本来の仕事 100時間残ったまま</strong></div>
+                  <div className="refresh-chart__row"><span>このやり方</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></span><strong>ツール作り 10時間</strong></div>
+                  <div className="refresh-chart__row"><span>このやり方</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "100%" }} /></span><strong>残りの100時間を有効に使う</strong></div>
+                </div>
+                <p>10時間で作って、回しながらアップデート。残りの100時間を有効に使います。</p>
+              </div>
             </div>
           </section>
 
