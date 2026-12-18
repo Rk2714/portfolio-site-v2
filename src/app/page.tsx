@@ -289,7 +289,7 @@ export default function Home() {
                       <div className="refresh-chart__row"><span>ツール作り</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></span><strong>10時間</strong></div>
                       <div className="refresh-chart__row"><span>本来の仕事</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "100%" }} /></span><strong>100時間 ツールと一緒に有効に使う</strong></div>
                     </div>
-                    <p className="refresh-dev-time__loop">↻ 使いながら直す。僕が間に入って教えるので、ツール作りで止まりません。</p>
+                    <p className="refresh-dev-time__loop">→ 使いながら直す。僕が間に入って教えるので、ツール作りで止まりません。</p>
                   </div>
                 </div>
               </div>

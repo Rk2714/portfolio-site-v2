@@ -392,6 +392,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-dev-time h3 { font-size: 1.25rem; margin-bottom: 8px; }
 .refresh-dev-time p { line-height: 1.8; }
 .refresh-dev-time .refresh-chart { margin-top: 16px; }
+.refresh-dev-time .refresh-chart__row { grid-template-columns: 5.5em 1fr auto; }
+.refresh-dev-time .refresh-chart__row > span:first-child { white-space: nowrap; }
 .refresh-dev-time__eyebrow { color: var(--refresh-green); font-weight: 800; font-size: .85rem; letter-spacing: .05em; margin-bottom: 4px !important; }
 .refresh-dev-time__steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; padding: 0; counter-reset: dev-step; }
 .refresh-dev-time__steps li { counter-increment: dev-step; display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--refresh-border); border-radius: 12px; background: #f6f9f3; }
