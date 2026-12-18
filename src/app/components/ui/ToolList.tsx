@@ -20,6 +20,14 @@ import SectionHeading from "./SectionHeading";
 // PLAUD Noteは公式のマークをクリーンなSVGで取得できなかったため、線画（Mic）のまま。
 // ノーコードツールは特定の製品名を出さないため、線画（Workflow）のまま。
 // 勝手に似せたロゴは作っていない。
+// 開発ツールは2026-12-19本人指示で自動化ツールの付近に追加：
+// Claude Code・Codex・Antigravity。表現は「教えながら一緒に作る」
+// （非エンジニア出身で、講師の経験を活かして教えながら進める、という趣旨）。
+// 各ツールの専用マークを使う（2026-12-19本人指示、会社の汎用ロゴではない）：
+// Claude CodeはSimple IconsのClaude Codeマーク、CodexはCodexのカラーマーク
+// （@lobehub/icons-static-svgのcodex-color）、AntigravityはAntigravityの
+// カラーマーク（同antigravity-color）。チップの表示は「ツール名（親のAI）」
+// の形：Claude Code（Claude）、Codex（GPT）、Antigravity（Gemini）。
 type ToolItem = {
   name: string;
   brandIcon?: string;
@@ -48,6 +56,11 @@ const automationTools: ToolItem[] = [
   { name: "Zapier", brandIcon: "/icons/brand/zapier.svg" },
   { name: "n8n", brandIcon: "/icons/brand/n8n.svg" },
   { name: "Dify", brandIcon: "/icons/brand/dify.svg" },
+];
+const devTools: ToolItem[] = [
+  { name: "Claude Code（Claude）", brandIcon: "/icons/brand/claude-code.svg" },
+  { name: "Codex（GPT）", brandIcon: "/icons/brand/codex.svg" },
+  { name: "Antigravity（Gemini）", brandIcon: "/icons/brand/antigravity.svg" },
 ];
 const consultTools: ToolItem[] = [{ name: "Copilot", brandIcon: "/icons/brand/copilot.svg" }];
 
@@ -88,6 +101,10 @@ export default function ToolList() {
           <div>
             <p className="refresh-tools-list__label">業務自動化・ノーコード</p>
             <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
+          </div>
+          <div>
+            <p className="refresh-tools-list__label">開発ツール（教えながら一緒に作る）</p>
+            <ul>{devTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>
             <p className="refresh-tools-list__label">対応可（要相談）</p>

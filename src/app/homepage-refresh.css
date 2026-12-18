@@ -388,6 +388,10 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 }
 
 .refresh-section__lead { color: var(--refresh-muted); max-width: 62ch; margin-bottom: 18px; font-size: 1.02rem; line-height: 1.9; }
+.refresh-dev-time { margin-top: 20px; }
+.refresh-dev-time h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.refresh-dev-time p { line-height: 1.8; }
+.refresh-dev-time .refresh-chart { margin-top: 16px; }
 .refresh-trend__icon { color: var(--refresh-green); margin-bottom: 10px; }
 .refresh-trend p:first-of-type { color: var(--refresh-green); font-weight: 750; margin-bottom: 7px; }
 .refresh-trend h3 { text-wrap: balance; line-height: 1.55; }
