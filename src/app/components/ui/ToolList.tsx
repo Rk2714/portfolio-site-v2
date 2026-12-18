@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Code, Mic, Workflow } from "lucide-react";
+import { Mic, Workflow } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 // 対応ツール：実績があるものだけを載せる（2026-12-12本人決定）。
@@ -21,12 +21,14 @@ import SectionHeading from "./SectionHeading";
 // ノーコードツールは特定の製品名を出さないため、線画（Workflow）のまま。
 // 勝手に似せたロゴは作っていない。
 // 開発ツールは2026-12-19本人指示で自動化ツールの付近に追加：
-// Claude Code・Codex・Antigravity。現場で使う小さな仕組みづくりに使う。
-// 公式アイコンは使わず線画（Code）のまま。詳しくは下の「開発の対応」セクション。
+// Claude Code・Codex・Antigravity。表現は「教えながら一緒に作る」
+// （非エンジニア出身で、講師の経験を活かして教えながら進める、という趣旨）。
+// 公式アイコンを使う（2026-12-19本人指示）：Claude CodeはClaudeの公式アイコン、
+// CodexはOpenAIの公式アイコン、AntigravityはGoogleの公式「G」マーク。
 type ToolItem = {
   name: string;
   brandIcon?: string;
-  lineIcon?: "mic" | "workflow" | "code";
+  lineIcon?: "mic" | "workflow";
 };
 
 const favoriteTools: ToolItem[] = [
@@ -53,9 +55,9 @@ const automationTools: ToolItem[] = [
   { name: "Dify", brandIcon: "/icons/brand/dify.svg" },
 ];
 const devTools: ToolItem[] = [
-  { name: "Claude Code", lineIcon: "code" },
-  { name: "Codex", lineIcon: "code" },
-  { name: "Antigravity", lineIcon: "code" },
+  { name: "Claude Code", brandIcon: "/icons/brand/claude.svg" },
+  { name: "Codex", brandIcon: "/icons/brand/chatgpt.svg" },
+  { name: "Antigravity", brandIcon: "/icons/brand/google-workspace.svg" },
 ];
 const consultTools: ToolItem[] = [{ name: "Copilot", brandIcon: "/icons/brand/copilot.svg" }];
 
@@ -66,8 +68,6 @@ function ToolChip({ tool, tone }: { tool: ToolItem; tone?: string }) {
         <Image className="refresh-chip__icon" src={tool.brandIcon} alt="" width={20} height={20} />
       ) : tool.lineIcon === "mic" ? (
         <Mic className="refresh-chip__icon refresh-chip__icon--lucide" size={16} aria-hidden="true" />
-      ) : tool.lineIcon === "code" ? (
-        <Code className="refresh-chip__icon refresh-chip__icon--lucide" size={16} aria-hidden="true" />
       ) : (
         <Workflow className="refresh-chip__icon refresh-chip__icon--lucide" size={16} aria-hidden="true" />
       )}
@@ -100,7 +100,7 @@ export default function ToolList() {
             <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>
-            <p className="refresh-tools-list__label">開発ツール（小さな仕組みづくり）</p>
+            <p className="refresh-tools-list__label">開発ツール（教えながら一緒に作る）</p>
             <ul>{devTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>

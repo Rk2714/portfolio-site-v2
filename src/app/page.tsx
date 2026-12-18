@@ -245,8 +245,8 @@ export default function Home() {
 
           <section className="refresh-section" aria-labelledby="dev-support-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="dev-support-title">AIの力を借りて、現場で使う小さな仕組みも作ります。</SectionHeading>
-              <p className="refresh-section__lead">道具の使い方だけでなく、現場で使う小さなアプリや仕組みづくりもお手伝いします。大きく作らず、使う所から小さく始めます。</p>
+              <SectionHeading id="dev-support-title">開発も、教えながら一緒に進めます。</SectionHeading>
+              <p className="refresh-section__lead">私はエンジニア出身ではありません。だからこそ、現場の人が分かる言葉で、教えながら一緒に作ります。講師の経験も活かして、作る過程そのものを一緒に進めます。大きく作らず、使う所から小さく始めます。</p>
               <div className="refresh-grid refresh-grid--three">
                 <article className="refresh-card refresh-trend">
                   <AppWindow className="refresh-trend__icon" size={28} aria-hidden="true" />
@@ -254,7 +254,7 @@ export default function Home() {
                 </article>
                 <article className="refresh-card refresh-trend">
                   <Code className="refresh-trend__icon" size={28} aria-hidden="true" />
-                  <p>AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code、Codex、AntigravityといったAIの開発ツールを使って、試作品を速く作ります。作ったものは現場で確かめてから、少しずつ整えます。</p>
+                  <p>AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code、Codex、AntigravityといったAIの開発ツールを使って、試作品を速く作ります。どう作っているかも分かる言葉で説明しながら進めるので、現場で確かめてから、少しずつ整えられます。</p>
                 </article>
                 <article className="refresh-card refresh-trend">
                   <Handshake className="refresh-trend__icon" size={28} aria-hidden="true" />
