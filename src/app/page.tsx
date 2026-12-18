@@ -254,7 +254,7 @@ export default function Home() {
                 </article>
                 <article className="refresh-card refresh-trend">
                   <Code className="refresh-trend__icon" size={28} aria-hidden="true" />
-                  <p>AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code、Codex、AntigravityといったAIの開発ツールを使って、試作品を速く作ります。どう作っているかも分かる言葉で説明しながら進めるので、現場で確かめてから、少しずつ整えられます。</p>
+                  <p>AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code（Claude）、Codex（GPT）、Antigravity（Gemini）といったAIの開発ツールを使って、試作品を速く作ります。どう作っているかも分かる言葉で説明しながら進めるので、現場で確かめてから、少しずつ整えられます。</p>
                 </article>
                 <article className="refresh-card refresh-trend">
                   <Handshake className="refresh-trend__icon" size={28} aria-hidden="true" />

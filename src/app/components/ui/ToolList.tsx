@@ -23,8 +23,11 @@ import SectionHeading from "./SectionHeading";
 // 開発ツールは2026-12-19本人指示で自動化ツールの付近に追加：
 // Claude Code・Codex・Antigravity。表現は「教えながら一緒に作る」
 // （非エンジニア出身で、講師の経験を活かして教えながら進める、という趣旨）。
-// 公式アイコンを使う（2026-12-19本人指示）：Claude CodeはClaudeの公式アイコン、
-// CodexはOpenAIの公式アイコン、AntigravityはGoogleの公式「G」マーク。
+// 各ツールの専用マークを使う（2026-12-19本人指示、会社の汎用ロゴではない）：
+// Claude CodeはSimple IconsのClaude Codeマーク、CodexはCodexのカラーマーク
+// （@lobehub/icons-static-svgのcodex-color）、AntigravityはAntigravityの
+// カラーマーク（同antigravity-color）。チップの表示は「ツール名（親のAI）」
+// の形：Claude Code（Claude）、Codex（GPT）、Antigravity（Gemini）。
 type ToolItem = {
   name: string;
   brandIcon?: string;
@@ -55,9 +58,9 @@ const automationTools: ToolItem[] = [
   { name: "Dify", brandIcon: "/icons/brand/dify.svg" },
 ];
 const devTools: ToolItem[] = [
-  { name: "Claude Code", brandIcon: "/icons/brand/claude.svg" },
-  { name: "Codex", brandIcon: "/icons/brand/chatgpt.svg" },
-  { name: "Antigravity", brandIcon: "/icons/brand/google-workspace.svg" },
+  { name: "Claude Code（Claude）", brandIcon: "/icons/brand/claude-code.svg" },
+  { name: "Codex（GPT）", brandIcon: "/icons/brand/codex.svg" },
+  { name: "Antigravity（Gemini）", brandIcon: "/icons/brand/antigravity.svg" },
 ];
 const consultTools: ToolItem[] = [{ name: "Copilot", brandIcon: "/icons/brand/copilot.svg" }];
 
