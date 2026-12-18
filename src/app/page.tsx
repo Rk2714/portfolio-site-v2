@@ -274,7 +274,7 @@ export default function Home() {
                 <p className="refresh-dev-time__save">↓ 90時間浮く</p>
                 <div className="refresh-dev-time__row refresh-dev-time__row--way">
                   <p className="refresh-dev-time__row-head"><span>金城さんのやり方</span><strong>合計 110時間</strong></p>
-                  <div className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></span></div>
+                  <div className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></div>
                   <p className="refresh-dev-time__row-caption">ツール作り 10時間 ＋ 本来の仕事 100時間 ＝ 改善が回り始める</p>
                 </div>
                 <p className="refresh-dev-time__note">本来の仕事100時間は、どちらの形でも同じ。違うのはツール作りにかける時間だけ。（たとえば、100時間の仕事の場合）</p>
