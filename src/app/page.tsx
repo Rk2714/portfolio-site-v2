@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, Mic, Sparkles, Workflow } from "lucide-react";
+import { AppWindow, ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, Code, Handshake, Mic, Sparkles, Workflow } from "lucide-react";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
@@ -240,6 +240,28 @@ export default function Home() {
                 ))}
               </div>
               <p className="refresh-section__note">組み合わせの例は、現場の困りごとに合わせて選べます。対応できる範囲は、初回相談で一緒に確認します。</p>
+            </div>
+          </section>
+
+          <section className="refresh-section" aria-labelledby="dev-support-title">
+            <div className="refresh-shell" data-reveal>
+              <SectionHeading id="dev-support-title">AIの力を借りて、現場で使う小さな仕組みも作ります。</SectionHeading>
+              <p className="refresh-section__lead">道具の使い方だけでなく、現場で使う小さなアプリや仕組みづくりもお手伝いします。大きく作らず、使う所から小さく始めます。</p>
+              <div className="refresh-grid refresh-grid--three">
+                <article className="refresh-card refresh-trend">
+                  <AppWindow className="refresh-trend__icon" size={28} aria-hidden="true" />
+                  <p>現場で使う小さなアプリ</p><h3>記録や集計、予約の流れを形にする</h3><p>記録や集計、予約の流れなど、現場で毎日使う小さなアプリや仕組みを一緒に作ります。まず困っている所を一つ選んで、形にします。</p>
+                </article>
+                <article className="refresh-card refresh-trend">
+                  <Code className="refresh-trend__icon" size={28} aria-hidden="true" />
+                  <p>AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code、Codex、AntigravityといったAIの開発ツールを使って、試作品を速く作ります。作ったものは現場で確かめてから、少しずつ整えます。</p>
+                </article>
+                <article className="refresh-card refresh-trend">
+                  <Handshake className="refresh-trend__icon" size={28} aria-hidden="true" />
+                  <p>伴走・セッションの延長で</p><h3>まず初回相談で、作るものを決める</h3><p>開発の対応は、法人伴走や個別セッションの延長です。新しい料金はありません。まず初回相談で、作るものと進め方を一緒に決めます。</p>
+                </article>
+              </div>
+              <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
             </div>
           </section>
 
