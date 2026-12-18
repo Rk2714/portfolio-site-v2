@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mic, Workflow } from "lucide-react";
+import { Code, Mic, Workflow } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 // 対応ツール：実績があるものだけを載せる（2026-12-12本人決定）。
@@ -20,10 +20,13 @@ import SectionHeading from "./SectionHeading";
 // PLAUD Noteは公式のマークをクリーンなSVGで取得できなかったため、線画（Mic）のまま。
 // ノーコードツールは特定の製品名を出さないため、線画（Workflow）のまま。
 // 勝手に似せたロゴは作っていない。
+// 開発ツールは2026-12-19本人指示で自動化ツールの付近に追加：
+// Claude Code・Codex・Antigravity。現場で使う小さな仕組みづくりに使う。
+// 公式アイコンは使わず線画（Code）のまま。詳しくは下の「開発の対応」セクション。
 type ToolItem = {
   name: string;
   brandIcon?: string;
-  lineIcon?: "mic" | "workflow";
+  lineIcon?: "mic" | "workflow" | "code";
 };
 
 const favoriteTools: ToolItem[] = [
@@ -49,6 +52,11 @@ const automationTools: ToolItem[] = [
   { name: "n8n", brandIcon: "/icons/brand/n8n.svg" },
   { name: "Dify", brandIcon: "/icons/brand/dify.svg" },
 ];
+const devTools: ToolItem[] = [
+  { name: "Claude Code", lineIcon: "code" },
+  { name: "Codex", lineIcon: "code" },
+  { name: "Antigravity", lineIcon: "code" },
+];
 const consultTools: ToolItem[] = [{ name: "Copilot", brandIcon: "/icons/brand/copilot.svg" }];
 
 function ToolChip({ tool, tone }: { tool: ToolItem; tone?: string }) {
@@ -58,6 +66,8 @@ function ToolChip({ tool, tone }: { tool: ToolItem; tone?: string }) {
         <Image className="refresh-chip__icon" src={tool.brandIcon} alt="" width={20} height={20} />
       ) : tool.lineIcon === "mic" ? (
         <Mic className="refresh-chip__icon refresh-chip__icon--lucide" size={16} aria-hidden="true" />
+      ) : tool.lineIcon === "code" ? (
+        <Code className="refresh-chip__icon refresh-chip__icon--lucide" size={16} aria-hidden="true" />
       ) : (
         <Workflow className="refresh-chip__icon refresh-chip__icon--lucide" size={16} aria-hidden="true" />
       )}
@@ -88,6 +98,10 @@ export default function ToolList() {
           <div>
             <p className="refresh-tools-list__label">業務自動化・ノーコード</p>
             <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
+          </div>
+          <div>
+            <p className="refresh-tools-list__label">開発ツール（小さな仕組みづくり）</p>
+            <ul>{devTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
           </div>
           <div>
             <p className="refresh-tools-list__label">対応可（要相談）</p>
