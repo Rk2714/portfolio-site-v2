@@ -263,15 +263,22 @@ export default function Home() {
               </div>
               <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
               <div className="refresh-card refresh-dev-time">
+                <p className="refresh-dev-time__eyebrow">Yazirusiの考え方</p>
                 <h3>ツール作りに100時間かけない</h3>
-                <p>ゴールはツールを作ることではなく、業務改善です。ツール作りに時間をかけすぎると、本来の仕事が残ったままになります。僕が間に入って教えるので、ツール作りで止まりません。</p>
-                <div className="refresh-chart">
-                  <div className="refresh-chart__row"><span>やりがち</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>ツール作り 100時間</strong></div>
-                  <div className="refresh-chart__row"><span>やりがち</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></span><strong>本来の仕事 100時間残ったまま</strong></div>
-                  <div className="refresh-chart__row"><span>このやり方</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></span><strong>ツール作り 10時間</strong></div>
-                  <div className="refresh-chart__row"><span>このやり方</span><span className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "100%" }} /></span><strong>残りの100時間を有効に使う</strong></div>
+                <p>100時間の作業に、完璧なツールを作ろうとすると50〜100時間かかってしまう。だから10時間でミニマムなものを作ってスタートします。</p>
+                <p className="refresh-dev-time__legend"><span className="refresh-dev-time__swatch refresh-dev-time__swatch--tool" />ツール作り<span className="refresh-dev-time__swatch refresh-dev-time__swatch--work" />実際の作業</p>
+                <div className="refresh-dev-time__row refresh-dev-time__row--trap">
+                  <p className="refresh-dev-time__row-head"><span>やりがちな形</span><strong>合計 150〜200時間</strong></p>
+                  <div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-tool" style={{ width: "50%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-work" style={{ width: "50%" }} /></div>
+                  <p className="refresh-dev-time__row-caption">ツール構築 50〜100時間 ＋ 作業 100時間 ＝ 作業は100時間のまま</p>
                 </div>
-                <p>10時間で作って、回しながらアップデート。残りの100時間を有効に使います。</p>
+                <div className="refresh-dev-time__row refresh-dev-time__row--way">
+                  <p className="refresh-dev-time__row-head"><span>Yazirusiのやり方</span><strong>合計 100時間</strong></p>
+                  <div className="refresh-dev-time__bar-wrap"><div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--way-tool" style={{ width: "10%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--way-work" style={{ width: "90%" }} /></div><span className="refresh-dev-time__save">50〜100時間浮く</span></div>
+                  <p className="refresh-dev-time__row-caption">ツール構築 10時間 ＋ 作業 90時間 ＝ 作業が10時間縮む</p>
+                </div>
+                <p className="refresh-dev-time__loop">作る（10時間） → 使う → 直す を小さく回す</p>
+                <p className="refresh-dev-time__note">みんなで改善と実行を繰り返すほど、作業が速くなる。（たとえば、100時間の仕事の場合）</p>
               </div>
             </div>
           </section>
