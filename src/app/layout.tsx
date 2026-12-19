@@ -7,6 +7,7 @@ import "@fontsource-variable/noto-sans-jp";
 import "./globals.css";
 import "./site-refresh.css";
 import AnalyticsProvider from "./components/AnalyticsProvider";
+import SiteMotion from "./components/SiteMotion";
 import { SITE_URL } from "../lib/site-config";
 
 export const metadata: Metadata = {
@@ -64,7 +65,9 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body>
-        {children}
+        <SiteMotion>
+          {children}
+        </SiteMotion>
         <AnalyticsProvider />
       </body>
     </html>

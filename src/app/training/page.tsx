@@ -61,13 +61,13 @@ export default function TrainingPage() {
         </aside>
       </section>
 
-      <section className="training-section home-shell" aria-labelledby="training-topics-title">
+      <section className="training-section home-shell" data-reveal aria-labelledby="training-topics-title">
         <p className="training-kicker">学べること</p><h2 id="training-topics-title">道具からでも、<br />仕事の困りごとからでも。</h2>
         <div className="training-topics">{TRAINING_TOPICS.map(topic => <article key={topic.number}><span>{topic.number}</span><div><h3>{topic.title}</h3><p>{topic.description}</p><p className="training-small">{topic.examples}</p></div></article>)}</div>
         <div className="training-creative"><h3>画像・動画・デザインの活用もご相談ください。</h3><p>クリエイティブ分野は、ご希望と難易度を確認し、対応範囲と追加料金を個別にご案内します。その他のAIツールも、使いたい内容をお聞かせください。</p></div>
       </section>
 
-      <section id="training-plans" className="training-section training-plans home-shell" aria-labelledby="training-plans-title">
+      <section id="training-plans" className="training-section training-plans home-shell" data-reveal aria-labelledby="training-plans-title">
         <p className="training-kicker">スタート記念価格 / 1組あたり・税込</p><h2 id="training-plans-title">2名でも、5名でも。<br />同じ料金で学べます。</h2>
         <p>6名以上はお問い合わせください。人数と内容に応じて、相場に合わせてお見積りします。オンライン・訪問のどちらもご相談いただけます。</p>
         <div className="training-cards">{TRAINING_OFFERS.map(offer => <article id={offer.id} key={offer.id}>
@@ -79,17 +79,17 @@ export default function TrainingPage() {
         <div className="training-included"><div><h3>料金に含むもの</h3><p>事前打合せ30分1回、既存教材の選定・軽微な例の調整、配布資料、当日の質疑。</p></div><div><h3>別途ご相談するもの</h3><p>訪問交通費・必要な宿泊費、有料ツール、専用教材の新規制作、PCやアカウントの個別整備、システム開発、研修後の継続支援。</p></div></div>
       </section>
 
-      <section className="training-host home-shell" aria-labelledby="training-host-title">
+      <section className="training-host home-shell" data-reveal aria-labelledby="training-host-title">
         <Image src="/images/kinjo-working.webp" alt="Yazirusi代表・講師の金城竜弥" width={600} height={450} sizes="(max-width: 760px) 100vw, 40vw" />
         <div><p className="training-kicker">講師について</p><h2 id="training-host-title">金城 竜弥<span>AI導入・業務改善コンサルタント／看護師経験 約15年</span></h2><p>医療・介護をはじめとする現場での経験をもとに、業務の整理とAIの活用を支援しています。操作の不安や経験の違いを伺い、普段の仕事で試せる内容に整えます。</p><Link className="training-text-link" href="/#profile">プロフィールを見る →</Link></div>
       </section>
 
-      <section className="training-section home-shell" aria-labelledby="training-faq-title">
+      <section className="training-section home-shell" data-reveal aria-labelledby="training-faq-title">
         <p className="training-kicker">受講前の確認</p><h2 id="training-faq-title">よくあるご質問</h2>
         <div className="training-faq">{TRAINING_FAQ.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
       </section>
 
-      <section className="training-contact home-shell" aria-labelledby="training-contact-title">
+      <section className="training-contact home-shell" data-reveal aria-labelledby="training-contact-title">
         <div><p className="training-kicker">内容が決まっていなくても大丈夫です</p><h2 id="training-contact-title">「この作業、楽になる？」<br />からご相談ください。</h2><p>人数・希望時期・オンラインか訪問かを伺い、研修内容をご提案します。</p></div>
         <TrainingInquiry />
       </section>

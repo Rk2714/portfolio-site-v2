@@ -70,7 +70,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="price-overview" className="pr-overview home-shell" aria-labelledby="price-overview-title">
+      <section id="price-overview" className="pr-overview home-shell" data-reveal aria-labelledby="price-overview-title">
         <div className="pr-section-heading"><p className="pr-eyebrow">個別セッション</p><h2 id="price-overview-title">すべての回数・料金を一覧で。</h2><p>個人・法人共通。個別セッションはすべて税込、法人伴走は月10万円（税抜）です。各回の参加者は1名。購入済みの条件は変わりません。</p></div>
         <div className="pr-overview__tables">
           {(["consultation", "practice"] as const).map(service => <table key={service}>
@@ -83,7 +83,7 @@ export default function PricingPage() {
         <a className="pr-text-link" href="#plans">内容を比べてプランを選ぶ <ArrowDown size={17} aria-hidden="true" /></a>
       </section>
 
-      <section className="pr-accompaniment home-shell" aria-labelledby="accompaniment-title">
+      <section className="pr-accompaniment home-shell" data-reveal aria-labelledby="accompaniment-title">
         <div className="pr-accompaniment__card">
           <p className="pr-eyebrow">法人伴走</p>
           <h2 id="accompaniment-title">法人伴走（チームで定着させたい事業所向け）</h2>
@@ -99,7 +99,7 @@ export default function PricingPage() {
 
       <PricingViewer />
 
-      <section className="pr-start home-shell" aria-labelledby="start-title">
+      <section className="pr-start home-shell" data-reveal aria-labelledby="start-title">
         <div className="pr-section-heading"><p className="pr-eyebrow">個別セッションのご利用の流れ</p><h2 id="start-title">内容を確かめてから、<br className="pr-mobile-break" />お申し込み。</h2><p>相談から当日のご案内まで、公式LINEでやり取りします。</p></div>
         <ol className="pr-steps">
           {[
@@ -114,17 +114,17 @@ export default function PricingPage() {
 
       <TrainingOverview />
 
-      <section className="pr-custom home-shell" aria-labelledby="custom-title">
+      <section className="pr-custom home-shell" data-reveal aria-labelledby="custom-title">
         <div className="pr-custom__icon"><PencilRuler size={36} strokeWidth={1.4} aria-hidden="true" /></div>
         <div><p className="pr-eyebrow">制作・組織への導入</p><h2 id="custom-title">まとまったご依頼は、<br />対応範囲から一緒に。</h2><p>完成までのシステム制作、外部サービスとの連携、組織全体への導入は、業務と対応範囲を確認してお見積もりします。</p><ul><li><Check size={16} aria-hidden="true" />業務の整理と要件確認</li><li><Check size={16} aria-hidden="true" />制作・導入する範囲の合意</li><li><Check size={16} aria-hidden="true" />料金と進め方の事前提示</li></ul></div>
         <a className="pr-button pr-button--outline" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">LINEで支援範囲を相談 <ArrowRight size={17} aria-hidden="true" /></a>
       </section>
 
-      <section className="pr-faq home-shell" aria-labelledby="faq-title">
+      <section className="pr-faq home-shell" data-reveal aria-labelledby="faq-title">
         <div className="pr-section-heading"><p className="pr-eyebrow">ご利用前の確認</p><h2 id="faq-title">よくあるご質問</h2></div>
         <div className="pr-faq__items">{questions.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div>
       </section>
-      <section className="pr-contact"><div className="home-shell"><p className="pr-eyebrow">まずは今の困りごとから</p><h2>何を頼めるか、<br />話してから決めましょう。</h2><p>必要な支援と、次に取り組むことを一緒に整理します。</p><a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer"><span className="pr-button__label">LINEで初回相談を申し込む<span className="pr-button__price">（60分・5,000円）</span></span> <ArrowRight size={18} aria-hidden="true" /></a><Link className="pr-back" href="/">ホームへ戻る</Link></div></section>
+      <section className="pr-contact" data-reveal><div className="home-shell"><p className="pr-eyebrow">まずは今の困りごとから</p><h2>何を頼めるか、<br />話してから決めましょう。</h2><p>必要な支援と、次に取り組むことを一緒に整理します。</p><a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer"><span className="pr-button__label">LINEで初回相談を申し込む<span className="pr-button__price">（60分・5,000円）</span></span> <ArrowRight size={18} aria-hidden="true" /></a><Link className="pr-back" href="/">ホームへ戻る</Link></div></section>
     </main>
     <Footer />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
