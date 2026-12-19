@@ -3926,3 +3926,25 @@ summary:focus-visible {
 .support-purchase-flow p { line-height:1.9; }
 .support-plan { scroll-margin-top:110px; }
 @media(max-width:760px) { .support-plans { grid-template-columns:1fr; } .support-plan { padding:24px; } .support-purchase-flow { padding:22px; } .support-plan .home-button { width:100%; white-space:normal; text-align:center; } }
+
+/* Smooth <details> open/close (FAQ on /pricing and /training, 法人向けフォーム,
+   media details and transcript). Modern browsers animate the height via
+   ::details-content; every browser also gets the content fade as a fallback,
+   so opening never snaps. Easing matches the site motion spec (ease-out). */
+details::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out;
+  opacity: 0;
+}
+details[open]::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+details::details-content > * { overflow: hidden; min-height: 0; }
+details[open] > :not(summary) { animation: refresh-details-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes refresh-details-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  details::details-content { transition: none; }
+  details[open] > :not(summary) { animation: none; }
+}
