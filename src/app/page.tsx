@@ -271,7 +271,7 @@ export default function Home() {
                   <div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-tool" style={{ width: "50%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-work" style={{ width: "50%" }} /></div>
                   <p className="refresh-dev-time__row-caption">ツール構築 50〜100時間 ＋ 作業 100時間 ＝ 作業は100時間のまま</p>
                 </div>
-                <p className="refresh-dev-time__loop">↻ 作る（10時間） → 使う → 直す を小さく回す</p>
+                <p className="refresh-dev-time__loop">作る（10時間） → 使う → 直す を小さく回す</p>
                 <div className="refresh-dev-time__row refresh-dev-time__row--way">
                   <p className="refresh-dev-time__row-head"><span>金城さんのやり方</span><strong>合計 100時間</strong></p>
                   <div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--way-tool" style={{ width: "5%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--way-work" style={{ width: "45%" }} /></div>
