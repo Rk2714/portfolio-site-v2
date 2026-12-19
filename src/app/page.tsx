@@ -265,19 +265,19 @@ export default function Home() {
               <div className="refresh-card refresh-dev-time">
                 <p className="refresh-dev-time__eyebrow">金城さんの考え方</p>
                 <h3>ツール作りに100時間かけない</h3>
-                <p>ゴールは業務改善。完璧なツールは先に作らない。10時間で使える形にして、使いながら直します。</p>
+                <p>100時間の作業に、完璧なツールを作ろうとすると50〜100時間かかってしまう。だから10時間でミニマムなものを作ってスタートします。</p>
                 <div className="refresh-dev-time__row refresh-dev-time__row--trap">
-                  <p className="refresh-dev-time__row-head"><span>やりがちな形</span><strong>合計 200時間</strong></p>
-                  <div className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--before" style={{ width: "100%" }} /></div>
-                  <p className="refresh-dev-time__row-caption">ツール作り 100時間 ＋ 本来の仕事 100時間 ＝ 改善はまだゼロ</p>
+                  <p className="refresh-dev-time__row-head"><span>やりがちな形</span><strong>合計 150〜200時間</strong></p>
+                  <div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-tool" style={{ width: "50%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-work" style={{ width: "50%" }} /></div>
+                  <p className="refresh-dev-time__row-caption">ツール構築 50〜100時間 ＋ 作業 100時間 ＝ 作業は100時間のまま</p>
                 </div>
-                <p className="refresh-dev-time__save">↓ 90時間浮く</p>
+                <p className="refresh-dev-time__loop">↻ 作る（10時間） → 使う → 直す を小さく回す</p>
                 <div className="refresh-dev-time__row refresh-dev-time__row--way">
-                  <p className="refresh-dev-time__row-head"><span>金城さんのやり方</span><strong>合計 110時間</strong></p>
-                  <div className="refresh-chart__track"><span className="refresh-chart__bar refresh-chart__bar--after" style={{ width: "10%" }} /></div>
-                  <p className="refresh-dev-time__row-caption">ツール作り 10時間 ＋ 本来の仕事 100時間 ＝ 改善が回り始める</p>
+                  <p className="refresh-dev-time__row-head"><span>金城さんのやり方</span><strong>合計 100時間</strong></p>
+                  <div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--way-tool" style={{ width: "5%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--way-work" style={{ width: "45%" }} /></div>
+                  <p className="refresh-dev-time__row-caption">ツール構築 10時間 ＋ 作業 90時間 ＝ 作業が10時間縮む</p>
                 </div>
-                <p className="refresh-dev-time__note">本来の仕事100時間は、どちらの形でも同じ。違うのはツール作りにかける時間だけ。（たとえば、100時間の仕事の場合）</p>
+                <p className="refresh-dev-time__note">みんなで改善と実行を繰り返すほど、作業が速くなる。（たとえば、100時間の仕事の場合）</p>
               </div>
             </div>
           </section>
