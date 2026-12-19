@@ -263,7 +263,7 @@ export default function Home() {
               </div>
               <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
               <div className="refresh-card refresh-dev-time">
-                <p className="refresh-dev-time__eyebrow">金城さんの考え方</p>
+                <p className="refresh-dev-time__eyebrow">ヤジルシの考え方</p>
                 <h3>ツール作りに100時間かけない</h3>
                 <p>100時間の作業に、完璧なツールを作ろうとすると50〜100時間かかってしまう。だから10時間でミニマムなものを作ってスタートします。</p>
                 <p className="refresh-dev-time__legend"><span className="refresh-dev-time__swatch refresh-dev-time__swatch--tool" />ツール作り<span className="refresh-dev-time__swatch refresh-dev-time__swatch--work" />実際の作業</p>
@@ -273,7 +273,7 @@ export default function Home() {
                   <p className="refresh-dev-time__row-caption">ツール構築 50〜100時間 ＋ 作業 100時間 ＝ 作業は100時間のまま</p>
                 </div>
                 <div className="refresh-dev-time__row refresh-dev-time__row--way">
-                  <p className="refresh-dev-time__row-head"><span>金城さんのやり方</span><strong>合計 100時間</strong></p>
+                  <p className="refresh-dev-time__row-head"><span>ヤジルシのやり方</span><strong>合計 100時間</strong></p>
                   <div className="refresh-dev-time__bar-wrap"><div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--way-tool" style={{ width: "10%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--way-work" style={{ width: "90%" }} /></div><span className="refresh-dev-time__save">50〜100時間浮く</span></div>
                   <p className="refresh-dev-time__row-caption">ツール構築 10時間 ＋ 作業 90時間 ＝ 作業が10時間縮む</p>
                 </div>
