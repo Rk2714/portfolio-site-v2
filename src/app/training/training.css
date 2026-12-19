@@ -6,7 +6,7 @@
 .training-page :is(a,button,summary):focus-visible,.training-preview a:focus-visible { outline:3px solid #987219; outline-offset:5px; }
 .training-kicker { color:#78601d; font-size:.76rem; font-weight:700; letter-spacing:.1em; margin-bottom:18px!important; }
 .training-small { color:#626b73; font-size:.79rem; line-height:1.85; }
-.training-button { display:inline-flex; align-items:center; justify-content:center; gap:20px; min-height:54px; max-width:100%; padding:14px 23px; background:#203040; color:#fff; border:1px solid #203040; text-decoration:none; font-size:.92rem; font-weight:650; line-height:1.7; text-align:center; }
+.training-button { display:inline-flex; transition: background-color .18s; align-items:center; justify-content:center; gap:20px; min-height:54px; max-width:100%; padding:14px 23px; background:#203040; color:#fff; border:1px solid #203040; text-decoration:none; font-size:.92rem; font-weight:650; line-height:1.7; text-align:center; }
 .training-button:hover { background:#344b5e; }
 .training-text-link { display:inline-flex; align-items:center; gap:14px; color:#203040; font-size:.9rem; font-weight:650; text-decoration:underline; text-underline-offset:6px; line-height:1.9; padding-block:10px; }
 .training-hero { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr); gap:70px; align-items:center; padding-block:160px 80px; }

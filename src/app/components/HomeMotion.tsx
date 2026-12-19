@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// GSAP / ScrollTrigger / Lenis are loaded lazily after the page becomes idle
-// so they stay out of the initial bundle and do not block first paint / LCP.
+// GSAP / ScrollTrigger are loaded lazily after the page becomes idle so
+// they stay out of the initial bundle and do not block first paint / LCP.
+// Lenis smooth scroll and the [data-reveal] scroll animation are owned by
+// SiteMotion (layout) for the whole site; this component only runs the
+// top-page-only animation (chart bars, flow line, hero portrait).
 // The hero entrance itself is a CSS animation (see homepage-refresh.css).
 export default function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -15,24 +18,13 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
     let cleanup: (() => void) | undefined;
 
     const start = async () => {
-      const [{ default: gsap }, { ScrollTrigger }, { default: Lenis }] =
-        await Promise.all([
-          import("gsap"),
-          import("gsap/ScrollTrigger"),
-          import("lenis"),
-        ]);
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       if (cancelled || !root.current) return;
 
       gsap.registerPlugin(ScrollTrigger);
-
-      const lenis = new Lenis({ lerp: 0.1, anchors: true });
-      let frame = 0;
-      const raf = (time: number) => {
-        lenis.raf(time);
-        frame = requestAnimationFrame(raf);
-      };
-      frame = requestAnimationFrame(raf);
-      lenis.on("scroll", ScrollTrigger.update);
 
       const context = gsap.context(() => {
         const portrait = root.current?.querySelector("[data-hero-portrait]");
@@ -73,24 +65,9 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
             scrollTrigger: { trigger: flowLine, start: "top 88%", once: true },
           });
         }
-
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-          // Skip elements already on screen when the lazy code arrives,
-          // so visible content never flashes out and back in.
-          if (element.getBoundingClientRect().top < window.innerHeight * 0.94) return;
-          gsap.from(element, {
-            opacity: 0,
-            y: 16,
-            duration: 0.48,
-            ease: "power2.out",
-            scrollTrigger: { trigger: element, start: "top 94%", once: true },
-          });
-        });
       }, root);
 
       cleanup = () => {
-        cancelAnimationFrame(frame);
-        lenis.destroy();
         context.revert();
       };
     };

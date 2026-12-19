@@ -172,7 +172,7 @@ export default async function RadioPage() {
         </section>
 
         {latestEpisode && (
-          <section id="episodes" className="radio-latest">
+          <section id="episodes" className="radio-latest" data-reveal>
             <div className="home-shell">
               <div className="radio-section-heading">
                 <div>
@@ -202,7 +202,7 @@ export default async function RadioPage() {
           </section>
         )}
 
-        <section className="radio-intro">
+        <section className="radio-intro" data-reveal>
           <div className="home-shell radio-intro__grid">
             <div>
               <p className="radio-eyebrow">ABOUT THE PROGRAM</p>
@@ -220,7 +220,7 @@ export default async function RadioPage() {
           </div>
         </section>
 
-        <section className="radio-themes">
+        <section className="radio-themes" data-reveal>
           <div className="home-shell">
             <div className="radio-section-heading">
               <div>
@@ -240,7 +240,7 @@ export default async function RadioPage() {
           </div>
         </section>
 
-        <section id="archive" className="radio-archive">
+        <section id="archive" className="radio-archive" data-reveal>
           <div className="home-shell">
             <div className="radio-section-heading">
               <div>
@@ -272,7 +272,7 @@ export default async function RadioPage() {
           </div>
         </section>
 
-        <section className="radio-contact">
+        <section className="radio-contact" data-reveal>
           <div className="home-shell radio-contact__inner">
             <div>
               <p className="radio-eyebrow">GUEST &amp; CONTACT</p>

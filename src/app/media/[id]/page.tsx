@@ -258,7 +258,7 @@ export default async function MediaPostPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="guest-feature-info" aria-label="この回の概要">
+        <section className="guest-feature-info" data-reveal aria-label="この回の概要">
           <div className="guest-feature-shell guest-feature-info__grid">
             <div>
               <span>EPISODE</span>
@@ -280,7 +280,7 @@ export default async function MediaPostPage({ params }: Props) {
         </section>
 
         {post.episodeSummary && post.episodeSummary.length > 0 && (
-          <section className="guest-feature-section guest-feature-episode-summary" aria-label="放送内容の紹介">
+          <section className="guest-feature-section guest-feature-episode-summary" data-reveal aria-label="放送内容の紹介">
             <div className="guest-feature-shell guest-feature-story__grid">
               <div className="guest-feature-section-intro">
                 <p className="guest-feature-eyebrow">EPISODE STORY</p>
@@ -329,7 +329,7 @@ export default async function MediaPostPage({ params }: Props) {
           </section>
         )}
 
-        <section id="highlights" className="guest-feature-section guest-feature-story">
+        <section id="highlights" className="guest-feature-section guest-feature-story" data-reveal>
           <div className="guest-feature-shell guest-feature-story__grid">
             <div className="guest-feature-section-intro">
               <p className="guest-feature-eyebrow">HIGHLIGHTS / VIDEO CHAPTERS</p>
@@ -379,7 +379,7 @@ export default async function MediaPostPage({ params }: Props) {
         </section>
 
         {guestClosingQuote && (
-          <section className="guest-feature-quote">
+          <section className="guest-feature-quote" data-reveal>
             <div className="guest-feature-shell guest-feature-quote__grid">
               <div className="guest-feature-quote__main">
                 <span className="guest-feature-quote-mark">“</span>
@@ -400,7 +400,7 @@ export default async function MediaPostPage({ params }: Props) {
         )}
 
         {guest && (
-          <section id="guest-profile" className="guest-feature-section guest-feature-profile">
+          <section id="guest-profile" className="guest-feature-section guest-feature-profile" data-reveal>
             <div className={`guest-feature-shell guest-feature-profile__grid${guestLinks.length > 0 ? " guest-feature-profile__grid--with-links" : ""}`}>
               <div className="guest-feature-profile__media">
                 {guestImage ? <img src={guestImage} alt={`${guestName}のプロフィール写真`} /> : <UserRound size={42} aria-hidden="true" />}
@@ -446,7 +446,7 @@ export default async function MediaPostPage({ params }: Props) {
         )}
 
         {post.summary.length > 0 && (
-          <section className="guest-feature-details">
+          <section className="guest-feature-details" data-reveal>
             <div className="guest-feature-shell">
               <details>
                 <summary>
@@ -485,7 +485,7 @@ export default async function MediaPostPage({ params }: Props) {
         )}
 
         {post.hostIds && post.hostIds.length > 0 && (
-          <section className="guest-feature-hosts">
+          <section className="guest-feature-hosts" data-reveal>
             <div className="guest-feature-shell">
               <p className="guest-feature-eyebrow">HOSTS</p>
               <div className="guest-feature-hosts__grid">
@@ -510,7 +510,7 @@ export default async function MediaPostPage({ params }: Props) {
           </section>
         )}
 
-        <section className="guest-feature-contact">
+        <section className="guest-feature-contact" data-reveal>
           <div className="guest-feature-shell guest-feature-contact__inner">
             <div>
               <p className="guest-feature-eyebrow">CONTACT</p>

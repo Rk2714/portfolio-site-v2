@@ -82,7 +82,7 @@ export default async function MediaPage({ searchParams }: Props) {
       <Navigation />
       <main>
         {/* Hero */}
-        <section className="bg-white pt-[88px]">
+        <section className="bg-white pt-[88px]" data-reveal>
           <div className="pencil-section mx-auto max-w-[900px] border-b border-[#dedbd6]">
             <p className="pencil-eyebrow mb-4">
               MEDIA & STORIES
@@ -101,14 +101,14 @@ export default async function MediaPage({ searchParams }: Props) {
         </section>
 
         {/* Category Filter */}
-        <section className="bg-white py-8 border-b border-[#dedbd6]">
+        <section className="bg-white py-8 border-b border-[#dedbd6]" data-reveal>
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <MediaCategoryFilter items={filterItems} />
           </div>
         </section>
 
         {/* Blog Posts */}
-        <section className="bg-white py-16 md:py-24">
+        <section className="bg-white py-16 md:py-24" data-reveal>
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             {filteredPosts.length > 0 ? (
               <div className="grid md:grid-cols-2 gap-6">
@@ -126,7 +126,7 @@ export default async function MediaPage({ searchParams }: Props) {
         </section>
 
         {/* CTA */}
-        <section className="py-20 bg-[#fef5f0]">
+        <section className="py-20 bg-[#fef5f0]" data-reveal>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="pencil-title mb-4">あなたの仕事のことも、<br />聞かせてください。</h2>
             <p className="pencil-body mx-auto mb-6 max-w-2xl">
