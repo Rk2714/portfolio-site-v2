@@ -664,3 +664,4 @@ Instagram Graph API または埋め込みウィジェットを使用。
 - イシューに `rkpc` ラベルを付けると、RKPC の Antigravity CLI（agy）が作業します。
 - ブランチ `rkpc/issue-<番号>` で作業し、PR を作ります。PR の本文には `Closes #<番号>` を入れます。
 - マージは金城さんの OK のあとです。
+- 失敗時は rkpc-failed ラベルが付く
