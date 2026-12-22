@@ -1,28 +1,148 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { siteContacts } from "../../../lib/site-data";
 
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
+
 export default function BusinessInquiry() {
-  function openDraft(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const subject = encodeURIComponent("初回AI活用相談（法人）");
-    const body = encodeURIComponent(`事業所名：${fields.get("organization")}\n返信先：${fields.get("email")}\n\n相談内容：\n${fields.get("message")}`);
-    window.location.href = `mailto:${siteContacts.email}?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+
+    setStatus("submitting");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          organization: fields.get("organization"),
+          contactName: fields.get("contactName"),
+          issue: fields.get("issue"),
+          preferredDate: fields.get("preferredDate"),
+          email: fields.get("email"),
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        setStatus("error");
+        setErrorMessage(
+          data?.error ||
+            `送信に失敗しました。お手数ですが ${siteContacts.email} までご連絡ください。`,
+        );
+        return;
+      }
+
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setErrorMessage(
+        `通信に失敗しました。時間をおいてお試しいただくか、${siteContacts.email} までご連絡ください。`,
+      );
+    }
   }
 
   return (
     <details className="refresh-inquiry">
       <summary>法人向けフォーム</summary>
-      <form onSubmit={openDraft}>
-        <p>入力内容をメールの下書きに開きます。確認してから送信してください。患者・利用者などの個人情報の記載はお控えください。</p>
-        <label>事業所名<input name="organization" autoComplete="organization" maxLength={100} required /></label>
-        <label>返信先メールアドレス<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>
-        <label>相談内容<textarea name="message" rows={4} maxLength={500} required /></label>
-        <button className="refresh-button refresh-button--secondary" type="submit">メールの下書きを開く</button>
-        <p>メールが開かない場合の連絡先 <a href={`mailto:${siteContacts.email}`}>{siteContacts.email}</a></p>
-      </form>
+      {status === "success" ? (
+        <div className="refresh-inquiry__status refresh-inquiry__status--success" role="status">
+          <p className="refresh-inquiry__status-title">お問い合わせを受け付けました。</p>
+          <p>24時間以内に日程と支払い方法を連絡します。</p>
+          <button
+            className="refresh-button refresh-button--secondary"
+            type="button"
+            onClick={() => setStatus("idle")}
+          >
+            別の内容を送る
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <p>
+            フォームから送信できます。24時間以内に日程と支払い方法を連絡します。患者・利用者などの個人情報の記載はお控えください。
+          </p>
+          <label>
+            事業所名
+            <input
+              name="organization"
+              autoComplete="organization"
+              maxLength={100}
+              required
+              disabled={status === "submitting"}
+            />
+          </label>
+          <label>
+            担当者名
+            <input
+              name="contactName"
+              autoComplete="name"
+              maxLength={100}
+              required
+              disabled={status === "submitting"}
+            />
+          </label>
+          <label>
+            困りごと
+            <textarea
+              name="issue"
+              rows={4}
+              maxLength={1000}
+              required
+              disabled={status === "submitting"}
+            />
+          </label>
+          <label>
+            希望日時
+            <input
+              name="preferredDate"
+              placeholder="例：来週の平日 10:00〜16:00 など"
+              maxLength={200}
+              required
+              disabled={status === "submitting"}
+            />
+          </label>
+          <label>
+            連絡先（メールアドレス）
+            <input
+              type="email"
+              name="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+              disabled={status === "submitting"}
+            />
+          </label>
+          {status === "error" && (
+            <p className="refresh-inquiry__status refresh-inquiry__status--error" role="alert">
+              {errorMessage}
+            </p>
+          )}
+          <button
+            className="refresh-button refresh-button--secondary"
+            type="submit"
+            disabled={status === "submitting"}
+          >
+            {status === "submitting" ? "送信中…" : "送信する"}
+          </button>
+          <p>
+            送信できない場合の連絡先{" "}
+            <a href={`mailto:${siteContacts.email}`}>{siteContacts.email}</a>
+          </p>
+        </form>
+      )}
     </details>
   );
 }

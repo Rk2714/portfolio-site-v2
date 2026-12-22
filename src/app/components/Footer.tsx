@@ -12,7 +12,9 @@ export default function Footer() {
         </div>
         <nav aria-label="フッターナビゲーション">
           <Link href="/#about">事業者情報</Link>
-          <Link href="/#faq">情報の取り扱い</Link>
+          <Link href="/privacy">情報の取り扱い</Link>
+          <Link href="/tokushoho">特定商取引法に基づく表記</Link>
+          <Link href="/privacy">プライバシーポリシー</Link>
           <Link href="/pricing">料金・支援内容</Link>
           <Link href="/training">AI・PC研修（2名から）</Link>
           <Link href="/radio">ラジオ番組</Link>
