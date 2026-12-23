@@ -21,6 +21,7 @@
 }
 
 .refresh-site :is(section, article)[id] { scroll-margin-top: 90px; }
+.refresh-site .nowrap { white-space: nowrap; }
 .refresh-site .site-header { background: var(--refresh-bg); border-color: var(--refresh-border); }
 .refresh-site .site-brand strong { color: var(--refresh-green); }
 .refresh-site .site-nav__cta {
@@ -460,3 +461,49 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-trend__tool { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--refresh-green) !important; font-weight: 700; font-size: .8rem !important; }
 .refresh-trend__tool-icon { width: 16px; height: 16px; flex: none; }
 .refresh-trend__tool-icon--lucide { color: var(--refresh-green); }
+
+/* Before/After Visual */
+.before-after { display: flex; align-items: center; justify-content: center; gap: 40px; padding: 40px 48px; background: #fff; border-radius: 16px; border: 1px solid var(--refresh-border); }
+.before-after__side { display: flex; flex-direction: column; align-items: center; gap: 20px; flex: 1; }
+.before-after__label { font-size: .9rem; font-weight: 800; letter-spacing: .02em; padding: 6px 16px; border-radius: 6px; }
+.before-after__side--before .before-after__label { background: #f3e8e8; color: #8b4c4c; }
+.before-after__side--after .before-after__label { background: #e3efe6; color: var(--refresh-green); }
+.before-after__items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; max-width: 320px; }
+.before-after__side--after .before-after__items { grid-template-columns: repeat(3, 1fr); max-width: 380px; }
+.before-after__item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 12px; background: var(--refresh-bg); border-radius: 12px; font-size: .88rem; font-weight: 600; text-align: center; }
+.before-after__side--before .before-after__item { color: #6b5555; }
+.before-after__side--after .before-after__item { color: var(--refresh-green); }
+.before-after__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; }
+.before-after__side--before .before-after__icon { background: #f3e8e8; color: #8b4c4c; }
+.before-after__side--after .before-after__icon { background: #e3efe6; color: var(--refresh-green); }
+.before-after__arrow { display: flex; align-items: center; color: var(--refresh-green); flex-shrink: 0; }
+.before-after__arrow--mobile { display: none; }
+@media (max-width: 760px) {
+  .before-after { flex-direction: column; gap: 20px; padding: 24px 16px; }
+  .before-after__items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; }
+  .before-after__side--after .before-after__items { grid-template-columns: repeat(3, 1fr); }
+  .before-after__item { padding: 12px; font-size: .78rem; }
+  .before-after__icon { width: 44px; height: 44px; }
+  .before-after__arrow--desktop { display: none; }
+  .before-after__arrow--mobile { display: block; }
+}
+
+/* Result Cards */
+.result-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.result-card { background: #fff; border-radius: 16px; border: 1px solid var(--refresh-border); padding: 24px; text-align: center; }
+.result-card h3 { font-size: 1rem; font-weight: 700; color: var(--refresh-muted); margin-bottom: 12px; }
+.result-card__value { display: flex; align-items: baseline; justify-content: center; gap: 4px; margin-bottom: 12px; }
+.result-card__number { font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 800; color: var(--refresh-green); line-height: 1; }
+.result-card__placeholder { font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 800; color: #aaa; line-height: 1; }
+.result-card__unit { font-size: 1rem; font-weight: 700; color: var(--refresh-green); white-space: nowrap; }
+.result-card__description { font-size: .85rem; color: var(--refresh-muted); line-height: 1.6; }
+.result-card--placeholder { border-style: dashed; opacity: 0.7; }
+@media (max-width: 900px) {
+  .result-cards { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .result-card:last-child { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+}
+@media (max-width: 760px) {
+  .result-cards { grid-template-columns: 1fr; gap: 16px; }
+  .result-card { padding: 20px; }
+  .result-card:last-child { max-width: 100%; margin: 0; }
+}

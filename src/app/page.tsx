@@ -7,8 +7,10 @@ import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
 import BusinessInquiry from "./components/ui/BusinessInquiry";
 import Button from "./components/ui/Button";
+import BeforeAfterVisual from "./components/ui/BeforeAfterVisual";
 import CaseCard from "./components/ui/CaseCard";
 import ConsultationButton from "./components/ui/ConsultationButton";
+import ResultCards from "./components/ui/ResultCards";
 import FaqRow from "./components/ui/FaqRow";
 import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
@@ -193,6 +195,17 @@ export default function Home() {
             <div className="refresh-industries">
               <p>対応している現場</p>
               <ul>{industries.map((industry) => <li className="refresh-chip" key={industry}>{industry}</li>)}</ul>
+            </div>
+          </section>
+
+          <section className="refresh-section refresh-tint" aria-labelledby="transform-title">
+            <div className="refresh-shell" data-reveal>
+              <SectionHeading id="transform-title">事務を軽くする</SectionHeading>
+              <p className="refresh-section__lead"><span className="nowrap">紙や手入力に頼っていた作業を、</span><span className="nowrap">自動化と連携で軽くします。</span></p>
+              <BeforeAfterVisual />
+              <h3 className="refresh-subheading" style={{ marginTop: 40 }}>自社で測った結果</h3>
+              <ResultCards />
+              <p className="refresh-section__note" style={{ marginTop: 16 }}>請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
             </div>
           </section>
 
