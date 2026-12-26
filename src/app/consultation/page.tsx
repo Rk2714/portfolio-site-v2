@@ -135,7 +135,7 @@ export default function ConsultationPage() {
         <section className="refresh-section" aria-labelledby="next-title">
           <div className="refresh-shell" data-reveal>
             <SectionHeading id="next-title">相談のあと、続けて支援できます</SectionHeading>
-            <p>チーム全体で定着させたい事業所向けに、法人伴走（月10万円・税抜、週1回2時間×月4回・現場またはオンライン）があります。まず1か月から。詳しくは<Link href="/pricing">料金・支援内容</Link>をご覧ください。</p>
+            <p>チーム全体で定着させたい事業所向けに、法人伴走（基本 月10万円・税抜／週1回2時間×月4回。ご相談に応じて2週に1回 月5万円・税抜、月1回 月2万5千円・税抜にも対応）があります。まず1か月から。詳しくは<Link href="/pricing">料金・支援内容</Link>をご覧ください。</p>
             <div className="refresh-booking__actions">
               <ConsultationButton position="consultation_next" />
             </div>

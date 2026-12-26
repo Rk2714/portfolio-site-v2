@@ -77,7 +77,7 @@ export default function TokushohoPage() {
                     <ul className="refresh-legal__list">
                       <li>{formatPackPrices("consultation")}</li>
                       <li>{formatPackPrices("practice")}</li>
-                      <li>法人伴走：月10万円（税抜）／税込110,000円（週1回2時間×月4回）</li>
+                      <li>法人伴走：基本 月10万円（税抜）／税込110,000円（週1回2時間×月4回）。ご相談に応じて2週に1回 月5万円（税抜）／税込55,000円、月1回 月2万5千円（税抜）／税込27,500円にも対応</li>
                       {TRAINING_OFFERS.map((offer) => (
                         <li key={offer.id}>
                           {offer.name}（{offer.minutes}分・2〜5名／1組・税込・スタート記念価格）：

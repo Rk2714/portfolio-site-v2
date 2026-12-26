@@ -109,7 +109,7 @@ const structuredData = {
           priceCurrency: "JPY",
           price: 100000,
           url: `${SITE_URL}/#pricing`,
-          itemOffered: { "@type": "Service", name: "法人伴走", description: "週1回2時間×月4回、月10万円（税抜／税込110,000円）。現場またはオンライン。まず1か月から。" },
+          itemOffered: { "@type": "Service", name: "法人伴走", description: "週1回2時間×月4回、月10万円（税抜／税込110,000円）をベースに、ご相談に応じて2週に1回（月5万円・税抜）や月1回（月2万5千円・税抜）の訪問にも対応。現場またはオンライン。まず1か月から。" },
         },
       ],
     },
@@ -230,8 +230,9 @@ export default function Home() {
                     <ConsultationButton position="home_pricing" />
                   </div>
                 </PriceCard>
-                <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜（税込110,000円）・週1回2時間×月4回" featured>
+                <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜（税込110,000円）・週1回2時間×月4回（基本）" featured>
                   <p>現場またはオンラインで、チームの業務改善と定着を支援します。まず1か月から。月末レポート・LINE相談付き。請求書払い・見積書発行に対応。</p>
+                  <p>ご相談に応じて、2週に1回（月5万円・税抜）や月1回（月2万5千円・税抜）の訪問にも対応します。</p>
                   <div className="refresh-price__cta">
                     <Button href={siteContacts.lineOfficial} variant="secondary" eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></Button>
                   </div>
