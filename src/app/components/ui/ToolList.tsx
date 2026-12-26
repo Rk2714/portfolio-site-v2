@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Mic, Workflow } from "lucide-react";
-import SectionHeading from "./SectionHeading";
 
 // 対応ツール：実績があるものだけを載せる（2026-12-12本人決定）。
 // 得意3つはこの順番：Gemini／Google Workspace／ChatGPT。
@@ -80,39 +79,57 @@ function ToolChip({ tool, tone }: { tool: ToolItem; tone?: string }) {
 }
 
 export default function ToolList() {
+  const featuredTools: ToolItem[] = [...favoriteTools, ...provenTools.slice(0, 3)];
+
   return (
-    <section className="refresh-section" aria-labelledby="tools-title">
+    <section className="refresh-section refresh-tools-compact" aria-labelledby="tools-title">
       <div className="refresh-shell" data-reveal>
-        <SectionHeading id="tools-title">対応ツール</SectionHeading>
-        <p className="refresh-tools-list__lead">今お使いの道具で、手間を減らせる所から進めます。新しい道具を入れる前に、今ある道具でできることを確認します。</p>
-        <div className="refresh-tools-list">
-          <div>
-            <p className="refresh-tools-list__label">特にお手伝いできるもの</p>
-            <ul>{favoriteTools.map((tool) => <ToolChip key={tool.name} tool={tool} tone="refresh-chip--favorite" />)}</ul>
-          </div>
-          <div>
-            <p className="refresh-tools-list__label">対応実績のあるもの</p>
-            <ul>{provenTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
-          </div>
-          <div>
-            <p className="refresh-tools-list__label">録音からの整理（実績あり）</p>
-            <ul>{recordingTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
-          </div>
-          <div>
-            <p className="refresh-tools-list__label">業務自動化・ノーコード</p>
-            <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
-          </div>
-          <div>
-            <p className="refresh-tools-list__label">開発ツール（教えながら一緒に作る）</p>
-            <ul>{devTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
-          </div>
-          <div>
-            <p className="refresh-tools-list__label">対応可（要相談）</p>
-            <ul>{consultTools.map((tool) => <ToolChip key={tool.name} tool={tool} tone="refresh-chip--nocode" />)}</ul>
-          </div>
+        <div className="refresh-tools-compact__head">
+          <h2 className="refresh-heading refresh-heading--small" id="tools-title">対応ツール</h2>
+          <p className="refresh-tools-compact__lead">今ある道具で手間を減らせる所から進めます。</p>
         </div>
-        <p className="refresh-tools-list__note">業務自動化ツールでの相談も受け付けています。実績の範囲はお問い合わせください。</p>
-        <p className="refresh-tools-list__note">表示しているロゴは各社の商標です。Yazirusiは各社の公式パートナーではありません。対応できる道具の紹介です。</p>
+        <ul className="refresh-tools-compact__featured">
+          {featuredTools.map((tool, index) => (
+            <ToolChip
+              key={tool.name}
+              tool={tool}
+              tone={index < favoriteTools.length ? "refresh-chip--favorite" : undefined}
+            />
+          ))}
+        </ul>
+        <details className="refresh-disclosure refresh-tools-compact__more">
+          <summary>対応ツールをすべて見る（全20種類）</summary>
+          <div className="refresh-disclosure__body">
+            <div className="refresh-tools-list">
+              <div>
+                <p className="refresh-tools-list__label">特にお手伝いできるもの</p>
+                <ul>{favoriteTools.map((tool) => <ToolChip key={tool.name} tool={tool} tone="refresh-chip--favorite" />)}</ul>
+              </div>
+              <div>
+                <p className="refresh-tools-list__label">対応実績のあるもの</p>
+                <ul>{provenTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
+              </div>
+              <div>
+                <p className="refresh-tools-list__label">録音からの整理（実績あり）</p>
+                <ul>{recordingTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
+              </div>
+              <div>
+                <p className="refresh-tools-list__label">業務自動化・ノーコード</p>
+                <ul>{automationTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
+              </div>
+              <div>
+                <p className="refresh-tools-list__label">開発ツール（教えながら一緒に作る）</p>
+                <ul>{devTools.map((tool) => <ToolChip key={tool.name} tool={tool} />)}</ul>
+              </div>
+              <div>
+                <p className="refresh-tools-list__label">対応可（要相談）</p>
+                <ul>{consultTools.map((tool) => <ToolChip key={tool.name} tool={tool} tone="refresh-chip--nocode" />)}</ul>
+              </div>
+            </div>
+            <p className="refresh-tools-list__note">業務自動化ツールでの相談も受け付けています。実績の範囲はお問い合わせください。</p>
+            <p className="refresh-tools-list__note">表示しているロゴは各社の商標です。Yazirusiは各社の公式パートナーではありません。対応できる道具の紹介です。</p>
+          </div>
+        </details>
       </div>
     </section>
   );

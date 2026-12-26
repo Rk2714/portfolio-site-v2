@@ -8,20 +8,28 @@ export default function StickyCta() {
 
   useEffect(() => {
     const hero = document.getElementById("home-hero");
+    const contact = document.getElementById("contact");
     const footer = document.querySelector(".site-footer");
     if (!hero || !footer) return;
 
     const update = () => {
-      setVisible(hero.getBoundingClientRect().bottom <= 72 &&
-        footer.getBoundingClientRect().top > window.innerHeight + 64);
+      const pastHero = hero.getBoundingClientRect().bottom <= 72;
+      const beforeFooter = footer.getBoundingClientRect().top > window.innerHeight + 64;
+      const beforeContact = !contact || contact.getBoundingClientRect().top > window.innerHeight - 16;
+      setVisible(pastHero && beforeFooter && beforeContact);
     };
     const observer = new IntersectionObserver(update, {
       rootMargin: "-72px 0px 64px",
     });
     observer.observe(hero);
+    if (contact) observer.observe(contact);
     observer.observe(footer);
+    window.addEventListener("scroll", update, { passive: true });
     update();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   return (

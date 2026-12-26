@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ChevronDown, Mail } from "lucide-react";
 import { siteContacts } from "../../../lib/site-data";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
@@ -56,7 +57,11 @@ export default function BusinessInquiry() {
 
   return (
     <details className="refresh-inquiry">
-      <summary>法人向けフォーム</summary>
+      <summary className="refresh-inquiry__trigger">
+        <Mail size={17} aria-hidden="true" />
+        <span>法人向けフォームで相談する</span>
+        <ChevronDown className="refresh-inquiry__chevron" size={16} aria-hidden="true" />
+      </summary>
       {status === "success" ? (
         <div className="refresh-inquiry__status refresh-inquiry__status--success" role="status">
           <p className="refresh-inquiry__status-title">お問い合わせを受け付けました。</p>
