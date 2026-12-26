@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { BookOpenCheck, Mic, Sparkles, Workflow } from "lucide-react";
+import ConsultationButton from "./ConsultationButton";
 import { ConcernIllustration } from "./Visuals";
 
 type ConcernId = "copy" | "calendar" | "folder" | "sprout";
@@ -19,6 +20,8 @@ type SwitchItem = {
   comboHeading: string;
   comboCopy: string;
   tools: ComboTool[];
+  caseIndustry: string;
+  caseOutcome: string;
 };
 
 const switchItems: SwitchItem[] = [
@@ -35,6 +38,8 @@ const switchItems: SwitchItem[] = [
       { label: "PLAUD Note", lineIcon: "mic" },
       { label: "Gemini", brandIcon: "/icons/brand/gemini.svg" },
     ],
+    caseIndustry: "福祉の現場",
+    caseOutcome: "記録のどこに手間がかかるかを整理。",
   },
   {
     id: "calendar",
@@ -49,6 +54,8 @@ const switchItems: SwitchItem[] = [
       { label: "Google Workspace", brandIcon: "/icons/brand/google-workspace.svg" },
       { label: "ノーコードツール", lineIcon: "workflow" },
     ],
+    caseIndustry: "レジャー施設",
+    caseOutcome: "受付から精算までを扱える仕組みに。",
   },
   {
     id: "folder",
@@ -63,6 +70,8 @@ const switchItems: SwitchItem[] = [
       { label: "NotebookLM", brandIcon: "/icons/brand/notebooklm.svg" },
       { label: "Gemini", brandIcon: "/icons/brand/gemini.svg" },
     ],
+    caseIndustry: "建設業",
+    caseOutcome: "業務の見直しをスタッフ育成と並行して進行。",
   },
   {
     id: "sprout",
@@ -78,6 +87,8 @@ const switchItems: SwitchItem[] = [
       { label: "MoneyForward", brandIcon: "/icons/brand/moneyforward.svg" },
       { label: "Excel", brandIcon: "/icons/brand/excel.svg" },
     ],
+    caseIndustry: "医療・介護の現場",
+    caseOutcome: "取り組む業務に合わせてAIの使い方を整理。",
   },
 ];
 
@@ -177,6 +188,13 @@ export default function ConcernSwitcher() {
               </span>
             ))}
           </p>
+          <div className="refresh-switcher__example">
+            <span className="refresh-switcher__example-label">関連する対応事例（匿名・{active.caseIndustry}）</span>
+            <p>{active.caseOutcome}</p>
+          </div>
+          <div className="refresh-switcher__cta">
+            <ConsultationButton position="home_switcher" />
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Radio } from "lucide-react";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
@@ -266,6 +266,11 @@ export default function Home() {
                   <p className="refresh-profile__title">{siteProfile.title}</p>
                   <p className="refresh-profile__lead">看護師として約15年の現場経験と、国家資格キャリアコンサルタントとして人の定着を支えてきた経験を土台に、AIと今ある道具で現場の事務を整えます。</p>
                   <p className="refresh-profile__backing"><span>現場を知る裏付け</span>看護師（約15年）・国家資格キャリアコンサルタント／{siteContacts.location}</p>
+                  <p className="refresh-profile__radio">
+                    <Radio size={16} aria-hidden="true" />
+                    <span>沖縄FM21『いえろーかっし〜』のラジオパーソナリティも担当しています。</span>
+                    <Link href="/radio">番組アーカイブを見る →</Link>
+                  </p>
                   <details className="refresh-disclosure refresh-profile__details">
                     <summary>経歴・会社概要を見る</summary>
                     <div className="refresh-disclosure__body refresh-profile__details-grid">

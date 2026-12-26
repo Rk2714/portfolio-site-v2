@@ -956,3 +956,52 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
   }
 }
 
+/* --- 切替パネル事例＋相談CTA / プロフィールFM21導線 --- */
+.refresh-switcher__example {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--refresh-tint);
+}
+.refresh-switcher__example-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--refresh-green);
+  margin-bottom: 2px;
+}
+.refresh-switcher__example p {
+  font-size: .88rem !important;
+  font-weight: 700;
+  color: var(--refresh-ink) !important;
+  line-height: 1.55 !important;
+}
+.refresh-switcher__cta {
+  margin-top: 16px;
+}
+.refresh-switcher__cta .refresh-button {
+  width: fit-content;
+}
+.refresh-profile__radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 12px;
+  font-size: .88rem;
+  color: var(--refresh-muted);
+  line-height: 1.7;
+}
+.refresh-profile__radio svg {
+  color: var(--refresh-green);
+  flex: none;
+}
+.refresh-profile__radio a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .refresh-switcher__cta .refresh-button {
+    width: 100%;
+  }
+}
