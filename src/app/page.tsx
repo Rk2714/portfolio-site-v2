@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { AppWindow, ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, Code, Handshake, Mic, Sparkles, Workflow } from "lucide-react";
+import { AppWindow, ArrowDown, ArrowRight, ArrowUpRight, Code, Handshake } from "lucide-react";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
 import BusinessInquiry from "./components/ui/BusinessInquiry";
 import Button from "./components/ui/Button";
 import CaseCard from "./components/ui/CaseCard";
+import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
 import FaqRow from "./components/ui/FaqRow";
 import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
 import StickyCta from "./components/ui/StickyCta";
 import ToolList from "./components/ui/ToolList";
-import { BeforeAfterChart, ConcernIllustration, ProcessDiagram } from "./components/ui/Visuals";
+import { BeforeAfterChart, ProcessDiagram } from "./components/ui/Visuals";
 import { careerTimeline, siteContacts, siteProfile } from "../lib/site-data";
 import { SITE_URL } from "../lib/site-config";
 import { supportProduct } from "../lib/support-catalog";
@@ -116,20 +117,6 @@ const structuredData = {
   ],
 };
 
-const industries = ["医療・介護の現場", "福祉の現場", "建設業", "畜産の現場", "レジャー施設", "物販", "中小サービス業"];
-const concerns = [
-  ["copy", "転記", "同じ情報を何度も入力", "記録・請求・集計で、同じ内容を打ち直している。"],
-  ["calendar", "月末", "月末の数字が見えにくい", "数字をそろえるだけで時間がかかり、作業が月末に集中する。"],
-  ["folder", "引き継ぎ", "資料の場所がバラバラ", "分かる人が限られ、担当者が休むと探すのに時間がかかる。"],
-  ["sprout", "定着", "AIを仕事に組み込めない", "使う場面が決まらず、職員が使い続けられない。"],
-];
-type ComboTool = { label: string; brandIcon?: string; lineIcon?: "mic" | "workflow" };
-const combos: { icon: typeof Mic; label: string; heading: string; copy: string; tools: ComboTool[] }[] = [
-  { icon: Mic, label: "音声から記録", heading: "録音＋AIで、記録の下書きづくり", copy: "会議や面談の録音とAIを組み合わせ、記録の下書きをつくります。人は内容を確認して整えるだけです。", tools: [{ label: "PLAUD Note", lineIcon: "mic" }, { label: "Gemini", brandIcon: "/icons/brand/gemini.svg" }] },
-  { icon: BookOpenCheck, label: "社内資料から探す", heading: "資料＋AIで、根拠のある答え", copy: "マニュアルや過去の資料とAIを組み合わせ、根拠を示して答えます。調べ直しの手間が減ります。", tools: [{ label: "NotebookLM", brandIcon: "/icons/brand/notebooklm.svg" }, { label: "Gemini", brandIcon: "/icons/brand/gemini.svg" }] },
-  { icon: Workflow, label: "定型事務の自動化", heading: "定型作業＋自動化", copy: "請求・集計・転記など、決まった流れと自動化を組み合わせ、小さな範囲から進めます。例外は人が見ます。", tools: [{ label: "Google Workspace", brandIcon: "/icons/brand/google-workspace.svg" }, { label: "ノーコードツール", lineIcon: "workflow" }] },
-  { icon: Sparkles, label: "今ある道具の中のAI", heading: "今ある道具＋AIで、手順のまま使う", copy: "スプレッドシートや会計ソフトのAI機能と現場の手順を組み合わせ、慣れた道具のまま使います。", tools: [{ label: "Google Workspace", brandIcon: "/icons/brand/google-workspace.svg" }, { label: "MoneyForward", brandIcon: "/icons/brand/moneyforward.svg" }, { label: "Excel", brandIcon: "/icons/brand/excel.svg" }] },
-];
 const nextOptions = [
   ["個別AIセッション", "担当者と一対一で、操作や設定を進める。"],
   ["チーム研修", "2名から。仕事で使う操作をみんなで試す。"],
@@ -173,75 +160,53 @@ export default function Home() {
       <Navigation />
       <HomeMotion>
         <main className="refresh-main">
-          <section className="refresh-hero refresh-shell" id="home-hero" aria-labelledby="home-title">
-            <div>
-              <p className="refresh-badge" data-hero-item>沖縄｜AI導入・業務改善コンサルタント</p>
-              <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
-              <p className="refresh-hero__intro" data-hero-item>うまく回っていないと分かっているのに、どこから手をつければいいか分からない。そんな現場の事務を、記録・請求・集計から一つ選んで、60分で整理します。看護師として現場で働いてきた金城が、今のやり方を活かしながら、手間を減らせる所を一緒に考えます。</p>
-              <div data-hero-item>
-                <div className="refresh-actions">
+          <section className="refresh-home-hero" id="home-hero" aria-labelledby="home-title">
+            <div className="refresh-home-hero__media">
+              <Image src={workingPhoto} alt="仕事中のYazirusi代表 金城竜弥" sizes="100vw" fill fetchPriority="high" loading="eager" data-hero-portrait />
+            </div>
+            <div className="refresh-shell refresh-home-hero__content">
+              <div className="refresh-home-hero__copy">
+                <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
+                <p className="refresh-home-hero__intro" data-hero-item>記録・請求・集計から一つ選んで、60分で整理します。</p>
+                <div className="refresh-actions" data-hero-item>
                   <ConsultationButton position="home_hero" />
                   <Button href="#process" variant="secondary">料金と進め方を見る<ArrowDown size={16} aria-hidden="true" /></Button>
                 </div>
-                <p className="refresh-hero__note">方針メモ付き。相談だけで終わっても大丈夫です。</p>
-                <p className="refresh-hero__credentials">代表 金城竜弥／AI導入・業務改善コンサルタント</p>
               </div>
             </div>
-            <div className="refresh-hero__photo">
-              <Image src={workingPhoto} alt="仕事中のYazirusi代表 金城竜弥" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 42vw, 490px" fill fetchPriority="high" loading="eager" data-hero-portrait />
-            </div>
-            <div className="refresh-industries">
-              <p>対応している現場</p>
-              <ul>{industries.map((industry) => <li className="refresh-chip" key={industry}>{industry}</li>)}</ul>
+          </section>
+
+          <section className="refresh-section refresh-tint refresh-metrics-section" aria-labelledby="metrics-title">
+            <div className="refresh-shell" data-reveal>
+              <h2 className="refresh-heading refresh-heading--small" id="metrics-title">自社測定の結果</h2>
+              <p className="refresh-section__lead refresh-section__lead--small">請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
+              <div className="refresh-metrics">
+                {stats.map(({ title, before, prefix, value, suffix, afterPercent, detail }) => (
+                  <article className="refresh-metric" key={title}>
+                    <h3 className="refresh-metric__title">{title}</h3>
+                    <p className="refresh-metric__value">
+                      {prefix && <span className="refresh-metric__unit">{prefix}</span>}
+                      <span className="refresh-metric__num">{value}</span>
+                      <span className="refresh-metric__unit">{suffix}</span>
+                    </p>
+                    <BeforeAfterChart beforeLabel={before} afterLabel={`${prefix}${value}${suffix}`} afterPercent={afterPercent} />
+                    <p className="refresh-metric__detail">{detail}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </section>
 
           <section className="refresh-section" aria-labelledby="concerns-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="concerns-title">よくある相談のきっかけ</SectionHeading>
-              <div className="refresh-grid refresh-grid--four">
-                {concerns.map(([kind, scene, heading, copy]) => (
-                  <article key={scene} className="refresh-card refresh-concern">
-                    <ConcernIllustration kind={kind as "copy" | "calendar" | "folder" | "sprout"} label={`${scene}の場面`} />
-                    <p>{scene}</p><h3>{heading}</h3><p>{copy}</p>
-                  </article>
-                ))}
-              </div>
+              <SectionHeading id="concerns-title">困りごとから見る、AIの組み合わせ</SectionHeading>
+              <p className="refresh-section__lead">気になる困りごとを選ぶと、現場でよく使う組み合わせを表示します。</p>
+              <ConcernSwitcher />
+              <p className="refresh-section__note">組み合わせの例は、現場の困りごとに合わせて選べます。対応できる範囲は、初回相談で一緒に確認します。</p>
             </div>
           </section>
 
           <ToolList />
-
-          <section className="refresh-section" aria-labelledby="combos-title">
-            <div className="refresh-shell" data-reveal>
-              <SectionHeading id="combos-title">組み合わせると、AIがもっと働く。</SectionHeading>
-              <p className="refresh-section__lead">道具を組み合わせると、1つずつ使うより事務が軽くなる例です。どれも「人が確認する」前提で、小さく始められます。</p>
-              <div className="refresh-grid refresh-grid--four">
-                {combos.map(({ icon: Icon, label, heading, copy, tools }) => (
-                  <article key={heading} className="refresh-card refresh-trend">
-                    <Icon className="refresh-trend__icon" size={28} aria-hidden="true" />
-                    <p>{label}</p><h3>{heading}</h3><p>{copy}</p>
-                    <p className="refresh-trend__tool">組み合わせ：
-                      {tools.map((t, i) => (
-                        <span key={t.label} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                          {i > 0 ? "＋ " : ""}
-                          {t.brandIcon ? (
-                            <Image className="refresh-trend__tool-icon" src={t.brandIcon} alt="" width={16} height={16} />
-                          ) : t.lineIcon === "mic" ? (
-                            <Mic className="refresh-trend__tool-icon refresh-trend__tool-icon--lucide" size={14} aria-hidden="true" />
-                          ) : (
-                            <Workflow className="refresh-trend__tool-icon refresh-trend__tool-icon--lucide" size={14} aria-hidden="true" />
-                          )}
-                          {t.label}
-                        </span>
-                      ))}
-                    </p>
-                  </article>
-                ))}
-              </div>
-              <p className="refresh-section__note">組み合わせの例は、現場の困りごとに合わせて選べます。対応できる範囲は、初回相談で一緒に確認します。</p>
-            </div>
-          </section>
 
           <section className="refresh-section" aria-labelledby="dev-support-title">
             <div className="refresh-shell" data-reveal>
@@ -336,20 +301,7 @@ export default function Home() {
 
           <section id="case-study" className="refresh-section refresh-tint" aria-labelledby="cases-title">
             <div className="refresh-shell" data-reveal>
-              <h2 className="refresh-heading refresh-heading--small" id="cases-title">自社測定の結果</h2>
-              <p className="refresh-section__lead refresh-section__lead--small">請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
-              <div className="refresh-grid refresh-grid--three">
-                {stats.map(({ title, before, prefix, value, suffix, afterPercent, badge, detail }) => (
-                  <article className="refresh-card refresh-stat" key={title}>
-                    <h3>{title}</h3>
-                    <p className="refresh-stat__badge">{badge}</p>
-                    <BeforeAfterChart beforeLabel={before} afterLabel={`${prefix}${value}${suffix}`} afterPercent={afterPercent} />
-                    <p className="refresh-stat__after">{prefix}{value}{suffix}</p>
-                    <p>{detail}</p>
-                  </article>
-                ))}
-              </div>
-              <h3 className="refresh-subheading refresh-cases-title">対応事例（匿名）</h3>
+              <h2 className="refresh-heading" id="cases-title">対応事例（匿名）</h2>
               <div className="refresh-grid refresh-grid--three">
                 {cases.map((item) => <CaseCard key={item.industry} {...item} />)}
               </div>
