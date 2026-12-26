@@ -176,7 +176,7 @@ export default function Home() {
           <section className="refresh-hero refresh-shell" id="home-hero" aria-labelledby="home-title">
             <div>
               <p className="refresh-badge" data-hero-item>沖縄｜AI導入・業務改善コンサルタント</p>
-              <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
+              <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない</span></span></h1>
               <p className="refresh-hero__intro" data-hero-item>うまく回っていないと分かっているのに、どこから手をつければいいか分からない。そんな現場の事務を、記録・請求・集計から一つ選んで、60分で整理します。看護師として現場で働いてきた金城が、今のやり方を活かしながら、手間を減らせる所を一緒に考えます。</p>
               <div data-hero-item>
                 <div className="refresh-actions">
@@ -214,13 +214,12 @@ export default function Home() {
 
           <section className="refresh-section" aria-labelledby="combos-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="combos-title">組み合わせると、AIがもっと働く。</SectionHeading>
+              <SectionHeading id="combos-title">組み合わせると、AIがもっと働く</SectionHeading>
               <p className="refresh-section__lead">道具を組み合わせると、1つずつ使うより事務が軽くなる例です。どれも「人が確認する」前提で、小さく始められます。</p>
               <div className="refresh-grid refresh-grid--four">
                 {combos.map(({ icon: Icon, label, heading, copy, tools }) => (
                   <article key={heading} className="refresh-card refresh-trend">
-                    <Icon className="refresh-trend__icon" size={28} aria-hidden="true" />
-                    <p>{label}</p><h3>{heading}</h3><p>{copy}</p>
+                    <p className="refresh-trend__head"><Icon className="refresh-trend__icon" size={18} aria-hidden="true" />{label}</p><h3>{heading}</h3><p>{copy}</p>
                     <p className="refresh-trend__tool">組み合わせ：
                       {tools.map((t, i) => (
                         <span key={t.label} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
@@ -245,20 +244,17 @@ export default function Home() {
 
           <section className="refresh-section" aria-labelledby="dev-support-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="dev-support-title">開発も、教えながら一緒に進めます。</SectionHeading>
+              <SectionHeading id="dev-support-title">開発も、教えながら一緒に進めます</SectionHeading>
               <p className="refresh-section__lead">私はエンジニア出身ではありません。だからこそ、現場の人が分かる言葉で、教えながら一緒に作ります。看護師の頃から教育担当をしてきました。教えることが好きで、知識をみんなで共有するのが得意です。講師の経験も活かして、作る過程そのものを一緒に進めます。大きく作らず、使う所から小さく始めます。</p>
               <div className="refresh-grid refresh-grid--three">
                 <article className="refresh-card refresh-trend">
-                  <AppWindow className="refresh-trend__icon" size={28} aria-hidden="true" />
-                  <p>現場で使う小さなアプリ</p><h3>記録や集計、予約の流れを形にする</h3><p>記録や集計、予約の流れなど、現場で毎日使う小さなアプリや仕組みを一緒に作ります。まず困っている所を一つ選んで、形にします。</p>
+                  <p className="refresh-trend__head"><AppWindow className="refresh-trend__icon" size={18} aria-hidden="true" />現場で使う小さなアプリ</p><h3>記録や集計、予約の流れを形にする</h3><p>記録や集計、予約の流れなど、現場で毎日使う小さなアプリや仕組みを一緒に作ります。まず困っている所を一つ選んで、形にします。</p>
                 </article>
                 <article className="refresh-card refresh-trend">
-                  <Code className="refresh-trend__icon" size={28} aria-hidden="true" />
-                  <p>AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code（Claude）、Codex（GPT）、Antigravity（Gemini）といったAIの開発ツールを使って、試作品を速く作ります。どう作っているかも分かる言葉で説明しながら進めるので、現場で確かめてから、少しずつ整えられます。</p>
+                  <p className="refresh-trend__head"><Code className="refresh-trend__icon" size={18} aria-hidden="true" />AIの開発ツールで、速く試す</p><h3>試作品を速く作って、現場で確かめる</h3><p>Claude Code（Claude）、Codex（GPT）、Antigravity（Gemini）といったAIの開発ツールを使って、試作品を速く作ります。どう作っているかも分かる言葉で説明しながら進めるので、現場で確かめてから、少しずつ整えられます。</p>
                 </article>
                 <article className="refresh-card refresh-trend">
-                  <Handshake className="refresh-trend__icon" size={28} aria-hidden="true" />
-                  <p>伴走・セッションの延長で</p><h3>まず初回相談で、作るものを決める</h3><p>開発の対応は、法人伴走や個別セッションの延長です。新しい料金はありません。まず初回相談で、作るものと進め方を一緒に決めます。</p>
+                  <p className="refresh-trend__head"><Handshake className="refresh-trend__icon" size={18} aria-hidden="true" />伴走・セッションの延長で</p><h3>まず初回相談で、作るものを決める</h3><p>開発の対応は、法人伴走や個別セッションの延長です。新しい料金はありません。まず初回相談で、作るものと進め方を一緒に決めます。</p>
                 </article>
               </div>
               <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
@@ -413,7 +409,7 @@ export default function Home() {
               <ol className="refresh-grid refresh-grid--three">
                 {bookingSteps.map(([heading, copy], i) => (
                   <li className={i === 0 ? "refresh-card refresh-featured" : "refresh-card"} key={heading}>
-                    <span className="refresh-step">STEP {i + 1}</span>
+                    <span className="refresh-step">Step {i + 1}</span>
                     <h3>{heading}</h3><p>{copy}</p>
                   </li>
                 ))}

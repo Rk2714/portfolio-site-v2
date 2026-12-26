@@ -42,21 +42,20 @@
   gap: 34px clamp(28px, 5vw, 84px);
 }
 .refresh-badge {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 6px;
-  background: #e6eee2;
+  display: block;
+  padding: 0;
+  background: transparent;
   color: var(--refresh-green);
-  font-size: .82rem;
-  font-weight: 800;
-  letter-spacing: .02em;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 .refresh-hero h1 {
   margin-block: 18px 24px;
   font-size: clamp(2rem, 4vw, 3.375rem);
   font-weight: 800;
   line-height: 1.35;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
   overflow-wrap: normal;
   word-break: keep-all;
 }
@@ -106,7 +105,7 @@
 .refresh-hero__note { color: var(--refresh-green); font-size: .88rem; font-weight: 800; }
 .refresh-hero__credentials { margin-top: 12px; color: var(--refresh-muted); font-size: .85rem; }
 .refresh-industries { grid-column: 1 / -1; }
-.refresh-industries p { font-size: .85rem; font-weight: 800; margin-bottom: 8px; letter-spacing: .02em; }
+.refresh-industries p { font-size: .85rem; font-weight: 800; margin-bottom: 8px; letter-spacing: 0; }
 .refresh-industries ul { display: flex; flex-wrap: wrap; gap: 7px; }
 .refresh-chip {
   display: inline-flex;
@@ -136,7 +135,7 @@
 
 .refresh-tools-list__lead { color: var(--refresh-muted); margin-bottom: 18px; }
 .refresh-tools-list { display: grid; gap: 16px; }
-.refresh-tools-list__label { font-size: .85rem; font-weight: 800; margin-bottom: 8px; letter-spacing: .02em; }
+.refresh-tools-list__label { font-size: .85rem; font-weight: 800; margin-bottom: 8px; letter-spacing: 0; }
 .refresh-tools-list ul { display: flex; flex-wrap: wrap; gap: 7px; }
 .refresh-tools-list__note { margin-top: 16px; color: var(--refresh-muted); font-size: .85rem; }
 
@@ -170,7 +169,7 @@
 .refresh-card :is(h3, h4), .refresh-subheading { font-size: 1.125rem; font-weight: 800; line-height: 1.45; }
 .refresh-card p:not(:first-child) { margin-top: 8px; }
 .refresh-card p, .refresh-card dd { color: var(--refresh-muted); font-size: .92rem; line-height: 1.8; }
-.refresh-concern p:first-child { color: var(--refresh-green); font-size: .8rem; font-weight: 800; letter-spacing: .03em; margin-bottom: 7px; }
+.refresh-concern p:first-child { color: var(--refresh-green); font-size: .8rem; font-weight: 800; letter-spacing: 0; margin-bottom: 7px; }
 .refresh-concern h3 { text-wrap: balance; line-height: 1.55; overflow-wrap: normal; }
 .refresh-concern p:last-child { text-wrap: pretty; line-height: 1.8; }
 .refresh-featured { background: var(--refresh-green); border-color: var(--refresh-green); color: #fff; }
@@ -203,7 +202,7 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-section__note { color: var(--refresh-muted); margin-top: 18px; font-size: .88rem; }
 .refresh-stat__number { font-variant-numeric: tabular-nums; }
 .refresh-cases-title { margin-block: 32px 12px; }
-.refresh-case dt { margin-top: 8px; font-size: .78rem; color: var(--refresh-green); font-weight: 800; letter-spacing: .03em; }
+.refresh-case dt { margin-top: 8px; font-size: .78rem; color: var(--refresh-green); font-weight: 800; letter-spacing: 0; }
 .refresh-reasons article { border-top: 2px solid var(--refresh-border); padding-top: 16px; }
 .refresh-reasons h3 { color: var(--refresh-green); font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
 .refresh-reasons p { color: var(--refresh-muted); font-size: .97rem; line-height: 1.85; }
@@ -239,7 +238,7 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-faq__panel[data-open="true"] .refresh-faq__answer { opacity: 1; transform: translateY(0); }
 .refresh-faq__answer p { padding: 0 18px 16px; color: var(--refresh-muted); font-size: .95rem; line-height: 1.85; }
 .refresh-booking { border-top: 1px solid var(--refresh-border); }
-.refresh-step { display: block; margin-bottom: 6px; color: var(--refresh-green); font-size: .92rem; font-weight: 800; letter-spacing: .03em; }
+.refresh-step { display: block; margin-bottom: 6px; color: var(--refresh-green); font-size: .92rem; font-weight: 800; letter-spacing: 0; }
 .refresh-featured .refresh-step { color: #d5e8d4; }
 .refresh-booking__actions { display: flex; flex-wrap: wrap; align-items: start; gap: 10px 20px; margin-top: 20px; }
 .refresh-inquiry summary { display: list-item; cursor: pointer; padding-block: 10px; font-weight: 700; color: var(--refresh-green); }
@@ -426,7 +425,7 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .refresh-dev-time .refresh-chart { margin-top: 16px; }
 .refresh-dev-time .refresh-chart__row { grid-template-columns: 5.5em 1fr auto; }
 .refresh-dev-time .refresh-chart__row > span:first-child { white-space: nowrap; }
-.refresh-dev-time p.refresh-dev-time__eyebrow { color: var(--refresh-green); font-weight: 800; font-size: .85rem; letter-spacing: .05em; margin-bottom: 4px !important; }
+.refresh-dev-time p.refresh-dev-time__eyebrow { color: var(--refresh-ink); font-weight: 700; font-size: 1.15rem; letter-spacing: 0; margin-bottom: 2px !important; }
 .refresh-dev-time__row { margin-top: 16px; }
 .refresh-dev-time__row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px !important; }
 .refresh-dev-time__row-head span { font-weight: 800; }
@@ -453,8 +452,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 @media (max-width: 760px) {
   .refresh-dev-time__row-head strong { font-size: 1.35rem; }
 }
-.refresh-trend__icon { color: var(--refresh-green); margin-bottom: 10px; }
-.refresh-trend p:first-of-type { color: var(--refresh-green); font-weight: 750; margin-bottom: 7px; }
+.refresh-trend__icon { color: var(--refresh-green); flex: none; }
+.refresh-trend__head { display: flex; align-items: center; gap: 8px; color: var(--refresh-green); font-weight: 750; margin-bottom: 7px; }
 .refresh-trend h3 { text-wrap: balance; line-height: 1.55; }
 .refresh-trend p { text-wrap: pretty; line-height: 1.8; }
 .refresh-trend__tool { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--refresh-green) !important; font-weight: 700; font-size: .8rem !important; }
