@@ -3,11 +3,11 @@ import type { NextConfig } from "next";
 const isDevelopment = process.env.NODE_ENV !== "production";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDevelopment ? " ws: http:" : ""} https://www.google-analytics.com https://*.google-analytics.com https://vitals.vercel-insights.com`,
+  `connect-src 'self'${isDevelopment ? " ws: http:" : ""} https://www.google-analytics.com https://*.google-analytics.com https://vitals.vercel-insights.com https://*.clarity.ms`,
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com",
   "object-src 'none'",
   "base-uri 'self'",

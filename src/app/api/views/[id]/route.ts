@@ -1,7 +1,12 @@
-import { kv } from "@vercel/kv";
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getMediaByIdFromCMS, isValidMediaId } from "../../../../lib/media-data";
+import {
+  expireKey,
+  getViewCount,
+  incrementView,
+  isViewsStoreConfigured,
+} from "../../../../lib/views-store";
 
 const RATE_LIMIT_WINDOW_SECONDS = 60;
 const RATE_LIMIT_MAX_WRITES = 30;
@@ -15,8 +20,9 @@ function getRateLimitKey(request: NextRequest): string {
 
 async function isRateLimited(request: NextRequest): Promise<boolean> {
   const key = getRateLimitKey(request);
-  const count = await kv.incr(key);
-  if (count === 1) await kv.expire(key, RATE_LIMIT_WINDOW_SECONDS);
+  const count = await incrementView(key);
+  if (count === null) return false;
+  if (count === 1) await expireKey(key, RATE_LIMIT_WINDOW_SECONDS);
   return count > RATE_LIMIT_MAX_WRITES;
 }
 
@@ -34,6 +40,9 @@ export async function POST(
     if (!isValidMediaId(id)) {
       return NextResponse.json({ error: "Invalid media id" }, { status: 400 });
     }
+    if (!isViewsStoreConfigured()) {
+      return NextResponse.json({ count: null, configured: false }, { status: 200 });
+    }
     if (await isRateLimited(request)) {
       return NextResponse.json(
         { error: "Too many requests" },
@@ -44,10 +53,13 @@ export async function POST(
       return NextResponse.json({ error: "Media not found" }, { status: 404 });
     }
     const key = `views:${id}`;
-    const count = await kv.incr(key);
-    return NextResponse.json({ count });
+    const count = await incrementView(key);
+    if (count === null) {
+      return NextResponse.json({ count: null, configured: true }, { status: 200 });
+    }
+    return NextResponse.json({ count, configured: true }, { status: 200 });
   } catch {
-    return NextResponse.json({ count: 0 }, { status: 500 });
+    return NextResponse.json({ count: null, configured: false }, { status: 200 });
   }
 }
 
@@ -57,13 +69,19 @@ export async function GET(
 ) {
   const { id } = await params;
   try {
+    if (!isValidMediaId(id)) {
+      return NextResponse.json({ error: "Invalid media id" }, { status: 400 });
+    }
+    if (!isViewsStoreConfigured()) {
+      return NextResponse.json({ count: null, configured: false }, { status: 200 });
+    }
     if (!(await isPublishedMediaId(id))) {
       return NextResponse.json({ error: "Media not found" }, { status: 404 });
     }
     const key = `views:${id}`;
-    const count = (await kv.get<number>(key)) ?? 0;
-    return NextResponse.json({ count });
+    const count = await getViewCount(key);
+    return NextResponse.json({ count, configured: true }, { status: 200 });
   } catch {
-    return NextResponse.json({ count: 0 }, { status: 500 });
+    return NextResponse.json({ count: null, configured: false }, { status: 200 });
   }
 }

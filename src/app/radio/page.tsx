@@ -15,6 +15,7 @@ import {
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import TrackedLink from "../components/TrackedLink";
+import { RadioViewBadge, RadioViewsProvider } from "../components/RadioViewsContext";
 import { getAllMediaFromCMS, getSafeYouTubeEmbedUrl, type MediaPost } from "../../lib/media-data";
 import "./radio-refresh.css";
 import "@fontsource-variable/noto-serif-jp"; // Japanese serif headings on this page
@@ -171,6 +172,7 @@ export default async function RadioPage() {
           </div>
         </section>
 
+        <RadioViewsProvider ids={episodes.map((ep) => ep.id)}>
         {latestEpisode && (
           <section id="episodes" className="radio-latest" data-reveal>
             <div className="home-shell">
@@ -179,7 +181,10 @@ export default async function RadioPage() {
                   <p className="radio-eyebrow">LATEST EPISODE</p>
                   <h2>最新の放送回</h2>
                 </div>
-                <time dateTime={latestEpisode.date}>{latestEpisode.date}</time>
+                <div className="radio-latest__meta">
+                  <RadioViewBadge postId={latestEpisode.id} />
+                  <time dateTime={latestEpisode.date}>{latestEpisode.date}</time>
+                </div>
               </div>
               <article className="radio-featured" aria-labelledby="latest-episode-title">
                 <Link href={`/media/${latestEpisode.id}`} className="radio-featured__image" aria-label={`${latestEpisode.title}の放送内容を読む`}>
@@ -258,7 +263,13 @@ export default async function RadioPage() {
                       <Image src={post.thumbnail} alt="" fill unoptimized sizes="(max-width: 600px) 90vw, (max-width: 1050px) 45vw, 30vw" />
                     </Link>
                     <div className="radio-archive-card__body">
-                      <div className="radio-archive-card__meta"><time dateTime={post.date}>{post.date}</time><span>{post.categoryLabel}</span></div>
+                      <div className="radio-archive-card__meta">
+                        <time dateTime={post.date}>{post.date}</time>
+                        <div className="radio-archive-card__meta-right">
+                          <RadioViewBadge postId={post.id} />
+                          <span>{post.categoryLabel}</span>
+                        </div>
+                      </div>
                       <h3 id={`episode-${post.id}`}><Link href={`/media/${post.id}`}>{post.title.replace("いえろーかっし～ FM21｜", "")}</Link></h3>
                       <p>{post.excerpt}</p>
                       <EpisodeActions post={post} />
@@ -271,6 +282,7 @@ export default async function RadioPage() {
             )}
           </div>
         </section>
+        </RadioViewsProvider>
 
         <section className="radio-contact" data-reveal>
           <div className="home-shell radio-contact__inner">

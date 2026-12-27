@@ -5,34 +5,44 @@ import { Eye } from "lucide-react";
 
 interface Props {
   postId: string;
+  minVisible?: number;
 }
 
-export default function ViewCounter({ postId }: Props) {
+export default function ViewCounter({ postId, minVisible = 30 }: Props) {
   const [count, setCount] = useState<number | null>(null);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const key = `viewed:${postId}`;
-    if (!sessionStorage.getItem(key)) {
-      sessionStorage.setItem(key, "1");
-      fetch(`/api/views/${postId}`, { method: "POST" })
-        .then((res) => res.json())
-        .then((data) => setCount(data.count))
-        .catch(() => setVisible(false));
-    } else {
-      fetch(`/api/views/${postId}`)
-        .then((res) => res.json())
-        .then((data) => setCount(data.count))
-        .catch(() => setVisible(false));
-    }
+    const alreadyViewed = (() => {
+      try {
+        if (sessionStorage.getItem(key)) return true;
+        sessionStorage.setItem(key, "1");
+        return false;
+      } catch {
+        return true;
+      }
+    })();
+
+    const url = `/api/views/${encodeURIComponent(postId)}`;
+    fetch(url, alreadyViewed ? undefined : { method: "POST" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { count?: unknown } | null) => {
+        if (data && typeof data.count === "number") {
+          setCount(data.count);
+        } else {
+          setCount(null);
+        }
+      })
+      .catch(() => setVisible(false));
   }, [postId]);
 
-  if (!visible || count === null) return null;
+  if (!visible || count === null || count < minVisible) return null;
 
   return (
-    <div className="inline-flex items-center gap-1.5 text-xs text-[#a0a09c]">
-      <Eye size={12} />
-      <span>{count.toLocaleString()} views</span>
+    <div className="inline-flex items-center gap-1.5 text-xs text-[#626b73] tabular-nums">
+      <Eye size={13} aria-hidden="true" />
+      <span>{count.toLocaleString("ja-JP")}回閲覧</span>
     </div>
   );
 }

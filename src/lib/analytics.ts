@@ -17,13 +17,16 @@ export type AnalyticsEventName =
   | "concern_tab_click"
   | "inquiry_form_open"
   | "inquiry_form_submit"
-  | "memo_sample_open";
+  | "memo_sample_open"
+  | "engagement_time"
+  | "scroll_depth";
 
 export type AnalyticsPageType =
   | "home"
   | "pricing"
   | "consultation"
   | "line"
+  | "radio"
   | "media_list"
   | "media_post"
   | "other";
@@ -57,6 +60,10 @@ export function getPageType(pathname: string): AnalyticsPageType {
 
   if (pathname === "/media") {
     return "media_list";
+  }
+
+  if (pathname === "/radio") {
+    return "radio";
   }
 
   if (pathname === "/pricing") {
