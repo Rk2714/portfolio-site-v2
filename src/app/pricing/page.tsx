@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Check, MessageCircle, PencilRuler } from "lucide
 import Footer from "../components/Footer";
 import Navigation from "../components/Navigation";
 import PricingViewer from "../components/PricingViewer";
+import TrackedLink from "../components/TrackedLink";
 import TrainingOverview from "../components/TrainingOverview";
 import { SUPPORT_PRODUCTS, SUPPORT_SERVICES } from "../../lib/support-catalog";
 import { siteContacts } from "../../lib/site-data";
@@ -64,7 +65,8 @@ export default function PricingPage() {
             <MessageCircle size={30} strokeWidth={1.4} aria-hidden="true" />
             <h2>初回AI活用相談<br />60分・5,000円（税込）</h2>
             <p>困りごとと、支援できる範囲を一緒に整理します。プランを決めてから相談する必要はありません。</p>
-            <a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer"><span className="pr-button__label">LINEで初回相談を申し込む<span className="pr-button__price">（60分・5,000円）</span></span> <ArrowRight size={18} aria-hidden="true" /></a>
+            <Link className="pr-memo-link" href="/consultation#memo-sample">方針メモの見本を見る →</Link>
+            <TrackedLink className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer" eventName="contact_cta_click" eventParams={{ position: "pricing_hero", cta_target: "line_initial_consultation" }}><span className="pr-button__label">LINEで初回相談を申し込む<span className="pr-button__price">（60分・5,000円）</span></span> <ArrowRight size={18} aria-hidden="true" /></TrackedLink>
             <small>LINEで「初回相談」と送ってください。日程と支払い方法をご案内します。</small>
           </aside>
         </div>
@@ -92,7 +94,7 @@ export default function PricingPage() {
           <p>ご相談に応じて、2週に1回（月5万円・税抜／税込55,000円）や月1回（月2万5千円・税抜／税込27,500円）の訪問にも対応します。</p>
           <p>回数パックは担当者1名の実践用です。チーム全体の定着は法人伴走で支援します。</p>
           <div className="pr-accompaniment__actions">
-            <a className="pr-button" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">法人伴走について相談する <ArrowRight size={18} aria-hidden="true" /></a>
+            <TrackedLink className="pr-button" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer" eventName="contact_cta_click" eventParams={{ position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する <ArrowRight size={18} aria-hidden="true" /></TrackedLink>
             <span>請求書払い・見積書の発行に対応</span>
           </div>
         </div>
@@ -125,7 +127,7 @@ export default function PricingPage() {
         <div className="pr-section-heading"><p className="pr-eyebrow">ご利用前の確認</p><h2 id="faq-title">よくあるご質問</h2></div>
         <div className="pr-faq__items">{questions.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div>
       </section>
-      <section className="pr-contact" data-reveal><div className="home-shell"><p className="pr-eyebrow">まずは今の困りごとから</p><h2>何を頼めるか、<br />話してから決めましょう。</h2><p>必要な支援と、次に取り組むことを一緒に整理します。</p><a className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer"><span className="pr-button__label">LINEで初回相談を申し込む<span className="pr-button__price">（60分・5,000円）</span></span> <ArrowRight size={18} aria-hidden="true" /></a><Link className="pr-back" href="/">ホームへ戻る</Link></div></section>
+      <section className="pr-contact" data-reveal><div className="home-shell"><p className="pr-eyebrow">まずは今の困りごとから</p><h2>何を頼めるか、<br />話してから決めましょう。</h2><p>必要な支援と、次に取り組むことを一緒に整理します。</p><div className="pr-contact__actions"><TrackedLink className="pr-button pr-button--dark" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer" eventName="contact_cta_click" eventParams={{ position: "pricing_bottom", cta_target: "line_initial_consultation" }}><span className="pr-button__label">LINEで初回相談を申し込む<span className="pr-button__price">（60分・5,000円）</span></span> <ArrowRight size={18} aria-hidden="true" /></TrackedLink><Link className="pr-button pr-button--outline" href="/consultation#contact">法人向けフォームで相談する</Link></div><Link className="pr-back" href="/">ホームへ戻る</Link></div></section>
     </main>
     <Footer />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

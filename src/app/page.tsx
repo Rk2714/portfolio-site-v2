@@ -10,6 +10,7 @@ import Button from "./components/ui/Button";
 import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
 import FaqRow from "./components/ui/FaqRow";
+import PolicyMemoSample from "./components/ui/PolicyMemoSample";
 import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
 import StickyCta from "./components/ui/StickyCta";
@@ -184,7 +185,7 @@ export default function Home() {
 
           <section className="refresh-section" aria-labelledby="concerns-title">
             <div className="refresh-shell" data-reveal>
-              <SectionHeading id="concerns-title">困りごとから見る、AIの組み合わせ</SectionHeading>
+              <SectionHeading id="concerns-title"><span className="refresh-hero__phrase">困りごとから見る、</span><span className="refresh-hero__phrase">AIの組み合わせ</span></SectionHeading>
               <p className="refresh-section__lead">気になる困りごとを選ぶと、現場でよく使う組み合わせを表示します。</p>
               <ConcernSwitcher />
               <p className="refresh-section__note">組み合わせの例は、現場の困りごとに合わせて選べます。対応できる範囲は、初回相談で一緒に確認します。</p>
@@ -238,6 +239,12 @@ export default function Home() {
                   </div>
                 </PriceCard>
               </div>
+              <details className="refresh-disclosure refresh-memo-disclosure">
+                <summary>初回相談でお渡しする「方針メモ」の見本を見る（サンプル例）</summary>
+                <div className="refresh-disclosure__body">
+                  <PolicyMemoSample compact />
+                </div>
+              </details>
               <p className="refresh-section__note">実践・開発サポート（90分・10,000円・税込）、AI・PC研修（2名から）、お支払い条件は<Link href="/pricing">料金ページ</Link>、60分の流れは<Link href="/consultation">初回相談ページ</Link>をご覧ください。</p>
             </div>
           </section>

@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Mail } from "lucide-react";
+import { getPageType, trackEvent } from "../../../lib/analytics";
 import { siteContacts } from "../../../lib/site-data";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 export default function BusinessInquiry() {
+  const pathname = usePathname();
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -14,6 +17,7 @@ export default function BusinessInquiry() {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = new FormData(form);
+    const pageType = getPageType(pathname);
 
     setStatus("submitting");
     setErrorMessage("");
@@ -42,21 +46,46 @@ export default function BusinessInquiry() {
           data?.error ||
             `送信に失敗しました。お手数ですが ${siteContacts.email} までご連絡ください。`,
         );
+        trackEvent("inquiry_form_submit", {
+          page_type: pageType,
+          category: "error",
+          position: "business_inquiry",
+        });
         return;
       }
 
       form.reset();
       setStatus("success");
+      trackEvent("inquiry_form_submit", {
+        page_type: pageType,
+        category: "success",
+        position: "business_inquiry",
+      });
     } catch {
       setStatus("error");
       setErrorMessage(
         `通信に失敗しました。時間をおいてお試しいただくか、${siteContacts.email} までご連絡ください。`,
       );
+      trackEvent("inquiry_form_submit", {
+        page_type: pageType,
+        category: "error",
+        position: "business_inquiry",
+      });
     }
   }
 
   return (
-    <details className="refresh-inquiry">
+    <details
+      className="refresh-inquiry"
+      onToggle={(event) => {
+        if (event.currentTarget.open) {
+          trackEvent("inquiry_form_open", {
+            page_type: getPageType(pathname),
+            position: "business_inquiry",
+          });
+        }
+      }}
+    >
       <summary className="refresh-inquiry__trigger">
         <Mail size={17} aria-hidden="true" />
         <span>法人向けフォームで相談する</span>

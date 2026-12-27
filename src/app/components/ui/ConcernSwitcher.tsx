@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { BookOpenCheck, Mic, Sparkles, Workflow } from "lucide-react";
+import { trackEvent } from "../../../lib/analytics";
 import ConsultationButton from "./ConsultationButton";
 import { ConcernIllustration } from "./Visuals";
 
@@ -110,6 +111,15 @@ export default function ConcernSwitcher() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = switchItems.find((item) => item.id === activeId) ?? switchItems[0];
 
+  function selectConcern(item: SwitchItem) {
+    setActiveId(item.id);
+    trackEvent("concern_tab_click", {
+      page_type: "home",
+      category: item.scene,
+      position: item.id,
+    });
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let nextIndex = -1;
     if (event.key === "ArrowRight") nextIndex = (index + 1) % switchItems.length;
@@ -120,7 +130,7 @@ export default function ConcernSwitcher() {
 
     event.preventDefault();
     const nextItem = switchItems[nextIndex];
-    setActiveId(nextItem.id);
+    selectConcern(nextItem);
     tabRefs.current[nextIndex]?.focus();
   }
 
@@ -142,7 +152,7 @@ export default function ConcernSwitcher() {
               aria-controls={`concern-panel-${item.id}`}
               tabIndex={selected ? 0 : -1}
               className="refresh-switcher__tab"
-              onClick={() => setActiveId(item.id)}
+              onClick={() => selectConcern(item)}
               onKeyDown={(event) => handleKeyDown(event, index)}
             >
               {item.scene}

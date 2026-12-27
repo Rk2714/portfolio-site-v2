@@ -13,9 +13,20 @@ export type AnalyticsEventName =
   | "guest_link_click"
   | "contact_cta_click"
   | "filter_change"
-  | "transcript_open";
+  | "transcript_open"
+  | "concern_tab_click"
+  | "inquiry_form_open"
+  | "inquiry_form_submit"
+  | "memo_sample_open";
 
-export type AnalyticsPageType = "home" | "pricing" | "media_list" | "media_post" | "other";
+export type AnalyticsPageType =
+  | "home"
+  | "pricing"
+  | "consultation"
+  | "line"
+  | "media_list"
+  | "media_post"
+  | "other";
 
 type AnalyticsValue = string | number | boolean | null | undefined;
 
@@ -50,6 +61,14 @@ export function getPageType(pathname: string): AnalyticsPageType {
 
   if (pathname === "/pricing") {
     return "pricing";
+  }
+
+  if (pathname === "/consultation") {
+    return "consultation";
+  }
+
+  if (pathname === "/line") {
+    return "line";
   }
 
   if (pathname.startsWith("/media/")) {

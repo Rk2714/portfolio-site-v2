@@ -7,7 +7,7 @@ export default function StickyCta() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("home-hero");
+    const hero = document.getElementById("home-hero") ?? document.getElementById("page-hero");
     const contact = document.getElementById("contact");
     const footer = document.querySelector(".site-footer");
     if (!hero || !footer) return;

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import TrackedLink from "../components/TrackedLink";
 import BusinessInquiry from "../components/ui/BusinessInquiry";
 import ConsultationButton from "../components/ui/ConsultationButton";
 import SectionHeading from "../components/ui/SectionHeading";
 import StickyCta from "../components/ui/StickyCta";
-import { siteContacts, siteProfile } from "../../lib/site-data";
+import { siteContacts } from "../../lib/site-data";
 import { SITE_URL } from "../../lib/site-config";
 import "../homepage-refresh.css";
 
@@ -51,17 +52,15 @@ export default function LinePage() {
     <div className="refresh-site">
       <Navigation />
       <main className="refresh-main">
-        <section className="refresh-hero refresh-hero--page refresh-shell" aria-labelledby="line-title">
+        <section id="page-hero" className="refresh-hero refresh-hero--page refresh-shell" aria-labelledby="line-title">
           <div>
-            <p className="refresh-badge" data-hero-item>公式LINE｜初回相談の申し込み</p>
             <h1 id="line-title"><span data-hero-line>LINEで「初回相談」と</span><span data-hero-line>送るだけ。</span></h1>
-            <p className="refresh-hero__intro" data-hero-item>初回AI活用相談は60分・5,000円（税込）。申し込みは公式LINEから。「初回相談」と送っていただければ、日程と支払い方法をご案内します。</p>
+            <p className="refresh-hero__intro" data-hero-item>初回AI活用相談は60分・5,000円（税込）。「初回相談」と送っていただければ、日程と支払い方法をご案内します。</p>
             <div data-hero-item>
               <div className="refresh-actions">
                 <ConsultationButton position="line_hero" />
               </div>
               <p className="refresh-hero__note">方針メモ付き。相談だけで終わっても大丈夫です。</p>
-              <p className="refresh-hero__credentials">代表 {siteProfile.name}／AI導入・業務改善コンサルタント</p>
             </div>
           </div>
           <div className="refresh-word" role="note" aria-label="LINEで送る言葉">
@@ -74,12 +73,14 @@ export default function LinePage() {
         <section className="refresh-section refresh-tint" aria-labelledby="steps-title">
           <div className="refresh-shell" data-reveal>
             <SectionHeading id="steps-title">登録後の流れ</SectionHeading>
-            <ol className="refresh-steps">
+            <ol className="refresh-step-list">
               {steps.map(([heading, copy], i) => (
-                <li className="refresh-card" key={heading}>
+                <li className="refresh-step-list__item" key={heading}>
                   <span className="refresh-step">STEP {i + 1}</span>
-                  <h3>{heading}</h3>
-                  <p>{copy}</p>
+                  <div>
+                    <h3>{heading}</h3>
+                    <p>{copy}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -87,28 +88,33 @@ export default function LinePage() {
           </div>
         </section>
 
-        <section className="refresh-section" aria-labelledby="notes-title">
+        <section id="contact" className="refresh-section refresh-booking" aria-labelledby="notes-title">
           <div className="refresh-shell" data-reveal>
             <SectionHeading id="notes-title">送る前に</SectionHeading>
-            <div className="refresh-grid refresh-grid--two">
-              <article className="refresh-card">
+            <div className="refresh-note-grid">
+              <article>
                 <h3>個人情報は送らないでください</h3>
                 <p>患者・利用者などの個人情報はLINEに記載しないでください。業務で扱う必要がある場合は、契約・アクセス権限・保存場所を先に確認してから進めます。</p>
               </article>
-              <article className="refresh-card">
+              <article>
                 <h3>LINEが使えない方へ</h3>
                 <p>メールでもご相談いただけます。<a href={`mailto:${siteContacts.email}`}>{siteContacts.email}</a> へ、事業所名と相談内容をお送りください。法人の方は、下のフォームからもお申し込みいただけます。</p>
               </article>
             </div>
             <div className="refresh-booking__actions">
+              <TrackedLink
+                className="refresh-button refresh-button--primary"
+                href={siteContacts.lineOfficial}
+                target="_blank"
+                rel="noopener noreferrer"
+                eventName="contact_cta_click"
+                eventParams={{ position: "line_bottom", cta_target: "line_initial_consultation" }}
+              >
+                公式LINEを開く<ArrowUpRight size={17} aria-hidden="true" />
+              </TrackedLink>
               <BusinessInquiry />
             </div>
             <p className="refresh-section__note">所在地は{siteContacts.location}。オンラインでの相談は全国対応です。お支払いは事前振込です。法人は請求書払い（銀行振込）・Stripe決済に対応します。</p>
-            <div className="refresh-booking__actions">
-              <a className="refresh-button refresh-button--primary" href={siteContacts.lineOfficial} target="_blank" rel="noopener noreferrer">
-                公式LINEを開く<ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </section>
       </main>
