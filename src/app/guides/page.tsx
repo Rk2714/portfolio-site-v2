@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import EntrySourceBanner from "../components/ui/EntrySourceBanner";
+import BackofficeMarginCheck from "../components/ui/BackofficeMarginCheck";
 import LineActionLink from "../components/ui/LineActionLink";
 import { LINE_PREFILL_MESSAGES } from "../../lib/line/config";
 import { LINE_GIFTS } from "../../lib/line/gifts";
@@ -106,6 +107,16 @@ export default function GuidesIndexPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="yohaku-check" className="guides-section guides-section--tint" aria-labelledby="guides-check-title">
+          <div className="home-shell">
+            <h2 className="guides-h2" id="guides-check-title">うちの事業所はどれから始める？（30秒診断）</h2>
+            <p className="guides-section__lead">
+              成長のブレーキ・事業所の規模・進め方の希望を3つ選ぶと、最初に着手すべき1テーマと合う無料ガイドがすぐわかります。
+            </p>
+            <BackofficeMarginCheck placement="guides" />
           </div>
         </section>
 

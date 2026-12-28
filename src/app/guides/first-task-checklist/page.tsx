@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, CheckSquare } from "lucide-react";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
 import ConsultationButton from "../../components/ui/ConsultationButton";
+import EntrySourceBanner from "../../components/ui/EntrySourceBanner";
 import LineActionLink from "../../components/ui/LineActionLink";
 import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
 import { SITE_URL } from "../../../lib/site-config";
@@ -51,6 +53,9 @@ export default function FirstTaskChecklistPage() {
     <div className="guides-page">
       <Navigation />
       <main>
+        <Suspense fallback={null}>
+          <EntrySourceBanner shellClassName="home-shell" />
+        </Suspense>
         <section className="guides-hero" aria-labelledby="guide-title">
           <div className="home-shell">
             <nav className="guides-breadcrumb" aria-label="パンくずリスト">

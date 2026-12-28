@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, FileText } from "lucide-react";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
 import BusinessInquiry from "../../components/ui/BusinessInquiry";
+import EntrySourceBanner from "../../components/ui/EntrySourceBanner";
 import LineActionLink from "../../components/ui/LineActionLink";
 import PolicyMemoSample from "../../components/ui/PolicyMemoSample";
 import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
@@ -36,6 +38,9 @@ export default function PolicyMemoGuidePage() {
     <div className="guides-page">
       <Navigation />
       <main>
+        <Suspense fallback={null}>
+          <EntrySourceBanner shellClassName="home-shell" />
+        </Suspense>
         <section className="guides-hero" aria-labelledby="guide-title">
           <div className="home-shell">
             <nav className="guides-breadcrumb" aria-label="パンくずリスト">

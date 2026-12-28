@@ -15,6 +15,7 @@ import {
 import {
   buildGiftCatalogCard,
   buildGiftDetailMessages,
+  getGiftById,
   handleGiftPostback,
   isGiftCatalogKeyword,
   matchGiftByKeyword,
@@ -1139,6 +1140,51 @@ export function handleLineEvent(event: LineWebhookEvent, now: Date = new Date())
         intent: "gift_delivery",
         replies: buildGiftDetailMessages(matchedGift),
         notifyOwner: null,
+      };
+    }
+
+    // 10c. Webの30秒余白チェック結果からの引き継ぎ（無料お土産カード返信＋オーナー通知）
+    if (text.startsWith("Webの30秒余白チェック")) {
+      const matchedFromCheck = text.includes("「方針メモ」")
+        ? getGiftById("policy-memo-accompaniment")
+        : text.includes("「チェック」")
+          ? getGiftById("first-task-checklist")
+          : text.includes("「ノート」")
+            ? getGiftById("notebooklm-backoffice")
+            : text.includes("方針メモ見本")
+              ? getGiftById("policy-memo-accompaniment")
+              : text.includes("チェックリスト")
+                ? getGiftById("first-task-checklist")
+                : text.includes("NotebookLM") || text.includes("勉強ノート")
+                  ? getGiftById("notebooklm-backoffice")
+                  : null;
+
+      const replyCardMessages = matchedFromCheck
+        ? buildGiftDetailMessages(matchedFromCheck)
+        : [buildGiftCatalogCard()];
+
+      return {
+        intent: "yohaku_check_handoff",
+        replies: [
+          {
+            type: "text",
+            text: matchedFromCheck
+              ? `30秒余白チェックのお試しありがとうございます。ご状況に合いそうな無料ガイド「${matchedFromCheck.shortLabel}」をお届けします。このままガイドだけお持ち帰りいただいても大丈夫です。もっと詳しく整理したいときだけ、お気軽に返信してください。`
+              : "30秒余白チェックのお試しありがとうございます。バックオフィスが楽になる無料ガイド三つをお届けします。横にスライドして気になるものをご覧ください。そのまま受け取りだけで終わっても大丈夫です。",
+          },
+          ...replyCardMessages,
+        ],
+        notifyOwner: makeOwnerNotification({
+          intent: "yohaku_check_handoff",
+          subject: "【公式LINE】Web「30秒余白チェック」からのご連絡",
+          summary:
+            "Webの30秒・バックオフィス余白チェックの結果がLINEへ引き継がれました。該当の無料ガイドカードを自動返信済みです。",
+          receivedText: text,
+          userId,
+          receivedAtJst,
+          replyDraft:
+            "30秒余白チェックの結果をお送りいただきありがとうございます。まずはお届けした無料ガイドをご覧いただき、もし「うちの場合はどう試すとよさそうか」が気になればいつでもお声がけください。",
+        }),
       };
     }
 

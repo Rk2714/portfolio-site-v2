@@ -21,7 +21,9 @@ export type AnalyticsEventName =
   | "engagement_time"
   | "scroll_depth"
   | "cheer_click"
-  | "video_chapter_play";
+  | "video_chapter_play"
+  | "yohaku_check_step"
+  | "yohaku_check_complete";
 
 export type AnalyticsPageType =
   | "home"

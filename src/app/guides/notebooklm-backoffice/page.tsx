@@ -1,10 +1,13 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenCheck } from "lucide-react";
 import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
 import ConsultationButton from "../../components/ui/ConsultationButton";
+import EntrySourceBanner from "../../components/ui/EntrySourceBanner";
 import LineActionLink from "../../components/ui/LineActionLink";
+import NotebookLmDiagram from "../../components/ui/NotebookLmDiagram";
 import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
 import { SITE_URL } from "../../../lib/site-config";
 import "../../homepage-refresh.css";
@@ -35,6 +38,9 @@ export default function NotebookLmGuidePage() {
     <div className="guides-page">
       <Navigation />
       <main>
+        <Suspense fallback={null}>
+          <EntrySourceBanner shellClassName="home-shell" />
+        </Suspense>
         <section className="guides-hero" aria-labelledby="guide-title">
           <div className="home-shell">
             <nav className="guides-breadcrumb" aria-label="パンくずリスト">
@@ -66,6 +72,7 @@ export default function NotebookLmGuidePage() {
 
         <section className="guides-section guides-section--surface" aria-label="3つの実戦パターン">
           <div className="home-shell">
+            <NotebookLmDiagram variant="detailed" />
             <article className="guides-pattern">
               <div className="guides-pattern__head">
                 <div>

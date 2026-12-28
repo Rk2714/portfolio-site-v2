@@ -11,8 +11,10 @@ import Button from "./components/ui/Button";
 import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
 import EntrySourceBanner from "./components/ui/EntrySourceBanner";
+import ExecShareBar from "./components/ui/ExecShareBar";
 import FaqRow from "./components/ui/FaqRow";
 import LineActionLink from "./components/ui/LineActionLink";
+import BackofficeMarginCheck from "./components/ui/BackofficeMarginCheck";
 import NotebookLmSpotlight from "./components/ui/NotebookLmSpotlight";
 import PolicyMemoSample from "./components/ui/PolicyMemoSample";
 import PriceCard from "./components/ui/PriceCard";
@@ -161,11 +163,19 @@ export default function Home() {
             <div className="refresh-shell refresh-home-hero__content">
               <div className="refresh-home-hero__copy">
                 <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
-                <p className="refresh-home-hero__intro" data-hero-item>記録・請求・集計から一つ選んで、60分で整理します。</p>
+                <p className="refresh-home-hero__intro" data-hero-item>人を増やさず、裏方の詰まりをほどく。記録・請求・引き継ぎから1業務を選び、本業の拡大に時間を取り戻します。</p>
+                <ul className="refresh-hero-pills" aria-label="導入しやすい3つの特徴" data-hero-item>
+                  <li>高額システム不要（今ある道具のまま）</li>
+                  <li>まず1業務から小さく検証</li>
+                  <li>法人伴走はまず1か月から</li>
+                </ul>
                 <div className="refresh-actions" data-hero-item>
                   <ConsultationButton position="home_hero" />
                   <Button href="#process" variant="secondary">料金と進め方を見る<ArrowDown size={16} aria-hidden="true" /></Button>
                 </div>
+                <a href="#yohaku-check" className="refresh-hero-sublink" data-hero-item>
+                  30秒でうちの「詰まり＆伸びしろ」を診断する ↓
+                </a>
               </div>
             </div>
           </section>
@@ -201,6 +211,18 @@ export default function Home() {
           </section>
 
           <NotebookLmSpotlight />
+
+          <section id="yohaku-check" className="refresh-section" aria-labelledby="yohaku-check-title">
+            <div className="refresh-shell" data-reveal>
+              <SectionHeading id="yohaku-check-title">
+                30秒・うちの事業所の「詰まり＆伸びしろ」診断
+              </SectionHeading>
+              <p className="refresh-section__lead">
+                「どこから仕組み化すると効果が出やすいか」「費用と進め方の目安」が3タップでわかります。そのまま相談にも、事務局への共有にも使えます。
+              </p>
+              <BackofficeMarginCheck placement="home" />
+            </div>
+          </section>
 
           <ToolList />
 
@@ -266,6 +288,12 @@ export default function Home() {
                   </li>
                 </ol>
               </div>
+              <ExecShareBar
+                placement="home_pricing"
+                targetGuidePath="/guides/policy-memo-accompaniment"
+                heading="事務局・管理職へ「方針メモ見本と法人伴走ガイド」を共有する"
+                description="「まず社内でも検討してみよう」というときに、そのままLINEやメールで渡せます。"
+              />
               <details className="refresh-disclosure refresh-memo-disclosure">
                 <summary>初回相談でお渡しする「方針メモ」の見本を見る（サンプル例）</summary>
                 <div className="refresh-disclosure__body">

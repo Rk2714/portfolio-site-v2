@@ -1,39 +1,40 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpenCheck, CalendarClock, FileStack } from "lucide-react";
-import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
-import LineActionLink from "./LineActionLink";
+import { ArrowRight, BookOpenCheck, CalendarClock, FileStack } from "lucide-react";
+import ConsultationButton from "./ConsultationButton";
+import ExecShareBar from "./ExecShareBar";
+import NotebookLmDiagram from "./NotebookLmDiagram";
 import SectionHeading from "./SectionHeading";
 
 const patterns = [
   {
     number: "01",
     icon: BookOpenCheck,
-    badge: "4工程 → 2工程",
-    title: "就業規則・社内マニュアルを「勉強ノート帳」に",
+    badge: "属人化を解消・4→2工程例",
+    title: "休んでも辞めても止まらない「社内ナレッジ」へ",
     description:
-      "バラバラなPDFや社内規定をNotebookLMに入れるだけで、新人スタッフでもすぐ振り返れる要約・図解・マインドマップに整理。根拠のある箇所へすぐ辿れます。",
+      "就業規則や手順書をNotebookLMへ集約。新人が自分で調べられる勉強ノート帳になり、教育と聞き直しの管理負担を圧縮します。",
     tools: "NotebookLM（資料・ルール整理）",
     scene: "総務・採用・新人オンボーディング",
   },
   {
     number: "02",
     icon: FileStack,
-    badge: "転記なしの一本道",
-    title: "会議録・情報収集から、資料と表の編集まで",
+    badge: "転記ゼロで報告が速く",
+    title: "会議・調査から報告資料・表まで一本化",
     description:
-      "議事録や集めた資料をNotebookLMで整理し、Geminiとつないで下書きを作成。そのままGoogleドキュメント・スプレッドシート・スライドで仕上げます。",
+      "議事録や資料をNotebookLMとGeminiで整理し、そのままGoogleの文書・表・スライドへ。本業と経営判断に時間を戻します。",
     tools: "NotebookLM ＋ Gemini ＋ Google Workspace",
-    scene: "定例会議・報告資料・社内共有",
+    scene: "定例会議・経営報告・社内共有",
   },
   {
     number: "03",
     icon: CalendarClock,
-    badge: "考え始めの土台に",
-    title: "シフト検討・現場ルール確認の下準備",
+    badge: "管理職の負担を仕組み化",
+    title: "シフト検討・現場ルールを引き継げる形に",
     description:
-      "勤務条件や希望休のルールをノートに整理し、偏りや見落としの確認を補助します。最終判断と確定は必ず人が行う、現場に無理のない使い方です。",
+      "責任者の頭の中にある配置条件を仮名で言語化。偏りや見落としを先に確認し、最終確定は人が行う安全な運用です。",
     tools: "NotebookLM ＋ スプレッドシート",
-    scene: "バックオフィス・シフト調整・医療介護福祉",
+    scene: "シフト調整・医療介護福祉・複数チーム",
   },
 ] as const;
 
@@ -45,14 +46,16 @@ export default function NotebookLmSpotlight() {
       aria-labelledby="notebooklm-title"
     >
       <div className="refresh-shell" data-reveal>
-        <p className="refresh-notebooklm__eyebrow">バックオフィスで反響の大きい使い方</p>
+        <p className="refresh-notebooklm__eyebrow">経営者・院長・施設長の方へ｜人を増やさず拡大する裏方設計</p>
         <SectionHeading id="notebooklm-title">
-          NotebookLM × Googleの道具で、
-          <span className="refresh-hero__phrase">バックオフィスを楽にする。</span>
+          裏方の詰まりをほどき、
+          <span className="refresh-hero__phrase">事業を伸ばす余白をつくる。</span>
         </SectionHeading>
         <p className="refresh-section__lead">
-          経営者も現場スタッフも、どちらも楽になる仕組みを。沖縄の中小企業や医療・介護・福祉の裏方事務で、特に反応がよかった3つの実戦パターンです。
+          高額な専用システムは入れません。今あるGoogleの道具とNotebookLMで、属人化・資料作成・シフト調整の3つから小さく仕組み化します。
         </p>
+
+        <NotebookLmDiagram variant="compact" />
 
         <div className="refresh-notebooklm__grid">
           {patterns.map(({ number, icon: Icon, badge, title, description, tools, scene }) => (
@@ -84,39 +87,27 @@ export default function NotebookLmSpotlight() {
           ※工程数は一般的な手順との比較例です。実名や患者様・利用者様などの個人情報は入れず、架空データや共有可能な社内資料から小さく試します。
         </p>
 
-        <div className="refresh-gift-strip" role="region" aria-label="無料ガイドと30秒お悩み診断">
+        <div className="refresh-gift-strip refresh-gift-strip--exec" role="region" aria-label="初回相談と事務局向けガイド案内">
           <div className="refresh-gift-strip__copy">
-            <span className="refresh-gift-strip__tag">相談はまだ早い方へ｜無料お土産</span>
-            <h3>まず無料で「NotebookLM 3つの使い方」を読む</h3>
+            <span className="refresh-gift-strip__tag">次の一手を選ぶ</span>
+            <h3>「一回話を聞いてみようかな」または「まず事務局に確認させたい」方へ</h3>
             <p>
-              公式LINEで <strong>「ノート」</strong> と送ると、図解つきガイドをすぐ受け取れます。一斉配信や売り込みはありません。
+              まずは60分の初回相談（5,000円・方針メモ付）で1業務を整理するか、下のボタンから事務局・現場担当者へそのまま無料ガイドを共有できます。
             </p>
           </div>
           <div className="refresh-gift-strip__actions">
-            <LineActionLink
-              className="refresh-button refresh-button--primary"
-              prefillMessage={LINE_PREFILL_MESSAGES.giftNotebookLm}
-              eventName="contact_cta_click"
-              eventParams={{ page_type: "home", position: "home_notebooklm_gift", cta_target: "line_gift_notebooklm" }}
-            >
-              LINEで無料ガイドを受け取る
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </LineActionLink>
-            <LineActionLink
-              className="refresh-button refresh-button--secondary"
-              prefillMessage={LINE_PREFILL_MESSAGES.diagnosis}
-              eventName="contact_cta_click"
-              eventParams={{ page_type: "home", position: "home_notebooklm_diag", cta_target: "line_diagnosis" }}
-            >
-              30秒お悩み診断を試す
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </LineActionLink>
+            <ConsultationButton position="home_notebooklm_consult" />
             <Link className="refresh-gift-strip__textlink" href="/guides/notebooklm-backoffice">
-              Webでそのまま読む
+              事務局向けガイドをWebで見る
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
         </div>
+
+        <ExecShareBar
+          placement="home_notebooklm"
+          targetGuidePath="/guides/notebooklm-backoffice"
+        />
       </div>
     </section>
   );

@@ -5,9 +5,11 @@ import EngagementTracker from "./EngagementTracker";
 import PageViewTracker from "./PageViewTracker";
 
 const CLARITY_ID_PATTERN = /^[a-zA-Z0-9]{6,20}$/;
+const GA_ID_PATTERN = /^G-[A-Z0-9]{6,15}$/;
 
 export default function AnalyticsProvider() {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const gaId = rawGaId && GA_ID_PATTERN.test(rawGaId) ? rawGaId : null;
   const rawClarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
   const clarityId = rawClarityId && CLARITY_ID_PATTERN.test(rawClarityId) ? rawClarityId : null;
 

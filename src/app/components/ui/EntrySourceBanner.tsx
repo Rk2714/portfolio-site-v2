@@ -8,7 +8,7 @@ import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
 import LineActionLink from "./LineActionLink";
 
 type BannerConfig = {
-  source: "card" | "radio" | "ig" | "seminar";
+  source: "card" | "radio" | "ig" | "seminar" | "exec_share";
   eyebrow: string;
   body: string;
   linePrefill: string;
@@ -49,10 +49,24 @@ const ENTRY_BANNERS: Record<BannerConfig["source"], BannerConfig> = {
     secondaryHref: "/guides",
     secondaryLabel: "無料ガイド一覧を見る",
   },
+  exec_share: {
+    source: "exec_share",
+    eyebrow: "代表・管理者の方から共有された方へ",
+    body: "難しいシステムの入れ替えや、今のやり方を全部変える話ではありません。普段お使いの道具のまま「まず1つだけ楽になる例」を3分でご覧いただけます。売り込みや一斉配信はありません。",
+    linePrefill: LINE_PREFILL_MESSAGES.giftFromExecShare,
+    secondaryHref: "/guides",
+    secondaryLabel: "3つの無料ガイド一覧を見る",
+  },
 };
 
 function isBannerSource(value: string | undefined): value is BannerConfig["source"] {
-  return value === "card" || value === "radio" || value === "ig" || value === "seminar";
+  return (
+    value === "card" ||
+    value === "radio" ||
+    value === "ig" ||
+    value === "seminar" ||
+    value === "exec_share"
+  );
 }
 
 type Props = {

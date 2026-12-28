@@ -7,7 +7,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDevelopment ? " ws: http:" : ""} https://www.google-analytics.com https://*.google-analytics.com https://vitals.vercel-insights.com https://*.clarity.ms`,
+  `connect-src 'self'${isDevelopment ? " ws: http:" : ""} https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://vitals.vercel-insights.com https://*.clarity.ms https://c.bing.com`,
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com",
   "object-src 'none'",
   "base-uri 'self'",

@@ -48,6 +48,7 @@ function loadCompiledModules() {
         path.join(repoRoot, "src", "lib", "line", "diagnosis.ts"),
         path.join(repoRoot, "src", "lib", "line", "gifts.ts"),
         path.join(repoRoot, "src", "lib", "line", "intent.ts"),
+        path.join(repoRoot, "src", "lib", "yohaku-check.ts"),
         path.join(repoRoot, "src", "lib", "support-catalog.ts"),
         path.join(repoRoot, "src", "lib", "training-data.ts"),
       ],
@@ -62,6 +63,7 @@ function loadCompiledModules() {
       diagnosis: require(path.join(base, "line", "diagnosis.js")),
       gifts: require(path.join(base, "line", "gifts.js")),
       intent: require(path.join(base, "line", "intent.js")),
+      yohaku: require(path.join(base, "yohaku-check.js")),
       catalog: require(path.join(base, "support-catalog.js")),
       training: require(path.join(base, "training-data.js")),
     };
@@ -698,6 +700,107 @@ test("customer-facing LINE replies follow tonmana v1 (no exclamation marks or �
   const replyStrings = collectStrings(events.map((e) => e.replies));
   for (const s of replyStrings) {
     assert.equal(/[！!【】]/.test(s), false, `Found tonmana-forbidden punctuation in reply: ${s}`);
+  }
+});
+
+// 18. Web 30-second executive diagnosis (all 36 combinations)
+test("evaluateYohakuCheck covers all 36 combinations cleanly with no forbidden words and valid paths", () => {
+  const bottlenecks = ["manual", "transfer", "meeting", "scale"];
+  const orgScales = ["small_1_5", "mid_6_20", "large_20plus"];
+  const approaches = ["pilot", "team_buyin", "accompany"];
+  const validGuidePaths = new Set([
+    "/guides/notebooklm-backoffice",
+    "/guides/first-task-checklist",
+    "/guides/policy-memo-accompaniment",
+  ]);
+  const validStepPaths = new Set(["/consultation", "/training", "/#business"]);
+
+  let count = 0;
+  for (const bottleneck of bottlenecks) {
+    for (const orgScale of orgScales) {
+      for (const approach of approaches) {
+        count += 1;
+        const result = mods.yohaku.evaluateYohakuCheck({ bottleneck, orgScale, approach });
+        assert.ok(validGuidePaths.has(result.recommendedGuide.path), `Invalid guide path: ${result.recommendedGuide.path}`);
+        assert.ok(validGuidePaths.has(result.secondaryGuide.path), `Invalid secondary path: ${result.secondaryGuide.path}`);
+        assert.ok(validStepPaths.has(result.recommendedStep.href), `Invalid step href: ${result.recommendedStep.href}`);
+        assert.ok(result.linePrefillMessage.startsWith("Webの30秒余白チェックから連絡しました。"));
+
+        for (const s of collectStrings(result)) {
+          assert.equal(/(?<![A-Za-z])DX(?![A-Za-z])/.test(s), false, `Found 'DX' in yohaku result: ${s}`);
+          assert.equal(s.includes("30分無料"), false, `Found '30分無料' in yohaku result: ${s}`);
+          assert.equal(s.includes("無料相談"), false, `Found '無料相談' in yohaku result: ${s}`);
+          assert.equal(/(?<![A-Za-z])ST(?![A-Za-z])/.test(s), false, `Found 'ST' in yohaku result: ${s}`);
+        }
+      }
+    }
+  }
+  assert.equal(count, 36);
+});
+
+// 19. LINE webhook handoff for Web 30-second executive diagnosis & exec_share prefill
+test("LINE webhook routes Webの30秒余白チェック and giftFromExecShare cleanly", () => {
+  const manualRes = mods.yohaku.evaluateYohakuCheck({
+    bottleneck: "manual",
+    orgScale: "mid_6_20",
+    approach: "pilot",
+  });
+  const notebookWebhook = mods.intent.handleLineEvent(
+    { type: "message", message: { type: "text", text: manualRes.linePrefillMessage }, source: { userId: "Uy1" } },
+    fixedNow,
+  );
+  assert.equal(notebookWebhook.intent, "yohaku_check_handoff");
+  assert.equal(notebookWebhook.replies.length, 2);
+  assert.ok(notebookWebhook.replies[0].text.includes("NotebookLM"));
+  assert.ok(notebookWebhook.replies[1].contents.hero.url.endsWith("gift-notebooklm.jpg"));
+  assert.equal(notebookWebhook.notifyOwner?.subject, "【公式LINE】Web「30秒余白チェック」からのご連絡");
+
+  const transferRes = mods.yohaku.evaluateYohakuCheck({
+    bottleneck: "transfer",
+    orgScale: "small_1_5",
+    approach: "team_buyin",
+  });
+  const checklistWebhook = mods.intent.handleLineEvent(
+    { type: "message", message: { type: "text", text: transferRes.linePrefillMessage }, source: { userId: "Uy2" } },
+    fixedNow,
+  );
+  assert.equal(checklistWebhook.intent, "yohaku_check_handoff");
+  assert.ok(checklistWebhook.replies[1].contents.hero.url.endsWith("gift-checklist.jpg"));
+
+  const scaleRes = mods.yohaku.evaluateYohakuCheck({
+    bottleneck: "scale",
+    orgScale: "large_20plus",
+    approach: "accompany",
+  });
+  const policyWebhook = mods.intent.handleLineEvent(
+    { type: "message", message: { type: "text", text: scaleRes.linePrefillMessage }, source: { userId: "Uy3" } },
+    fixedNow,
+  );
+  assert.equal(policyWebhook.intent, "yohaku_check_handoff");
+  assert.ok(policyWebhook.replies[1].contents.hero.url.endsWith("business.jpg"));
+
+  const fallbackWebhook = mods.intent.handleLineEvent(
+    { type: "message", message: { type: "text", text: "Webの30秒余白チェックから連絡しました。" }, source: { userId: "Uy4" } },
+    fixedNow,
+  );
+  assert.equal(fallbackWebhook.intent, "yohaku_check_handoff");
+  assert.equal(fallbackWebhook.replies[1].contents.type, "carousel");
+
+  const execShareWebhook = mods.intent.handleLineEvent(
+    { type: "message", message: { type: "text", text: mods.config.LINE_PREFILL_MESSAGES.giftFromExecShare }, source: { userId: "Uy5" } },
+    fixedNow,
+  );
+  assert.equal(execShareWebhook.intent, "gift_catalog");
+  assert.equal(execShareWebhook.notifyOwner, null);
+
+  for (const s of collectStrings([
+    notebookWebhook.replies,
+    checklistWebhook.replies,
+    policyWebhook.replies,
+    fallbackWebhook.replies,
+    execShareWebhook.replies,
+  ])) {
+    assert.equal(/[！!【】]/.test(s), false, `Found tonmana-forbidden punctuation in yohaku reply: ${s}`);
   }
 });
 

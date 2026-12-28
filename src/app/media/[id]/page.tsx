@@ -61,7 +61,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Not Found" };
 
   const canonicalUrl = `/media/${post.id}`;
-  const socialImage = post.thumbnail || "/images/okinawa-sea.jpg";
 
   return {
     title: `${post.title}｜メディア活動・金城竜弥`,
@@ -76,13 +75,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "ja_JP",
       type: "article",
       authors: ["金城竜弥"],
-      images: [{ url: socialImage, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: [socialImage],
     },
   };
 }
@@ -220,7 +217,7 @@ export default async function MediaPostPage({ params }: Props) {
     mainEntityOfPage: `${SITE_URL}/media/${post.id}`,
     headline: post.title,
     description: post.excerpt,
-    image: heroImage ? new URL(heroImage, SITE_URL).href : undefined,
+    image: `${SITE_URL}/media/${post.id}/opengraph-image`,
     inLanguage: "ja",
     isPartOf: { "@type": "WebSite", name: "Yazirusi", url: SITE_URL },
   };
