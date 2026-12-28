@@ -11,6 +11,7 @@ import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
 import FaqRow from "./components/ui/FaqRow";
 import LineActionLink from "./components/ui/LineActionLink";
+import NotebookLmSpotlight from "./components/ui/NotebookLmSpotlight";
 import PolicyMemoSample from "./components/ui/PolicyMemoSample";
 import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
@@ -194,6 +195,8 @@ export default function Home() {
             </div>
           </section>
 
+          <NotebookLmSpotlight />
+
           <ToolList />
 
           <section className="refresh-section refresh-tint" aria-labelledby="dev-support-title">
@@ -240,6 +243,23 @@ export default function Home() {
                     <LineActionLink className="refresh-button refresh-button--secondary" prefillMessage={LINE_PREFILL_MESSAGES.businessAccompaniment} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></LineActionLink>
                   </div>
                 </PriceCard>
+              </div>
+              <div className="refresh-staircase-strip" aria-label="1段ずつ進む支援の流れ">
+                <p className="refresh-staircase-strip__title">経営者と現場の双方の目線で、無理なく1段ずつ</p>
+                <ol className="refresh-staircase-strip__list">
+                  <li>
+                    <strong>1. 無料ガイド・30秒診断</strong>
+                    <span>まずバックオフィス向けのNotebookLMガイドやチェックリストを試す（<Link href="/guides">一覧を見る</Link>）</span>
+                  </li>
+                  <li>
+                    <strong>2. 少人数研修 or 初回相談</strong>
+                    <span><Link href="/training">2〜5名のAI・PC研修</Link>（90分 27,500円〜）または初回相談（60分・5,000円）で方向を整理</span>
+                  </li>
+                  <li className="is-main">
+                    <strong>3. 法人伴走（本命）</strong>
+                    <span>月2万5千円／5万円／10万円（税抜）で、チームのバックオフィスと現場の定着まで伴走</span>
+                  </li>
+                </ol>
               </div>
               <details className="refresh-disclosure refresh-memo-disclosure">
                 <summary>初回相談でお渡しする「方針メモ」の見本を見る（サンプル例）</summary>

@@ -26,6 +26,8 @@ export type AnalyticsPageType =
   | "pricing"
   | "consultation"
   | "line"
+  | "guides"
+  | "guide_detail"
   | "radio"
   | "media_list"
   | "media_post"
@@ -76,6 +78,14 @@ export function getPageType(pathname: string): AnalyticsPageType {
 
   if (pathname === "/line") {
     return "line";
+  }
+
+  if (pathname === "/guides") {
+    return "guides";
+  }
+
+  if (pathname.startsWith("/guides/")) {
+    return "guide_detail";
   }
 
   if (pathname.startsWith("/media/")) {

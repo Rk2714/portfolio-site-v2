@@ -899,6 +899,163 @@ def card_media() -> str:
     )
 
 
+def card_gift_notebooklm() -> str:
+    return wrap_doc(
+        f"""
+        <div class="canvas">
+          <div class="top-stripe"></div>
+          <div>
+            <div class="label">無料ガイド 01｜NotebookLM × Googleの道具</div>
+            <div class="heading" style="margin-top:24px;">バックオフィス向け<br>NotebookLM はじめの三つの型</div>
+            <div class="lead" style="margin-top:14px;">売り込みや一斉配信はありません。社内共有してお使いいただけます。</div>
+          </div>
+          <div class="gift-grid">
+            <div class="gift-tile gift-tile--tint">
+              <div class="g-num">型 01｜総務・新人教育</div>
+              <div class="g-title">就業規則を<br>勉強ノート帳に</div>
+              <div class="g-desc">要約・図解・マインドマップで<br>すぐ振り返れる</div>
+            </div>
+            <div class="gift-tile">
+              <div class="g-num">型 02｜会議・資料づくり</div>
+              <div class="g-title">会議録から<br>資料編集まで</div>
+              <div class="g-desc">Gemini連携で文書・表・<br>スライドへつなぐ</div>
+            </div>
+            <div class="gift-tile">
+              <div class="g-num">型 03｜シフト検討</div>
+              <div class="g-title">勤務ルールの<br>整理と確認</div>
+              <div class="g-desc">仮名メモでたたき台補助<br>最終確定は人が確認</div>
+            </div>
+          </div>
+          <div class="brand-footer">
+            <div class="author">
+              <img class="avatar" src="{HEADSHOT_URI}" alt="金城竜弥" />
+              <div class="author-text">
+                <strong>合言葉「ノート」でいつでも受け取れます</strong>
+                <span>架空データ中心｜個人情報なしで試せる手順つき</span>
+              </div>
+            </div>
+            <div class="wordmark">Yazirusi</div>
+          </div>
+        </div>
+        """,
+        """
+        .gift-grid {
+          display: flex;
+          gap: 18px;
+        }
+        .gift-tile {
+          flex: 1;
+          background: #FCFCFA;
+          border: 2px solid #CFD8DA;
+          border-radius: 22px;
+          padding: 24px 22px;
+        }
+        .gift-tile--tint {
+          background: #E3EFE6;
+          border-color: #174F34;
+          border-width: 3px;
+        }
+        .g-num {
+          font-size: 18px;
+          font-weight: 800;
+          color: #174F34;
+          white-space: nowrap;
+        }
+        .g-title {
+          margin-top: 12px;
+          font-size: 27px;
+          font-weight: 900;
+          color: #202C31;
+          line-height: 1.32;
+        }
+        .g-desc {
+          margin-top: 12px;
+          font-size: 18px;
+          font-weight: 500;
+          color: #52616A;
+          line-height: 1.55;
+        }
+        """,
+    )
+
+
+def card_gift_checklist() -> str:
+    return wrap_doc(
+        f"""
+        <div class="canvas">
+          <div class="top-stripe"></div>
+          <div>
+            <div class="label">無料ガイド 02｜はじめ方チェックリスト</div>
+            <div class="heading" style="margin-top:24px;">バックオフィスが楽になる<br>最初の一業務えらび</div>
+            <div class="lead" style="margin-top:14px;">一般企業の事務から医療・介護・福祉の裏方業務まで使えます。</div>
+          </div>
+          <div class="check-rows">
+            <div class="check-row check-row--accent">
+              <div class="c-badge">五つの基準</div>
+              <div class="c-text">くり返す・打ち直す・戻せる・個人情報なし・属人化を点検</div>
+            </div>
+            <div class="check-row">
+              <div class="c-badge">業種例</div>
+              <div class="c-text">総務・経理・会議録・シフト調整・訪問看護ステーション</div>
+            </div>
+            <div class="check-row">
+              <div class="c-badge">三つの安全</div>
+              <div class="c-text">対象は一件だけ・試す期間を区切る・人が最後に確認</div>
+            </div>
+          </div>
+          <div class="brand-footer">
+            <div class="author">
+              <img class="avatar" src="{HEADSHOT_URI}" alt="金城竜弥" />
+              <div class="author-text">
+                <strong>合言葉「チェック」でいつでも受け取れます</strong>
+                <span>社内打合せでそのまま使えるチェック項目つき</span>
+              </div>
+            </div>
+            <div class="wordmark">Yazirusi</div>
+          </div>
+        </div>
+        """,
+        """
+        .check-rows {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .check-row {
+          display: flex;
+          align-items: center;
+          gap: 22px;
+          background: #FCFCFA;
+          border: 2px solid #CFD8DA;
+          border-radius: 18px;
+          padding: 22px 26px;
+        }
+        .check-row--accent {
+          background: #E3EFE6;
+          border-color: #174F34;
+          border-width: 3px;
+        }
+        .c-badge {
+          min-width: 146px;
+          text-align: center;
+          padding: 10px 16px;
+          border-radius: 12px;
+          background: #174F34;
+          color: #FFFFFF;
+          font-size: 22px;
+          font-weight: 800;
+          white-space: nowrap;
+        }
+        .c-text {
+          font-size: 24px;
+          font-weight: 800;
+          color: #202C31;
+          line-height: 1.4;
+        }
+        """,
+    )
+
+
 CARDS = {
     "welcome.jpg": card_welcome,
     "consultation.jpg": card_consultation,
@@ -943,6 +1100,8 @@ CARDS = {
     "training.jpg": card_training,
     "member.jpg": card_member,
     "media.jpg": card_media,
+    "gift-notebooklm.jpg": card_gift_notebooklm,
+    "gift-checklist.jpg": card_gift_checklist,
 }
 
 

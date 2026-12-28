@@ -51,6 +51,39 @@ export const LINE_PREFILL_MESSAGES = {
     "・取り組みたい内容：",
     "・希望時期：",
   ].join("\n"),
+  giftCatalog: "無料ガイド（お土産）を見たいです",
+  giftNotebookLm: "ノート",
+  giftChecklist: "チェック",
+  giftPolicyMemo: "方針メモ",
+  diagnosis: "30秒お悩み診断",
+  concernCopy: [
+    "初回相談を申し込みたいです。",
+    "",
+    "・テーマ：転記（記録・請求・集計の打ち直しを減らしたい）",
+    "・希望日時（2〜3候補）：",
+    "・オンライン／訪問：",
+  ].join("\n"),
+  concernCalendar: [
+    "初回相談を申し込みたいです。",
+    "",
+    "・テーマ：月末の集計・定型事務を楽にしたい",
+    "・希望日時（2〜3候補）：",
+    "・オンライン／訪問：",
+  ].join("\n"),
+  concernFolder: [
+    "初回相談を申し込みたいです。",
+    "",
+    "・テーマ：引き継ぎ・社内マニュアル（NotebookLM活用）",
+    "・希望日時（2〜3候補）：",
+    "・オンライン／訪問：",
+  ].join("\n"),
+  concernSprout: [
+    "初回相談を申し込みたいです。",
+    "",
+    "・テーマ：AIをチームの普段の仕事へ定着させたい",
+    "・希望日時（2〜3候補）：",
+    "・オンライン／訪問：",
+  ].join("\n"),
 } as const;
 
 export function isMobileLineUserAgent(): boolean {

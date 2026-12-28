@@ -46,6 +46,7 @@ function loadCompiledModules() {
         path.join(repoRoot, "src", "lib", "line", "signature.ts"),
         path.join(repoRoot, "src", "lib", "line", "richmenus.ts"),
         path.join(repoRoot, "src", "lib", "line", "diagnosis.ts"),
+        path.join(repoRoot, "src", "lib", "line", "gifts.ts"),
         path.join(repoRoot, "src", "lib", "line", "intent.ts"),
         path.join(repoRoot, "src", "lib", "support-catalog.ts"),
         path.join(repoRoot, "src", "lib", "training-data.ts"),
@@ -59,6 +60,7 @@ function loadCompiledModules() {
       signature: require(path.join(base, "line", "signature.js")),
       richmenus: require(path.join(base, "line", "richmenus.js")),
       diagnosis: require(path.join(base, "line", "diagnosis.js")),
+      gifts: require(path.join(base, "line", "gifts.js")),
       intent: require(path.join(base, "line", "intent.js")),
       catalog: require(path.join(base, "support-catalog.js")),
       training: require(path.join(base, "training-data.js")),
@@ -447,11 +449,12 @@ test("pricing, radio, and case browse keywords reply without notifying owner", (
   }
 });
 
-// 14. Free text sends zero auto-replies and notifies owner
-test("free text (including broad 'AI' word) sends zero auto-replies and notifies owner", () => {
+// 14. Free text sends zero auto-replies and notifies owner (including shift keyword inside normal sentence)
+test("free text (including broad 'AI' and 'シフト' in sentences) sends zero auto-replies and notifies owner", () => {
   for (const text of [
     "来週火曜の14時はいかがでしょうか？",
     "AIのことでちょっと聞きたいことがあります",
+    "来週のシフト作成で相談したいことがあります",
     "ありがとうございました！",
   ]) {
     const res = mods.intent.handleLineEvent(
@@ -465,15 +468,77 @@ test("free text (including broad 'AI' word) sends zero auto-replies and notifies
   }
 });
 
+// 14b. Gift catalog & delivery postbacks and keywords
+test("gift catalog postback and keywords return 3-item carousel without notifying owner", () => {
+  for (const event of [
+    { type: "postback", postback: { data: "gift=catalog" } },
+    { type: "message", message: { type: "text", text: "お土産" } },
+    { type: "message", message: { type: "text", text: "特典" } },
+    { type: "message", message: { type: "text", text: "無料ガイド（お土産）を見たいです" } },
+  ]) {
+    const res = mods.intent.handleLineEvent(event, fixedNow);
+    assert.equal(res.intent, "gift_catalog");
+    assert.equal(res.notifyOwner, null);
+    const flex = res.replies.find((m) => m.type === "flex");
+    assert.ok(flex && flex.contents.type === "carousel" && flex.contents.contents.length === 3);
+  }
+});
+
+test("gift item postbacks and exact keywords deliver matching gift without notifying owner", () => {
+  for (const gift of mods.gifts.LINE_GIFTS) {
+    const pbRes = mods.intent.handleLineEvent(
+      { type: "postback", postback: { data: `gift=item&id=${gift.id}` } },
+      fixedNow,
+    );
+    assert.equal(pbRes.intent, "gift_delivery");
+    assert.equal(pbRes.notifyOwner, null);
+    assert.ok(collectStrings(pbRes.replies).some((s) => s.includes(gift.guidePath)));
+  }
+
+  const kwCases = [
+    ["ノート", "notebooklm-backoffice"],
+    ["NotebookLM", "notebooklm-backoffice"],
+    ["チェック", "first-task-checklist"],
+    ["方針メモ", "policy-memo-accompaniment"],
+  ];
+  for (const [kw, expectedId] of kwCases) {
+    const res = mods.intent.handleLineEvent(
+      { type: "message", message: { type: "text", text: kw } },
+      fixedNow,
+    );
+    assert.equal(res.intent, "gift_delivery");
+    assert.equal(res.notifyOwner, null);
+    assert.ok(collectStrings(res.replies).some((s) => s.includes(`/guides/${expectedId}`)));
+  }
+});
+
+test("all 4 ConcernSwitcher prefill messages route to initial_consultation_inquiry", () => {
+  for (const key of ["concernCopy", "concernCalendar", "concernFolder", "concernSprout"]) {
+    const text = mods.config.LINE_PREFILL_MESSAGES[key];
+    assert.ok(typeof text === "string" && text.startsWith("初回相談を申し込みたいです。"));
+    const res = mods.intent.handleLineEvent(
+      { type: "message", message: { type: "text", text } },
+      fixedNow,
+    );
+    assert.equal(res.intent, "initial_consultation_inquiry");
+    assert.ok(res.notifyOwner);
+  }
+});
+
 // 15. AGENTS.md forbidden terms check across ALL outputs
 test("no forbidden words ('DX', '30分無料', '無料相談', 'ST') in any LINE output", () => {
   const allOutputs = [
     mods.config.LINE_PREFILL_MESSAGES,
     mods.richmenus.MAIN_RICH_MENU,
     mods.richmenus.MEMBER_RICH_MENU,
+    mods.gifts.LINE_GIFTS,
     mods.intent.handleLineEvent({ type: "follow" }, fixedNow),
     ...postbackCases.map(([data]) =>
       mods.intent.handleLineEvent({ type: "postback", postback: { data } }, fixedNow),
+    ),
+    mods.intent.handleLineEvent({ type: "postback", postback: { data: "gift=catalog" } }, fixedNow),
+    ...mods.gifts.LINE_GIFTS.map((g) =>
+      mods.intent.handleLineEvent({ type: "postback", postback: { data: `gift=item&id=${g.id}` } }, fixedNow),
     ),
     mods.intent.handleLineEvent({ type: "postback", postback: { data: "diag=start" } }, fixedNow),
     ...concerns.map((c) =>
@@ -496,6 +561,9 @@ test("no forbidden words ('DX', '30分無料', '無料相談', 'ST') in any LINE
     mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "法人伴走" } }, fixedNow),
     mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "残回数" } }, fixedNow),
     mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "キャンセル" } }, fixedNow),
+    mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "ノート" } }, fixedNow),
+    mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "チェック" } }, fixedNow),
+    mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "方針メモ" } }, fixedNow),
   ];
 
   const strings = collectStrings(allOutputs);
@@ -546,6 +614,10 @@ test("all Flex card hero URLs resolve to valid 1200x780 JPEGs under 1MB", () => 
     ...postbackCases.map(([data]) =>
       mods.intent.handleLineEvent({ type: "postback", postback: { data } }, fixedNow),
     ),
+    mods.intent.handleLineEvent({ type: "postback", postback: { data: "gift=catalog" } }, fixedNow),
+    ...mods.gifts.LINE_GIFTS.map((g) =>
+      mods.intent.handleLineEvent({ type: "postback", postback: { data: `gift=item&id=${g.id}` } }, fixedNow),
+    ),
     mods.intent.handleLineEvent({ type: "postback", postback: { data: "diag=start" } }, fixedNow),
     ...concerns.flatMap((c) =>
       goals.map((g) =>
@@ -556,7 +628,7 @@ test("all Flex card hero URLs resolve to valid 1200x780 JPEGs under 1MB", () => 
   ];
 
   const urls = [...new Set(collectHeroUrls(events.map((e) => e.replies)))];
-  assert.ok(urls.length >= 10, `Expected >=10 unique hero URLs, got ${urls.length}`);
+  assert.ok(urls.length >= 13, `Expected >=13 unique hero URLs, got ${urls.length}`);
 
   const prefix = "https://yazirusi.com/images/line/cards/";
   const cardsDir = path.join(repoRoot, "public", "images", "line", "cards");
@@ -579,6 +651,10 @@ test("customer-facing LINE replies follow tonmana v1 (no exclamation marks or �
     ...postbackCases.map(([data]) =>
       mods.intent.handleLineEvent({ type: "postback", postback: { data } }, fixedNow),
     ),
+    mods.intent.handleLineEvent({ type: "postback", postback: { data: "gift=catalog" } }, fixedNow),
+    ...mods.gifts.LINE_GIFTS.map((g) =>
+      mods.intent.handleLineEvent({ type: "postback", postback: { data: `gift=item&id=${g.id}` } }, fixedNow),
+    ),
     mods.intent.handleLineEvent({ type: "postback", postback: { data: "diag=start" } }, fixedNow),
     ...concerns.map((c) =>
       mods.intent.handleLineEvent({ type: "postback", postback: { data: `diag=q2&c=${c}` } }, fixedNow),
@@ -600,6 +676,9 @@ test("customer-facing LINE replies follow tonmana v1 (no exclamation marks or �
     mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "法人伴走" } }, fixedNow),
     mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "残回数" } }, fixedNow),
     mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "キャンセル" } }, fixedNow),
+    mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "ノート" } }, fixedNow),
+    mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "チェック" } }, fixedNow),
+    mods.intent.handleLineEvent({ type: "message", message: { type: "text", text: "方針メモ" } }, fixedNow),
   ];
 
   const replyStrings = collectStrings(events.map((e) => e.replies));

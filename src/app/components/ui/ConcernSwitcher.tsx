@@ -1,15 +1,24 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { BookOpenCheck, Mic, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Mic, Sparkles, Workflow } from "lucide-react";
 import { trackEvent } from "../../../lib/analytics";
+import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
 import ConsultationButton from "./ConsultationButton";
 import { ConcernIllustration } from "./Visuals";
 
 type ConcernId = "copy" | "calendar" | "folder" | "sprout";
 type ComboIcon = "mic" | "workflow" | "book" | "sparkles";
 type ComboTool = { label: string; brandIcon?: string; lineIcon?: "mic" | "workflow" };
+
+const concernPrefills: Record<ConcernId, string> = {
+  copy: LINE_PREFILL_MESSAGES.concernCopy,
+  calendar: LINE_PREFILL_MESSAGES.concernCalendar,
+  folder: LINE_PREFILL_MESSAGES.concernFolder,
+  sprout: LINE_PREFILL_MESSAGES.concernSprout,
+};
 
 type SwitchItem = {
   id: ConcernId;
@@ -203,7 +212,16 @@ export default function ConcernSwitcher() {
             <p>{active.caseOutcome}</p>
           </div>
           <div className="refresh-switcher__cta">
-            <ConsultationButton position="home_switcher" />
+            <ConsultationButton
+              position={`home_switcher_${active.id}`}
+              prefillMessage={concernPrefills[active.id]}
+            />
+            {active.id === "folder" ? (
+              <Link className="refresh-switcher__guide-link" href="/guides/notebooklm-backoffice">
+                NotebookLM 3つの使い方ガイドを見る
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

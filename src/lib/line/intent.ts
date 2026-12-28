@@ -12,6 +12,13 @@ import {
   type LineTextMessage,
   type OwnerNotification,
 } from "./diagnosis";
+import {
+  buildGiftCatalogCard,
+  buildGiftDetailMessages,
+  handleGiftPostback,
+  isGiftCatalogKeyword,
+  matchGiftByKeyword,
+} from "./gifts";
 
 export type {
   LineFlexMessage,
@@ -121,6 +128,15 @@ function buildQuickReply(): { items: LineQuickReplyItem[] } {
         type: "action",
         action: {
           type: "postback",
+          label: "無料お土産(NotebookLM)",
+          data: "gift=catalog",
+          displayText: "無料ガイド（お土産）を見たいです",
+        },
+      },
+      {
+        type: "action",
+        action: {
+          type: "postback",
           label: "初回相談(60分・5千円)",
           data: "menu=initial_consultation",
           displayText: "初回相談を申し込みたいです",
@@ -221,7 +237,7 @@ function buildWelcomeCard(): LineFlexMessage {
           },
           {
             type: "text",
-            text: "毎日の自動配信や営業メッセージは送りません。迷う方は「30秒お悩み診断」からどうぞ。",
+            text: "毎日の自動配信や営業メッセージは送りません。迷う方は「30秒お悩み診断」か「無料お土産」からどうぞ。",
             size: "xs",
             color: BRAND_MUTED,
             wrap: true,
@@ -239,6 +255,12 @@ function buildWelcomeCard(): LineFlexMessage {
             "diag=start",
             "30秒お悩み診断をはじめます",
             "primary",
+          ),
+          postbackButton(
+            "無料お土産を見る（NotebookLM等）",
+            "gift=catalog",
+            "無料ガイド（お土産）を見たいです",
+            "secondary",
           ),
           postbackButton(
             "初回相談を見る（60分・5千円）",
@@ -646,6 +668,12 @@ function buildMediaCard(): LineFlexMessage {
         paddingAll: "md",
         contents: [
           primaryUriButton("方針メモの見本を見る", toFullUrl("/consultation#memo-sample")),
+          postbackButton(
+            "無料お土産を見る（NotebookLM等）",
+            "gift=catalog",
+            "無料ガイド（お土産）を見たいです",
+            "secondary",
+          ),
           secondaryUriButton("ホームページ・事例を見る", toFullUrl("/")),
           secondaryUriButton("FM21ラジオを聴く", toFullUrl("/radio")),
         ],
@@ -697,6 +725,11 @@ function routePostbackData(
   const diagResult = handleDiagnosisPostback(data, context);
   if (diagResult) {
     return diagResult;
+  }
+
+  const giftResult = handleGiftPostback(data);
+  if (giftResult) {
+    return giftResult;
   }
 
   if (data === "menu=switch_to_member") {
@@ -1081,6 +1114,30 @@ export function handleLineEvent(event: LineWebhookEvent, now: Date = new Date())
       return {
         intent: "radio_browse",
         replies: [buildMediaCard()],
+        notifyOwner: null,
+      };
+    }
+
+    // 10b. 無料お土産ライブラリ（一覧・キーワード配布、通知なし・配信通数0）
+    if (isGiftCatalogKeyword(text)) {
+      return {
+        intent: "gift_catalog",
+        replies: [
+          {
+            type: "text",
+            text: "バックオフィスが楽になる無料ガイドを三つご用意しました。横にスライドして、気になるものをお選びください。お土産の受け取りだけで終わっても大丈夫です。",
+          },
+          buildGiftCatalogCard(),
+        ],
+        notifyOwner: null,
+      };
+    }
+
+    const matchedGift = matchGiftByKeyword(text);
+    if (matchedGift) {
+      return {
+        intent: "gift_delivery",
+        replies: buildGiftDetailMessages(matchedGift),
         notifyOwner: null,
       };
     }

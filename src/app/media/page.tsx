@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navigation from "../components/Navigation";
 import "@fontsource-variable/noto-serif-jp"; // Japanese serif headings on this page
 import Footer from "../components/Footer";
 import TrackedLink from "../components/TrackedLink";
+import LineActionLink from "../components/ui/LineActionLink";
 import MediaCategoryFilter from "./MediaCategoryFilter";
 import MediaCard from "./MediaCard";
 import { ExternalLink } from "lucide-react";
 import { getAllMediaFromCMS } from "../../lib/media-data";
+import { LINE_PREFILL_MESSAGES } from "../../lib/line/config";
 import { siteContacts } from "../../lib/site-data";
 import {
   getMediaCategoryOption,
@@ -132,18 +135,21 @@ export default async function MediaPage({ searchParams }: Props) {
             <p className="pencil-body mx-auto mb-6 max-w-2xl">
               業務の困りごとや、AIをどう使うか。初回相談は60分5,000円（税込）です。今の状況と次の一手を整理し、方針メモをお渡しします。公式LINEで「初回相談」と送ってください。
             </p>
-            <TrackedLink
-              href={siteContacts.lineOfficial}
-              target="_blank"
-              rel="noopener noreferrer"
+            <LineActionLink
+              prefillMessage={LINE_PREFILL_MESSAGES.initialConsultation}
               eventName="contact_cta_click"
               eventParams={{ page_type: "media_list", position: "media_list_footer", cta_target: "line_initial_consultation" }}
               className="pencil-button"
             >
               初回相談を申し込む（60分・5,000円）
               <ExternalLink size={14} aria-hidden="true" />
-            </TrackedLink>
-            <p className="pencil-body mt-4">相談だけでも大丈夫です。</p>
+            </LineActionLink>
+            <p className="pencil-body mt-4">
+              相談だけでも大丈夫です。
+              <Link href="/guides" className="ml-2 text-[#365343] underline underline-offset-4">
+                まずは無料ガイド（NotebookLMなど）を見る
+              </Link>
+            </p>
             <p className="text-sm text-[#666660] mt-10 mb-3">出演・取材のご依頼はこちら</p>
             <TrackedLink
               href={`mailto:${siteContacts.email}`}

@@ -15,7 +15,9 @@ import {
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import TrackedLink from "../components/TrackedLink";
+import LineActionLink from "../components/ui/LineActionLink";
 import { RadioViewBadge, RadioViewsProvider } from "../components/RadioViewsContext";
+import { LINE_PREFILL_MESSAGES } from "../../lib/line/config";
 import { getAllMediaFromCMS, getSafeYouTubeEmbedUrl, type MediaPost } from "../../lib/media-data";
 import "./radio-refresh.css";
 import "@fontsource-variable/noto-serif-jp"; // Japanese serif headings on this page
@@ -293,20 +295,41 @@ export default async function RadioPage() {
                 沖縄で続けている活動、現場での工夫、これから挑戦したいこと。ゲスト出演や取材のご相談を受け付けています。
               </p>
             </div>
-            <TrackedLink
-              href="mailto:ryuyakinjo@yazirusi.com?subject=ラジオ出演・取材について"
-              eventName="contact_cta_click"
-              eventParams={{
-                page_type: "media_list",
-                page_path: "/radio",
-                position: "radio_footer",
-                cta_target: "email",
-              }}
-              className="radio-button radio-button--light"
-            >
-              出演・取材について連絡する
-              <ArrowRight size={18} aria-hidden="true" />
-            </TrackedLink>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}>
+              <TrackedLink
+                href="mailto:ryuyakinjo@yazirusi.com?subject=ラジオ出演・取材について"
+                eventName="contact_cta_click"
+                eventParams={{
+                  page_type: "media_list",
+                  page_path: "/radio",
+                  position: "radio_footer",
+                  cta_target: "email",
+                }}
+                className="radio-button radio-button--light"
+              >
+                出演・取材について連絡する
+                <ArrowRight size={18} aria-hidden="true" />
+              </TrackedLink>
+              <LineActionLink
+                prefillMessage={LINE_PREFILL_MESSAGES.giftCatalog}
+                eventName="contact_cta_click"
+                eventParams={{
+                  page_type: "media_list",
+                  page_path: "/radio",
+                  position: "radio_footer_gift",
+                  cta_target: "line_gift_catalog",
+                }}
+                className="radio-read-link"
+                style={{ color: "#e3efe6" }}
+              >
+                無料ガイド（NotebookLMなど）をLINEで受け取る
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </LineActionLink>
+              <Link href="/guides" className="radio-read-link" style={{ color: "#d4dfd8" }}>
+                Webで無料ガイド一覧を見る
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

@@ -53,6 +53,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/guides`,
+      lastModified: new Date("2026-12-28T00:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guides/notebooklm-backoffice`,
+      lastModified: new Date("2026-12-28T00:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guides/first-task-checklist`,
+      lastModified: new Date("2026-12-28T00:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/guides/policy-memo-accompaniment`,
+      lastModified: new Date("2026-12-28T00:00:00+09:00"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     ...mediaPosts,
   ];
 }

@@ -42,6 +42,8 @@ npm run dev:local
 
 - トップ: [http://127.0.0.1:3011/](http://127.0.0.1:3011/)
 - 料金: [http://127.0.0.1:3011/pricing](http://127.0.0.1:3011/pricing)
+- 無料ガイド: [http://127.0.0.1:3011/guides](http://127.0.0.1:3011/guides)
+- LINE案内: [http://127.0.0.1:3011/line](http://127.0.0.1:3011/line)
 - ラジオ: [http://127.0.0.1:3011/radio](http://127.0.0.1:3011/radio)
 - メディア: [http://127.0.0.1:3011/media](http://127.0.0.1:3011/media)
 
@@ -251,7 +253,10 @@ npm run dev:local
 - 主な関連ファイル：
   - 応答ロジック・お悩み診断・メニュー定義：`src/lib/line/`
   - 公式LINEからの受信受け口：`src/app/api/line/webhook/route.ts`
-  - リッチメニュー画像・案内カード画像（11枚）：`public/images/line/`
+  - リッチメニュー画像・案内カード画像（13枚）：`public/images/line/`
+  - 無料ガイド一覧・記事3本（`/guides`、`/guides/notebooklm-backoffice`、`/guides/first-task-checklist`、`/guides/policy-memo-accompaniment`）：`src/app/guides/`
+  - LINE無料お土産ライブラリ（キーワード応答・カルーセル一覧・追加時の登録先）：`src/lib/line/gifts.ts`
+  - トップページのNotebookLM特集・お土産導線：`src/app/components/ui/NotebookLmSpotlight.tsx`
   - 監査・反映・切替・切り戻し・自動テスト用スクリプト：`scripts/line/`
   - 構成まとめ：`docs/line-official-architecture.md`
 - 公開サーバー（Vercel：`portfolio-site`）に必要な環境変数は、`LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`RESEND_API_KEY` の3つです。鍵の中身はGitHubへ絶対に保存（コミット）しません。

@@ -10,17 +10,18 @@ import SectionHeading from "../components/ui/SectionHeading";
 import StickyCta from "../components/ui/StickyCta";
 import { siteContacts } from "../../lib/site-data";
 import { LINE_PREFILL_MESSAGES } from "../../lib/line/config";
+import { LINE_GIFTS } from "../../lib/line/gifts";
 import { SITE_URL } from "../../lib/site-config";
 import "../homepage-refresh.css";
 
-const title = "LINEでの申し込み方";
+const title = "公式LINEでできること（無料ガイド・申し込み方）";
 const description =
-  "初回AI活用相談（60分・5,000円）は、Yazirusiの公式LINEからお申し込みいただけます。「初回相談」と送るだけ。日程と支払い方法をご案内します。";
+  "Yazirusiの公式LINEでは、バックオフィスが楽になる無料ガイド（NotebookLMなど）や30秒お悩み診断、初回AI活用相談（60分・5,000円）を気軽に使えます。一斉配信や売り込みはありません。";
 
 export const metadata: Metadata = {
   title: { absolute: `${title}｜Yazirusi` },
   description,
-  keywords: ["LINE", "初回相談", "申し込み", "Yazirusi"],
+  keywords: ["LINE", "NotebookLM", "無料ガイド", "初回相談", "申し込み", "Yazirusi"],
   alternates: { canonical: "/line" },
   robots: { index: true, follow: true },
   openGraph: {
@@ -41,12 +42,19 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  ["公式LINEを開く", "下のボタンからYazirusiの公式LINEを開きます。"],
-  ["「初回相談」と送る", "送る言葉は「初回相談」だけ。迷う方は、LINE内の「30秒お悩み診断」から試すこともできます。"],
-  ["日程と支払い方法のご案内", "ご希望の日時を伺い、日時と参加リンクをご案内します。お支払いは事前振込です。"],
+  ["公式LINEを開く", "下のボタンからYazirusiの公式LINEを開きます。名刺交換後の方や、まず見たいだけの方もどうぞ。"],
+  ["合言葉を送るか、診断を試す", "無料ガイドなら「ノート」「チェック」「方針メモ」「お土産」、相談なら「初回相談」と送るだけ。迷う方は「30秒お悩み診断」も使えます。"],
+  ["日程と支払い方法のご案内（相談時のみ）", "相談をご希望のときだけ、ご希望の日時を伺い、日時と参加リンクをご案内します。お支払いは事前振込です。"],
   ["60分の初回相談", "オンラインでお話を伺います。訪問をご希望の場合はお申し込み時にご相談ください。"],
   ["方針メモをお渡し", "話した内容と次の一手をまとめた方針メモをお渡しします。相談だけで終わっても大丈夫です。"],
 ];
+
+function giftPrefill(id: string): string {
+  if (id === "notebooklm-backoffice") return LINE_PREFILL_MESSAGES.giftNotebookLm;
+  if (id === "first-task-checklist") return LINE_PREFILL_MESSAGES.giftChecklist;
+  if (id === "policy-memo-accompaniment") return LINE_PREFILL_MESSAGES.giftPolicyMemo;
+  return LINE_PREFILL_MESSAGES.giftCatalog;
+}
 
 export default function LinePage() {
   return (
@@ -55,23 +63,62 @@ export default function LinePage() {
       <main className="refresh-main">
         <section id="page-hero" className="refresh-hero refresh-hero--page refresh-shell" aria-labelledby="line-title">
           <div>
-            <h1 id="line-title"><span data-hero-line>LINEで「初回相談」と</span><span data-hero-line>送るだけ。</span></h1>
-            <p className="refresh-hero__intro" data-hero-item>初回AI活用相談は60分・5,000円（税込）。「初回相談」と送っていただければ、日程と支払い方法をご案内します。</p>
+            <h1 id="line-title"><span data-hero-line>まずは無料ガイドから。</span><span data-hero-line>相談は必要なときだけ。</span></h1>
+            <p className="refresh-hero__intro" data-hero-item>バックオフィスが楽になるNotebookLMなどの無料ガイド、30秒お悩み診断、初回AI活用相談（60分・5,000円）を公式LINEから使えます。</p>
             <div data-hero-item>
               <div className="refresh-actions">
-                <ConsultationButton position="line_hero" />
+                <LineActionLink
+                  className="refresh-button refresh-button--primary"
+                  prefillMessage={LINE_PREFILL_MESSAGES.giftCatalog}
+                  eventName="contact_cta_click"
+                  eventParams={{ position: "line_hero_gift", cta_target: "line_gift_catalog" }}
+                >
+                  無料ガイド一覧をLINEで見る<ArrowUpRight size={17} aria-hidden="true" />
+                </LineActionLink>
+                <ConsultationButton position="line_hero" variant="secondary" />
               </div>
               <p className="refresh-hero__note">方針メモ付き。一斉配信・売り込みはなく、相談だけで終わっても大丈夫です。</p>
             </div>
           </div>
           <div className="refresh-word" role="note" aria-label="LINEで送る言葉">
-            <p>送る言葉</p>
-            <p>「初回相談」</p>
-            <p>迷う方は「30秒お悩み診断」もどうぞ。</p>
+            <p>送る合言葉</p>
+            <p>「お土産」「ノート」</p>
+            <p>相談は「初回相談」、迷う方は「30秒お悩み診断」もどうぞ。</p>
           </div>
         </section>
 
-        <section className="refresh-section refresh-tint" aria-labelledby="steps-title">
+        <section className="refresh-section refresh-tint" aria-labelledby="gifts-title">
+          <div className="refresh-shell" data-reveal>
+            <SectionHeading id="gifts-title">LINEで受け取れる無料ガイド（お土産）</SectionHeading>
+            <p className="refresh-section__lead">相談はまだ早い方も、合言葉を送るだけで図解つきガイドを受け取れます。Webでそのまま開くこともできます。</p>
+            <div className="refresh-line-gifts">
+              {LINE_GIFTS.map((gift) => (
+                <article className="refresh-line-gifts__card" key={gift.id}>
+                  <p className="refresh-line-gifts__eyebrow">{gift.order}｜{gift.categoryLabel}</p>
+                  <h3>{gift.shortLabel}</h3>
+                  <p className="refresh-line-gifts__desc">{gift.summary}</p>
+                  <p className="refresh-line-gifts__keyword">合言葉：「{gift.primaryKeyword}」</p>
+                  <div className="refresh-line-gifts__actions">
+                    <LineActionLink
+                      className="refresh-button refresh-button--primary"
+                      prefillMessage={giftPrefill(gift.id)}
+                      eventName="contact_cta_click"
+                      eventParams={{ position: `line_gift_${gift.id}`, cta_target: "line_gift" }}
+                    >
+                      LINEで受け取る<ArrowUpRight size={16} aria-hidden="true" />
+                    </LineActionLink>
+                    <Link className="refresh-switcher__guide-link" href={gift.guidePath}>
+                      Webでそのまま読む →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="refresh-section__note">全体の一覧や中身は<Link href="/guides">無料ガイド一覧のページ</Link>からもご覧いただけます。</p>
+          </div>
+        </section>
+
+        <section className="refresh-section" aria-labelledby="steps-title">
           <div className="refresh-shell" data-reveal>
             <SectionHeading id="steps-title">登録後の流れ</SectionHeading>
             <ol className="refresh-step-list">
@@ -89,7 +136,7 @@ export default function LinePage() {
           </div>
         </section>
 
-        <section id="contact" className="refresh-section refresh-booking" aria-labelledby="notes-title">
+        <section id="contact" className="refresh-section refresh-tint refresh-booking" aria-labelledby="notes-title">
           <div className="refresh-shell" data-reveal>
             <SectionHeading id="notes-title">送る前に</SectionHeading>
             <div className="refresh-note-grid refresh-note-grid--three">
@@ -109,9 +156,9 @@ export default function LinePage() {
             <div className="refresh-booking__actions">
               <LineActionLink
                 className="refresh-button refresh-button--primary"
-                prefillMessage={LINE_PREFILL_MESSAGES.initialConsultation}
+                prefillMessage={LINE_PREFILL_MESSAGES.giftCatalog}
                 eventName="contact_cta_click"
-                eventParams={{ position: "line_bottom", cta_target: "line_initial_consultation" }}
+                eventParams={{ position: "line_bottom", cta_target: "line_gift_catalog" }}
               >
                 公式LINEを開く<ArrowUpRight size={17} aria-hidden="true" />
               </LineActionLink>
