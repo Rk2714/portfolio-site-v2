@@ -19,7 +19,9 @@ export type AnalyticsEventName =
   | "inquiry_form_submit"
   | "memo_sample_open"
   | "engagement_time"
-  | "scroll_depth";
+  | "scroll_depth"
+  | "cheer_click"
+  | "video_chapter_play";
 
 export type AnalyticsPageType =
   | "home"

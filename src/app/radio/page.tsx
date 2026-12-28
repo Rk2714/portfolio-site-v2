@@ -199,7 +199,18 @@ export default async function RadioPage() {
                   />
                 </Link>
                 <div className="radio-featured__copy">
-                  <span>{latestEpisode.categoryLabel}</span>
+                  <div className="radio-card-pills">
+                    <span className="radio-guest-pill radio-guest-pill--featured">
+                      {latestEpisode.guests?.[0]?.name
+                        ? `ゲスト：${latestEpisode.guests[0].name}`
+                        : latestEpisode.categoryLabel}
+                    </span>
+                    {latestEpisode.summary.length > 0 && (
+                      <span className="radio-chapters-chip radio-chapters-chip--dark">
+                        見どころ {Math.min(3, latestEpisode.summary.length)}場面
+                      </span>
+                    )}
+                  </div>
                   <h3 id="latest-episode-title"><Link href={`/media/${latestEpisode.id}`}>{latestEpisode.title.replace("いえろーかっし～ FM21｜", "")}</Link></h3>
                   <p>{latestEpisode.excerpt}</p>
                   <EpisodeActions post={latestEpisode} />
@@ -253,31 +264,39 @@ export default async function RadioPage() {
               <div>
                 <p className="radio-eyebrow">ARCHIVE</p>
                 <h2>これまでの放送</h2>
-                  <p className="radio-archive__note">気になるテーマから、聴く・読む。</p>
+                  <p className="radio-archive__note">気になるテーマやゲストから、聴く・読む。</p>
               </div>
               <Link href="/media">読みもの・出演情報も見る <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
             {pastEpisodes.length > 0 ? (
               <div className="radio-archive__grid">
-                {pastEpisodes.map((post) => (
-                  <article key={post.id} className="radio-archive-card" aria-labelledby={`episode-${post.id}`}>
-                    <Link className="radio-archive-card__image" href={`/media/${post.id}`} aria-label={`${post.title}の放送内容を読む`}>
-                      <Image src={post.thumbnail} alt="" fill unoptimized sizes="(max-width: 600px) 90vw, (max-width: 1050px) 45vw, 30vw" />
-                    </Link>
-                    <div className="radio-archive-card__body">
-                      <div className="radio-archive-card__meta">
-                        <time dateTime={post.date}>{post.date}</time>
-                        <div className="radio-archive-card__meta-right">
-                          <RadioViewBadge postId={post.id} />
-                          <span>{post.categoryLabel}</span>
+                {pastEpisodes.map((post) => {
+                  const guestName = post.guests?.[0]?.name;
+                  return (
+                    <article key={post.id} className="radio-archive-card" aria-labelledby={`episode-${post.id}`}>
+                      <Link className="radio-archive-card__image" href={`/media/${post.id}`} aria-label={`${post.title}の放送内容を読む`}>
+                        <Image src={post.thumbnail} alt="" fill unoptimized sizes="(max-width: 600px) 90vw, (max-width: 1050px) 45vw, 30vw" />
+                      </Link>
+                      <div className="radio-archive-card__body">
+                        <div className="radio-archive-card__meta">
+                          <time dateTime={post.date}>{post.date}</time>
+                          <div className="radio-archive-card__meta-right">
+                            <RadioViewBadge postId={post.id} />
+                            {post.summary.length > 0 && (
+                              <span className="radio-chapters-chip">見どころ{Math.min(3, post.summary.length)}</span>
+                            )}
+                          </div>
                         </div>
+                        <p className={`radio-guest-pill${guestName ? "" : " radio-guest-pill--host"}`}>
+                          {guestName ? `ゲスト：${guestName}` : "パーソナリティ回"}
+                        </p>
+                        <h3 id={`episode-${post.id}`}><Link href={`/media/${post.id}`}>{post.title.replace("いえろーかっし～ FM21｜", "")}</Link></h3>
+                        <p>{post.excerpt}</p>
+                        <EpisodeActions post={post} />
                       </div>
-                      <h3 id={`episode-${post.id}`}><Link href={`/media/${post.id}`}>{post.title.replace("いえろーかっし～ FM21｜", "")}</Link></h3>
-                      <p>{post.excerpt}</p>
-                      <EpisodeActions post={post} />
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
             ) : (
               <p className="radio-empty">過去の放送回は、順次こちらへ追加します。</p>

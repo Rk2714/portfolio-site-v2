@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Eye } from "lucide-react";
+import { Eye, Sparkles } from "lucide-react";
+import { getReachTier } from "../../lib/radio-pulse";
 
 interface Props {
   postId: string;
@@ -38,11 +39,16 @@ export default function ViewCounter({ postId, minVisible = 30 }: Props) {
   }, [postId]);
 
   if (!visible || count === null || count < minVisible) return null;
+  const reach = getReachTier(count);
 
   return (
-    <div className="inline-flex items-center gap-1.5 text-xs text-[#626b73] tabular-nums">
-      <Eye size={13} aria-hidden="true" />
-      <span>{count.toLocaleString("ja-JP")}回閲覧</span>
+    <div className="inline-flex items-center gap-1.5 text-xs text-[#174f34] font-semibold tabular-nums">
+      {reach.tier === "featured" || reach.tier === "popular" ? (
+        <Sparkles size={13} aria-hidden="true" />
+      ) : (
+        <Eye size={13} aria-hidden="true" />
+      )}
+      <span>{reach.headline ?? `${count.toLocaleString("ja-JP")}人がこの回を読みました`}</span>
     </div>
   );
 }

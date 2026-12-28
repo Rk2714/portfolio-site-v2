@@ -1,18 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, ExternalLink, Share2 } from "lucide-react";
 import { trackEvent } from "../../lib/analytics";
 
 interface Props {
   text: string;
+  shareUrl: string;
   postId: string;
   postTitle: string;
   category: string;
   guestName: string;
 }
 
-export default function GuestShareSnippet({ text, postId, postTitle, category, guestName }: Props) {
+export default function GuestShareSnippet({
+  text,
+  shareUrl,
+  postId,
+  postTitle,
+  category,
+  guestName,
+}: Props) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -38,24 +46,78 @@ export default function GuestShareSnippet({ text, postId, postTitle, category, g
     });
 
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
+  const encodedMessage = encodeURIComponent(text);
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const xIntentText = encodeURIComponent(text.replace(shareUrl, "").trim());
+
   return (
-    <div className="mt-5 border border-[#dedbd6] bg-white p-4">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <p className="text-xs font-bold tracking-wider text-[#a0a09c] mb-2">紹介用テキスト</p>
-          <p className="text-sm leading-[1.8] text-[#7b7b78] whitespace-pre-wrap">{text}</p>
-        </div>
+    <div className="guest-share-card">
+      <div className="guest-share-card__head">
+        <p className="guest-feature-eyebrow">SHARE KIT FOR GUEST &amp; LISTENERS</p>
+        <h3>そのままSNSやLINEで紹介できます</h3>
+        <p>
+          ご出演いただいたゲストさまも、応援したいリスナーの方も。文章とリンクを1タップでコピーしてご活用いただけます。
+        </p>
+      </div>
+
+      <div className="guest-share-card__preview" aria-label="紹介文プレビュー">
+        <p>{text}</p>
+      </div>
+
+      <div className="guest-share-card__actions">
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 border border-gray-200 bg-[#faf9f6] px-3 py-2 text-xs font-medium text-[#7b7b78] hover:bg-[#fef5f0] transition-colors"
+          className="guest-share-card__btn guest-share-card__btn--primary"
         >
-          {copied ? <Check size={12} className="text-[#059669]" /> : <Copy size={12} />}
-          {copied ? "コピーしました" : "紹介文をコピー"}
+          {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+          {copied ? "コピーしました" : "紹介文とURLをコピー"}
         </button>
+
+        <a
+          href={`https://twitter.com/intent/tweet?text=${xIntentText}&url=${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="guest-share-card__btn"
+          onClick={() => {
+            trackEvent("share_click", {
+              page_type: "media_post",
+              post_id: postId,
+              post_title: postTitle,
+              category,
+              position: "guest_share_snippet",
+              share_type: "x",
+              guest_name: guestName,
+            });
+          }}
+        >
+          <Share2 size={15} aria-hidden="true" />
+          Xで投稿する
+        </a>
+
+        <a
+          href={`https://line.me/R/msg/text?${encodedMessage}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="guest-share-card__btn"
+          onClick={() => {
+            trackEvent("share_click", {
+              page_type: "media_post",
+              post_id: postId,
+              post_title: postTitle,
+              category,
+              position: "guest_share_snippet",
+              share_type: "line",
+              guest_name: guestName,
+            });
+          }}
+        >
+          <ExternalLink size={15} aria-hidden="true" />
+          LINEで送る
+        </a>
       </div>
     </div>
   );

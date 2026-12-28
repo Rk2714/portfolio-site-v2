@@ -43,6 +43,13 @@ export async function incrementView(key: string): Promise<number | null> {
   return parseCount(res.result);
 }
 
+export async function incrementBy(key: string, delta: number): Promise<number | null> {
+  const safeDelta = Math.max(1, Math.min(5, Math.floor(Number.isFinite(delta) ? delta : 1)));
+  const res = await redisCommand<number | string>(["INCRBY", key, safeDelta]);
+  if (!res.ok) return null;
+  return parseCount(res.result);
+}
+
 export async function expireKey(key: string, seconds: number): Promise<void> {
   await redisCommand<number>(["EXPIRE", key, seconds]);
 }

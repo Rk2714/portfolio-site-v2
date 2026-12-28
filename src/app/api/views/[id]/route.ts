@@ -33,7 +33,7 @@ async function isPublishedMediaId(id: string): Promise<boolean> {
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   try {
@@ -41,31 +41,33 @@ export async function POST(
       return NextResponse.json({ error: "Invalid media id" }, { status: 400 });
     }
     if (!isViewsStoreConfigured()) {
-      return NextResponse.json({ count: null, configured: false }, { status: 200 });
+      return NextResponse.json({ count: null, cheers: null, configured: false }, { status: 200 });
     }
     if (await isRateLimited(request)) {
       return NextResponse.json(
         { error: "Too many requests" },
-        { status: 429, headers: { "Retry-After": String(RATE_LIMIT_WINDOW_SECONDS) } }
+        { status: 429, headers: { "Retry-After": String(RATE_LIMIT_WINDOW_SECONDS) } },
       );
     }
     if (!(await isPublishedMediaId(id))) {
       return NextResponse.json({ error: "Media not found" }, { status: 404 });
     }
-    const key = `views:${id}`;
-    const count = await incrementView(key);
+    const [count, cheers] = await Promise.all([
+      incrementView(`views:${id}`),
+      getViewCount(`cheers:${id}`),
+    ]);
     if (count === null) {
-      return NextResponse.json({ count: null, configured: true }, { status: 200 });
+      return NextResponse.json({ count: null, cheers: cheers ?? null, configured: true }, { status: 200 });
     }
-    return NextResponse.json({ count, configured: true }, { status: 200 });
+    return NextResponse.json({ count, cheers: cheers ?? 0, configured: true }, { status: 200 });
   } catch {
-    return NextResponse.json({ count: null, configured: false }, { status: 200 });
+    return NextResponse.json({ count: null, cheers: null, configured: false }, { status: 200 });
   }
 }
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   try {
@@ -73,15 +75,17 @@ export async function GET(
       return NextResponse.json({ error: "Invalid media id" }, { status: 400 });
     }
     if (!isViewsStoreConfigured()) {
-      return NextResponse.json({ count: null, configured: false }, { status: 200 });
+      return NextResponse.json({ count: null, cheers: null, configured: false }, { status: 200 });
     }
     if (!(await isPublishedMediaId(id))) {
       return NextResponse.json({ error: "Media not found" }, { status: 404 });
     }
-    const key = `views:${id}`;
-    const count = await getViewCount(key);
-    return NextResponse.json({ count, configured: true }, { status: 200 });
+    const [count, cheers] = await Promise.all([
+      getViewCount(`views:${id}`),
+      getViewCount(`cheers:${id}`),
+    ]);
+    return NextResponse.json({ count, cheers: cheers ?? 0, configured: true }, { status: 200 });
   } catch {
-    return NextResponse.json({ count: null, configured: false }, { status: 200 });
+    return NextResponse.json({ count: null, cheers: null, configured: false }, { status: 200 });
   }
 }
