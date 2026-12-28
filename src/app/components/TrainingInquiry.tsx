@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { siteContacts } from "../../lib/site-data";
+import { buildLineOaMessageUrl, isMobileLineUserAgent } from "../../lib/line/config";
 
 const subscribe = () => () => {};
-const mobileSnapshot = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const serverSnapshot = () => false;
 
 export default function TrainingInquiry({ plan }: { plan?: string }) {
-  const mobile = useSyncExternalStore(subscribe, mobileSnapshot, serverSnapshot);
+  const mobile = useSyncExternalStore(subscribe, isMobileLineUserAgent, serverSnapshot);
   const [status, setStatus] = useState("");
   const message = [
     "AI・PC研修について相談したいです。",
@@ -18,9 +17,7 @@ export default function TrainingInquiry({ plan }: { plan?: string }) {
     "希望時期：",
     "扱いたい仕事・ツール：",
   ].join("\n");
-  const href = mobile
-    ? `https://line.me/R/oaMessage/${encodeURIComponent("@914fukjd")}/?${encodeURIComponent(message)}`
-    : siteContacts.lineOfficial;
+  const href = buildLineOaMessageUrl(message, mobile);
   async function copy() {
     try {
       await navigator.clipboard.writeText(message);

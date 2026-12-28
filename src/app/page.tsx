@@ -10,6 +10,7 @@ import Button from "./components/ui/Button";
 import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
 import FaqRow from "./components/ui/FaqRow";
+import LineActionLink from "./components/ui/LineActionLink";
 import PolicyMemoSample from "./components/ui/PolicyMemoSample";
 import PriceCard from "./components/ui/PriceCard";
 import SectionHeading from "./components/ui/SectionHeading";
@@ -18,6 +19,7 @@ import ToolList from "./components/ui/ToolList";
 import { BeforeAfterChart, ProcessDiagram } from "./components/ui/Visuals";
 import { careerTimeline, siteContacts, siteProfile } from "../lib/site-data";
 import { SITE_URL } from "../lib/site-config";
+import { LINE_PREFILL_MESSAGES } from "../lib/line/config";
 import { supportProduct } from "../lib/support-catalog";
 import workingPhoto from "../../public/images/kinjo-working.webp";
 import profilePhoto from "../../public/images/headshot.webp";
@@ -235,7 +237,7 @@ export default function Home() {
                   <p>現場またはオンラインで、チームの業務改善と定着を支援します。まず1か月から。月末レポート・LINE相談付き。請求書払い・見積書発行に対応。</p>
                   <p>ご相談に応じて、2週に1回（月5万円・税抜）や月1回（月2万5千円・税抜）の訪問にも対応します。</p>
                   <div className="refresh-price__cta">
-                    <Button href={siteContacts.lineOfficial} variant="secondary" eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></Button>
+                    <LineActionLink className="refresh-button refresh-button--secondary" prefillMessage={LINE_PREFILL_MESSAGES.businessAccompaniment} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></LineActionLink>
                   </div>
                 </PriceCard>
               </div>

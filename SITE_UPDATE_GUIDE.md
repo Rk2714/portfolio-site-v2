@@ -243,3 +243,18 @@ npm run dev:local
 - ラジオ一覧はCollectionPageとItemList、記事はArticleの構造化データを表示する。放送日を記事公開日や更新日として推測しない。見える本文と異なる著者・日付・実績は追加しない。
 - 作業フォルダのsymlink制約でローカル実行できない場合、同じ失敗を繰り返さない。既存GitHub/Vercel接続で公開mainと同じコミットから差分を準備し、確認用ビルドを検証してからmainへ反映する。ローカルの未公開変更を混ぜない。
 - 公開は既存のproduction workflowがmainへの反映で起動します。保存・確認用ビルド・本番反映は別の工程として確認します。
+
+## 2026年12月28日 公式LINE（@914fukjd）自社統合と導線刷新
+
+- 公式LINE（`@914fukjd`）の受信受け口（Webhook）、30秒お悩み診断、リッチメニュー切替、オーナー向けメール通知をこのサイト（`https://yazirusi.com/api/line/webhook`）へ一本化し、エルメ（L Message）への依存を外す構成にしました。
+- 通常の自動応答は無料の応答機能（Reply API）を使い、自由文のメッセージには自動返信せず、`ryuyakinjo@yazirusi.com` へ通知メール（返信の下書き案付き）を送って1対1で手動返信する運用です。
+- 主な関連ファイル：
+  - 応答ロジック・お悩み診断・メニュー定義：`src/lib/line/`
+  - 公式LINEからの受信受け口：`src/app/api/line/webhook/route.ts`
+  - リッチメニュー画像・案内カード画像（11枚）：`public/images/line/`
+  - 監査・反映・切替・切り戻し・自動テスト用スクリプト：`scripts/line/`
+  - 構成まとめ：`docs/line-official-architecture.md`
+- 公開サーバー（Vercel：`portfolio-site`）に必要な環境変数は、`LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`RESEND_API_KEY` の3つです。鍵の中身はGitHubへ絶対に保存（コミット）しません。
+- 既存のお客さまの端末に旧エルメのメニューが残っていても、いずれかの枠をタップした際に新しいメニューへ自動で切り替わります。既存友だちへの一斉配信は行いません。
+- 万一エルメの受信先へ戻したい場合は、端末で `node scripts/line/set-webhook.mjs --rollback`（環境変数 `LINE_CHANNEL_ACCESS_TOKEN` を設定した状態）を実行すると、元のエルメのURLへ切り戻せます。
+

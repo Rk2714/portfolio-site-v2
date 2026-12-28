@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
-import TrackedLink from "../components/TrackedLink";
 import BusinessInquiry from "../components/ui/BusinessInquiry";
 import ConsultationButton from "../components/ui/ConsultationButton";
+import LineActionLink from "../components/ui/LineActionLink";
 import SectionHeading from "../components/ui/SectionHeading";
 import StickyCta from "../components/ui/StickyCta";
 import { siteContacts } from "../../lib/site-data";
+import { LINE_PREFILL_MESSAGES } from "../../lib/line/config";
 import { SITE_URL } from "../../lib/site-config";
 import "../homepage-refresh.css";
 
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 
 const steps = [
   ["公式LINEを開く", "下のボタンからYazirusiの公式LINEを開きます。"],
-  ["「初回相談」と送る", "送る言葉は「初回相談」だけ。何を相談するか、まだまとまっていなくて大丈夫です。"],
+  ["「初回相談」と送る", "送る言葉は「初回相談」だけ。迷う方は、LINE内の「30秒お悩み診断」から試すこともできます。"],
   ["日程と支払い方法のご案内", "ご希望の日時を伺い、日時と参加リンクをご案内します。お支払いは事前振込です。"],
   ["60分の初回相談", "オンラインでお話を伺います。訪問をご希望の場合はお申し込み時にご相談ください。"],
   ["方針メモをお渡し", "話した内容と次の一手をまとめた方針メモをお渡しします。相談だけで終わっても大丈夫です。"],
@@ -60,13 +61,13 @@ export default function LinePage() {
               <div className="refresh-actions">
                 <ConsultationButton position="line_hero" />
               </div>
-              <p className="refresh-hero__note">方針メモ付き。相談だけで終わっても大丈夫です。</p>
+              <p className="refresh-hero__note">方針メモ付き。一斉配信・売り込みはなく、相談だけで終わっても大丈夫です。</p>
             </div>
           </div>
           <div className="refresh-word" role="note" aria-label="LINEで送る言葉">
             <p>送る言葉</p>
             <p>「初回相談」</p>
-            <p>この一言だけで大丈夫です。</p>
+            <p>迷う方は「30秒お悩み診断」もどうぞ。</p>
           </div>
         </section>
 
@@ -91,7 +92,11 @@ export default function LinePage() {
         <section id="contact" className="refresh-section refresh-booking" aria-labelledby="notes-title">
           <div className="refresh-shell" data-reveal>
             <SectionHeading id="notes-title">送る前に</SectionHeading>
-            <div className="refresh-note-grid">
+            <div className="refresh-note-grid refresh-note-grid--three">
+              <article>
+                <h3>一斉配信や売り込みはありません</h3>
+                <p>登録しても毎日の自動配信や営業メッセージは届きません。必要なときにだけご連絡いただけます。相談だけで終わっても大丈夫です。</p>
+              </article>
               <article>
                 <h3>個人情報は送らないでください</h3>
                 <p>患者・利用者などの個人情報はLINEに記載しないでください。業務で扱う必要がある場合は、契約・アクセス権限・保存場所を先に確認してから進めます。</p>
@@ -102,16 +107,14 @@ export default function LinePage() {
               </article>
             </div>
             <div className="refresh-booking__actions">
-              <TrackedLink
+              <LineActionLink
                 className="refresh-button refresh-button--primary"
-                href={siteContacts.lineOfficial}
-                target="_blank"
-                rel="noopener noreferrer"
+                prefillMessage={LINE_PREFILL_MESSAGES.initialConsultation}
                 eventName="contact_cta_click"
                 eventParams={{ position: "line_bottom", cta_target: "line_initial_consultation" }}
               >
                 公式LINEを開く<ArrowUpRight size={17} aria-hidden="true" />
-              </TrackedLink>
+              </LineActionLink>
               <BusinessInquiry />
             </div>
             <p className="refresh-section__note">所在地は{siteContacts.location}。オンラインでの相談は全国対応です。お支払いは事前振込です。法人は請求書払い（銀行振込）・Stripe決済に対応します。</p>

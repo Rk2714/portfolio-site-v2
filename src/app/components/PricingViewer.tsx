@@ -4,16 +4,14 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { ArrowRight, Check, Compass, Wrench } from "lucide-react";
 import { SUPPORT_PACKS, SUPPORT_SERVICES, parseSupportSelection, supportProduct, type SupportAudience, type SupportService, type SupportPack } from "../../lib/support-catalog";
-import { siteContacts } from "../../lib/site-data";
+import { buildLineOaMessageUrl, isMobileLineUserAgent } from "../../lib/line/config";
 
-const lineAccountId = "@914fukjd";
 const subscribeToDevice = () => () => {};
-const lineAppAvailable = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const lineAppServerSnapshot = () => false;
 const yen = (value: number) => value.toLocaleString("ja-JP");
 export default function PricingViewer() {
   const [selection, setSelection] = useState({ audience: "personal" as SupportAudience, service: "consultation" as SupportService, pack: 1 as SupportPack });
-  const lineAppSupported = useSyncExternalStore(subscribeToDevice, lineAppAvailable, lineAppServerSnapshot);
+  const lineAppSupported = useSyncExternalStore(subscribeToDevice, isMobileLineUserAgent, lineAppServerSnapshot);
   const [copyStatus, setCopyStatus] = useState("");
   useEffect(() => {
     const read = () => setSelection(parseSupportSelection(window.location.search, window.location.hash));
@@ -44,7 +42,7 @@ export default function PricingViewer() {
   const selected = supportProduct(service, pack);
   const inquiryText = `有料プランについて相談したいです。\n${audience === "business" ? "法人・事業所" : "個人"}での利用を希望します。\n${SUPPORT_SERVICES[service].name} ${selected.minutes}分 × ${pack}回（${yen(selected.price)}円・税込）\n対応内容と日程を相談させてください。`;
   // LINE documents oaMessage for iOS/Android; desktop keeps the existing add-friend URL.
-  const inquiryUrl = lineAppSupported ? `https://line.me/R/oaMessage/${encodeURIComponent(lineAccountId)}/?${encodeURIComponent(inquiryText)}` : siteContacts.lineOfficial;
+  const inquiryUrl = buildLineOaMessageUrl(inquiryText, lineAppSupported);
   async function copyInquiry() {
     try {
       await navigator.clipboard.writeText(inquiryText);
