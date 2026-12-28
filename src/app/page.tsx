@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import BusinessInquiry from "./components/ui/BusinessInquiry";
 import Button from "./components/ui/Button";
 import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
+import EntrySourceBanner from "./components/ui/EntrySourceBanner";
 import FaqRow from "./components/ui/FaqRow";
 import LineActionLink from "./components/ui/LineActionLink";
 import NotebookLmSpotlight from "./components/ui/NotebookLmSpotlight";
@@ -149,6 +151,9 @@ export default function Home() {
       <Navigation />
       <HomeMotion>
         <main className="refresh-main">
+          <Suspense fallback={null}>
+            <EntrySourceBanner />
+          </Suspense>
           <section className="refresh-home-hero" id="home-hero" aria-labelledby="home-title">
             <div className="refresh-home-hero__media">
               <Image src={workingPhoto} alt="仕事中のYazirusi代表 金城竜弥" sizes="100vw" fill fetchPriority="high" loading="eager" data-hero-portrait />

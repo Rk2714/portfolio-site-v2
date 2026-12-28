@@ -257,6 +257,7 @@ npm run dev:local
   - 無料ガイド一覧・記事3本（`/guides`、`/guides/notebooklm-backoffice`、`/guides/first-task-checklist`、`/guides/policy-memo-accompaniment`）：`src/app/guides/`
   - LINE無料お土産ライブラリ（キーワード応答・カルーセル一覧・追加時の登録先）：`src/lib/line/gifts.ts`
   - トップページのNotebookLM特集・お土産導線：`src/app/components/ui/NotebookLmSpotlight.tsx`
+  - 名刺QR・SNS・ラジオ・講演からの着地バナー・計測（`?from=card` / `ig` / `radio` / `seminar`、`entry_source` のセッション保持）：`src/app/components/ui/EntrySourceBanner.tsx`、`src/app/components/PageViewTracker.tsx`、`src/lib/analytics.ts`
   - 監査・反映・切替・切り戻し・自動テスト用スクリプト：`scripts/line/`
   - 構成まとめ：`docs/line-official-architecture.md`
 - 公開サーバー（Vercel：`portfolio-site`）に必要な環境変数は、`LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`RESEND_API_KEY` の3つです。鍵の中身はGitHubへ絶対に保存（コミット）しません。

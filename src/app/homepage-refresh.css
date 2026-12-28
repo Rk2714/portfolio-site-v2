@@ -1559,4 +1559,88 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
   }
 }
 
+/* --- 名刺QR・SNS・ラジオ・講演からの着地バナー --- */
+.refresh-entry-banner-wrap {
+  padding-top: 18px;
+  padding-bottom: 4px;
+  background: transparent;
+}
 
+.refresh-entry-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.8fr);
+  gap: 16px 28px;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 1.5px solid var(--refresh-green, #174f34);
+  background: #eef5f0;
+  color: var(--refresh-ink, #1f2937);
+}
+
+.refresh-entry-banner__eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--refresh-green, #174f34);
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+.refresh-entry-banner__body {
+  font-size: 0.88rem;
+  line-height: 1.72;
+  color: var(--refresh-ink, #1f2937);
+}
+
+.refresh-entry-banner__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.refresh-entry-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--refresh-green, #174f34);
+  color: #ffffff !important;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease;
+}
+
+.refresh-entry-banner__btn:hover {
+  background: #103b27;
+}
+
+.refresh-entry-banner__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-block: 4px;
+  color: var(--refresh-green, #174f34) !important;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .refresh-entry-banner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 14px;
+  }
+  .refresh-entry-banner-wrap {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}

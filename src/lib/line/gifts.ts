@@ -151,7 +151,10 @@ export function isGiftCatalogKeyword(text: string): boolean {
   if (!trimmed) {
     return false;
   }
-  if (trimmed.startsWith("無料ガイド（お土産）")) {
+  if (
+    trimmed.startsWith("無料ガイド（お土産）") ||
+    /^.{1,18}から登録しました[。.\s]*無料ガイド（お土産）/.test(trimmed)
+  ) {
     return true;
   }
   if (trimmed.length > 16) {

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -5,6 +6,7 @@ import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 import BusinessInquiry from "../components/ui/BusinessInquiry";
 import ConsultationButton from "../components/ui/ConsultationButton";
+import EntrySourceBanner from "../components/ui/EntrySourceBanner";
 import LineActionLink from "../components/ui/LineActionLink";
 import SectionHeading from "../components/ui/SectionHeading";
 import StickyCta from "../components/ui/StickyCta";
@@ -61,6 +63,9 @@ export default function LinePage() {
     <div className="refresh-site">
       <Navigation />
       <main className="refresh-main">
+        <Suspense fallback={null}>
+          <EntrySourceBanner />
+        </Suspense>
         <section id="page-hero" className="refresh-hero refresh-hero--page refresh-shell" aria-labelledby="line-title">
           <div>
             <h1 id="line-title"><span data-hero-line>まずは無料ガイドから。</span><span data-hero-line>相談は必要なときだけ。</span></h1>

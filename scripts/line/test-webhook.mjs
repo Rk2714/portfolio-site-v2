@@ -475,6 +475,10 @@ test("gift catalog postback and keywords return 3-item carousel without notifyin
     { type: "message", message: { type: "text", text: "お土産" } },
     { type: "message", message: { type: "text", text: "特典" } },
     { type: "message", message: { type: "text", text: "無料ガイド（お土産）を見たいです" } },
+    { type: "message", message: { type: "text", text: mods.config.LINE_PREFILL_MESSAGES.giftFromCard } },
+    { type: "message", message: { type: "text", text: mods.config.LINE_PREFILL_MESSAGES.giftFromRadio } },
+    { type: "message", message: { type: "text", text: mods.config.LINE_PREFILL_MESSAGES.giftFromIg } },
+    { type: "message", message: { type: "text", text: mods.config.LINE_PREFILL_MESSAGES.giftFromSeminar } },
   ]) {
     const res = mods.intent.handleLineEvent(event, fixedNow);
     assert.equal(res.intent, "gift_catalog");
@@ -482,6 +486,16 @@ test("gift catalog postback and keywords return 3-item carousel without notifyin
     const flex = res.replies.find((m) => m.type === "flex");
     assert.ok(flex && flex.contents.type === "carousel" && flex.contents.contents.length === 3);
   }
+});
+
+test("ordinary free text mentioning '名刺' still routes to free_text without auto-reply", () => {
+  const res = mods.intent.handleLineEvent(
+    { type: "message", message: { type: "text", text: "名刺の相談をしたいです" }, source: { userId: "Ucard" } },
+    fixedNow,
+  );
+  assert.equal(res.intent, "free_text");
+  assert.equal(res.replies.length, 0);
+  assert.ok(res.notifyOwner);
 });
 
 test("gift item postbacks and exact keywords deliver matching gift without notifying owner", () => {

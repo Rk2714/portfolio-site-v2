@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import EntrySourceBanner from "../components/ui/EntrySourceBanner";
 import LineActionLink from "../components/ui/LineActionLink";
 import { LINE_PREFILL_MESSAGES } from "../../lib/line/config";
 import { LINE_GIFTS } from "../../lib/line/gifts";
@@ -42,6 +44,9 @@ export default function GuidesIndexPage() {
     <div className="guides-page">
       <Navigation />
       <main>
+        <Suspense fallback={null}>
+          <EntrySourceBanner shellClassName="home-shell" />
+        </Suspense>
         <section className="guides-hero" aria-labelledby="guides-title">
           <div className="home-shell">
             <nav className="guides-breadcrumb" aria-label="パンくずリスト">

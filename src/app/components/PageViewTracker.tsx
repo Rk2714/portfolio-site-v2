@@ -1,15 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { getPageType, trackEvent } from "../../lib/analytics";
+import { usePathname, useSearchParams } from "next/navigation";
+import {
+  extractTrackingQuery,
+  getPageType,
+  rememberEntrySource,
+  trackEvent,
+} from "../../lib/analytics";
 
 let lastTrackedPageViewKey = "";
 
 export default function PageViewTracker() {
   const pathname = usePathname() || "/";
+  const searchParams = useSearchParams();
+  const queryString = searchParams?.toString() ?? "";
+
   useEffect(() => {
-    const pageViewKey = pathname;
+    const params = new URLSearchParams(queryString);
+    const { entrySource, pageQuery } = extractTrackingQuery(params);
+    const resolvedEntrySource = rememberEntrySource(entrySource);
+    const pageViewKey = pageQuery ? `${pathname}?${pageQuery}` : pathname;
 
     if (lastTrackedPageViewKey === pageViewKey) {
       return;
@@ -20,8 +31,10 @@ export default function PageViewTracker() {
     trackEvent("page_view", {
       page_type: getPageType(pathname),
       page_path: pathname,
+      page_query: pageQuery,
+      entry_source: resolvedEntrySource,
     });
-  }, [pathname]);
+  }, [pathname, queryString]);
 
   return null;
 }
