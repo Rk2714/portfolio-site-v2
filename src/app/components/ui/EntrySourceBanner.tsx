@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { sanitizeEntrySource } from "../../../lib/analytics";
 import { LINE_PREFILL_MESSAGES } from "../../../lib/line/config";
 import LineActionLink from "./LineActionLink";
+import LineBrandIcon from "./LineBrandIcon";
 
 type BannerConfig = {
   source: "card" | "radio" | "ig" | "seminar" | "exec_share";
@@ -52,7 +53,7 @@ const ENTRY_BANNERS: Record<BannerConfig["source"], BannerConfig> = {
   exec_share: {
     source: "exec_share",
     eyebrow: "代表・管理者の方から共有された方へ",
-    body: "難しいシステムの入れ替えや、今のやり方を全部変える話ではありません。普段お使いの道具のまま「まず1つだけ楽になる例」を3分でご覧いただけます。売り込みや一斉配信はありません。",
+    body: "大きなシステム入替は不要です。今ある道具のまま「まず1つだけ楽になる例」を3分で見られます。",
     linePrefill: LINE_PREFILL_MESSAGES.giftFromExecShare,
     secondaryHref: "/guides",
     secondaryLabel: "3つの無料ガイド一覧を見る",
@@ -104,7 +105,8 @@ export default function EntrySourceBanner({ shellClassName = "refresh-shell" }: 
                 entry_source: config.source,
               }}
             >
-              LINEで無料ガイドを受け取る
+              <LineBrandIcon variant="badge" size={15} />
+              <span><span className="sr-only">LINEで</span>無料ガイドを受取る</span>
               <ArrowUpRight size={15} aria-hidden="true" />
             </LineActionLink>
             <Link className="refresh-entry-banner__link" href={config.secondaryHref}>

@@ -22,11 +22,11 @@ export default function NotebookLmDiagram({ variant = "compact" }: NotebookLmDia
   return (
     <figure
       className={`nlm-diagram${variant === "detailed" ? " nlm-diagram--detailed" : ""}`}
-      aria-label="属人化した裏方を今ある道具で仕組み化し、人を増やさず事業を広げる余白をつくるビフォーアフター図解"
+      aria-label="詰まる裏方を今ある道具で仕組み化し、拡大の余白をつくるビフォーアフター図解"
     >
       <figcaption className="nlm-diagram__caption">
-        <span>3秒でわかる変化</span>
-        <strong>裏方が整うと、人を増やさず事業を広げる余白が生まれます。</strong>
+        <span>3秒図解</span>
+        <strong>裏方が整うと、拡大の余白が生まれる。</strong>
       </figcaption>
 
       <div className="nlm-diagram__flow">
@@ -34,40 +34,28 @@ export default function NotebookLmDiagram({ variant = "compact" }: NotebookLmDia
         <div className="nlm-diagram__col nlm-diagram__col--before">
           <div className="nlm-diagram__col-head">
             <span className="nlm-diagram__pill nlm-diagram__pill--before">BEFORE</span>
-            <h3>成長にブレーキがかかる裏方</h3>
+            <h3>詰まる裏方</h3>
           </div>
           <ul className="nlm-diagram__stack">
-            <li className="nlm-diagram__item nlm-diagram__item--before">
+            <li className="nlm-diagram__item nlm-diagram__item--before nlm-diagram__item--compact">
               <span className="nlm-diagram__item-icon" aria-hidden="true">
-                <UserX size={18} />
+                <UserX size={20} />
               </span>
-              <div>
-                <strong>「あの人しか分からない」属人化</strong>
-                <span>休みや退職で業務が止まるリスク</span>
-              </div>
+              <strong>属人化で止まる</strong>
             </li>
-            <li className="nlm-diagram__item nlm-diagram__item--before">
+            <li className="nlm-diagram__item nlm-diagram__item--before nlm-diagram__item--compact">
               <span className="nlm-diagram__item-icon" aria-hidden="true">
-                <Clock3 size={18} />
+                <Clock3 size={20} />
               </span>
-              <div>
-                <strong>本業・管理職の時間が資料に吸われる</strong>
-                <span>報告・集計の転記に毎日追われる</span>
-              </div>
+              <strong>資料・集計に追われる</strong>
             </li>
-            <li className="nlm-diagram__item nlm-diagram__item--before">
+            <li className="nlm-diagram__item nlm-diagram__item--before nlm-diagram__item--compact">
               <span className="nlm-diagram__item-icon" aria-hidden="true">
-                <UsersRound size={18} />
+                <UsersRound size={20} />
               </span>
-              <div>
-                <strong>人を採用しないと広げられない</strong>
-                <span>引き継ぎが重く新人が定着しにくい</span>
-              </div>
+              <strong>人が増えず広げにくい</strong>
             </li>
           </ul>
-          <p className="nlm-diagram__before-note">
-            裏方の詰まりが、拡大と採用のブレーキに
-          </p>
         </div>
 
         {/* CONNECTOR 1 */}
@@ -89,19 +77,18 @@ export default function NotebookLmDiagram({ variant = "compact" }: NotebookLmDia
             </span>
           </div>
           <h3>今ある道具で仕組み化</h3>
-          <p className="nlm-diagram__hub-sub">Googleの道具 ＋ NotebookLM</p>
           <ul className="nlm-diagram__guardrails">
             <li>
               <ShieldCheck size={14} aria-hidden="true" />
-              <span>個人情報ゼロで運用</span>
+              <span>個人情報ゼロ</span>
             </li>
             <li>
               <MessageSquareQuote size={14} aria-hidden="true" />
-              <span>引用元ページを明示</span>
+              <span>引用元つき</span>
             </li>
             <li>
               <UserCheck size={14} aria-hidden="true" />
-              <span>最終判断は人が行う</span>
+              <span>確認は人</span>
             </li>
           </ul>
         </div>
@@ -116,40 +103,31 @@ export default function NotebookLmDiagram({ variant = "compact" }: NotebookLmDia
         <div className="nlm-diagram__col nlm-diagram__col--after">
           <div className="nlm-diagram__col-head">
             <span className="nlm-diagram__pill nlm-diagram__pill--after">AFTER</span>
-            <h3>人を増やさず拡大できる裏方</h3>
+            <h3>広がる裏方</h3>
           </div>
           <ul className="nlm-diagram__stack">
-            <li className="nlm-diagram__item nlm-diagram__item--after">
+            <li className="nlm-diagram__item nlm-diagram__item--after nlm-diagram__item--compact">
               <span className="nlm-diagram__item-icon nlm-diagram__item-icon--after" aria-hidden="true">
-                <BookOpenCheck size={18} />
+                <BookOpenCheck size={20} />
               </span>
-              <div>
-                <strong>止まらない社内ナレッジ</strong>
-                <span>新人が自走でき、教育コストを圧縮</span>
-              </div>
+              <strong>止まらないナレッジ</strong>
             </li>
-            <li className="nlm-diagram__item nlm-diagram__item--after">
+            <li className="nlm-diagram__item nlm-diagram__item--after nlm-diagram__item--compact">
               <span className="nlm-diagram__item-icon nlm-diagram__item-icon--after" aria-hidden="true">
-                <TrendingUp size={18} />
+                <TrendingUp size={20} />
               </span>
-              <div>
-                <strong>本業と拡大に時間を取り戻す</strong>
-                <span>会議→報告・表まで転記なしで接続</span>
-              </div>
+              <strong>本業と拡大に集中</strong>
             </li>
-            <li className="nlm-diagram__item nlm-diagram__item--after">
+            <li className="nlm-diagram__item nlm-diagram__item--after nlm-diagram__item--compact">
               <span className="nlm-diagram__item-icon nlm-diagram__item-icon--after" aria-hidden="true">
-                <Building2 size={18} />
+                <Building2 size={20} />
               </span>
-              <div>
-                <strong>次のチーム・拠点へ横展開</strong>
-                <span>1業務の成功を仕組みで広げられる</span>
-              </div>
+              <strong>次チームへ横展開</strong>
             </li>
           </ul>
           <div className="nlm-diagram__workspace-note">
             <Image src="/icons/brand/google-workspace.svg" alt="" width={18} height={18} />
-            <span>今あるGoogleの道具のまま、まず1業務から開始</span>
+            <span>Googleのまま開始</span>
           </div>
         </div>
       </div>

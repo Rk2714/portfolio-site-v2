@@ -2,7 +2,31 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Radio } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Award,
+  CalendarRange,
+  CheckCircle2,
+  FileCheck2,
+  FileText,
+  HandHeart,
+  HardHat,
+  HeartPulse,
+  Layers,
+  MapPin,
+  Presentation,
+  Radio,
+  Receipt,
+  Repeat,
+  ServerOff,
+  Stethoscope,
+  Store,
+  Ticket,
+  Video,
+  Warehouse,
+  Wrench,
+} from "lucide-react";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import HomeMotion from "./components/HomeMotion";
@@ -11,9 +35,9 @@ import Button from "./components/ui/Button";
 import ConcernSwitcher from "./components/ui/ConcernSwitcher";
 import ConsultationButton from "./components/ui/ConsultationButton";
 import EntrySourceBanner from "./components/ui/EntrySourceBanner";
-import ExecShareBar from "./components/ui/ExecShareBar";
 import FaqRow from "./components/ui/FaqRow";
 import LineActionLink from "./components/ui/LineActionLink";
+import LineBrandIcon from "./components/ui/LineBrandIcon";
 import BackofficeMarginCheck from "./components/ui/BackofficeMarginCheck";
 import NotebookLmSpotlight from "./components/ui/NotebookLmSpotlight";
 import PolicyMemoSample from "./components/ui/PolicyMemoSample";
@@ -125,26 +149,26 @@ const structuredData = {
 };
 
 const stats = [
-  { title: "請求書作成", before: "15〜20分", prefix: "", value: 5, suffix: "分以内", afterPercent: 29, badge: "3〜4分の1に", detail: "照合と最終確認を含む1枚あたり。" },
-  { title: "会計・領収書整理", before: "年間43〜60時間", prefix: "年間", value: 15, suffix: "時間未満", afterPercent: 29, badge: "年間28時間以上削減", detail: "年末の集中作業を月末に分散。" },
-  { title: "プレゼン資料作成", before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", afterPercent: 13, badge: "1日がかりが約1時間に", detail: "ひな形を使い、確認と修正まで。" },
+  { title: "請求書作成", Icon: FileText, before: "15〜20分", prefix: "", value: 5, suffix: "分以内", afterPercent: 29, badge: "3〜4分の1に", detail: "照合・確認込み" },
+  { title: "領収書整理", Icon: Receipt, before: "年間43〜60時間", prefix: "年間", value: 15, suffix: "時間未満", afterPercent: 29, badge: "年間28時間以上削減", detail: "月末に分散" },
+  { title: "資料作成", Icon: Presentation, before: "ほぼ丸1日", prefix: "約", value: 1, suffix: "時間", afterPercent: 13, badge: "1日がかりが約1時間に", detail: "ひな形＋確認" },
 ];
 const cases = [
-  { industry: "医療・介護の現場", problem: "現場のスタッフが日々の業務でAIをどう使うか。", outcome: "取り組む業務に合わせてAIの使い方を整理。" },
-  { industry: "福祉の現場", problem: "職員が日々の記録にかける手間。", outcome: "記録のどこに手間がかかるかを整理。" },
-  { industry: "建設業", problem: "業務の見直しとスタッフの育成。", outcome: "業務の見直しをスタッフ育成と並行して進行。" },
-  { industry: "畜産の現場", problem: "入出庫と在庫を把握したい。", outcome: "入出庫をアプリで確認できる形に。" },
-  { industry: "レジャー施設", problem: "受付から精算までの流れを整えたい。", outcome: "受付から精算までを扱える仕組みに。" },
-  { industry: "物販", problem: "サイトからの予約につながりにくかった。", outcome: "サイトの動線を作ったことで予約が増えた。LLMO対応のサイトづくりをしたら、AI検索から来た人もいた。" },
+  { industry: "医療・介護", Icon: HeartPulse, problem: "日々のAI活用法", outcome: "業務に合う使い方を整理" },
+  { industry: "福祉", Icon: HandHeart, problem: "日々の記録の手間", outcome: "記録の詰まり箇所を整理" },
+  { industry: "建設", Icon: HardHat, problem: "業務見直しと育成", outcome: "改善とスタッフ育成を並行" },
+  { industry: "畜産", Icon: Warehouse, problem: "入出庫・在庫の把握", outcome: "アプリで入出庫を確認可能に" },
+  { industry: "レジャー施設", Icon: Ticket, problem: "受付〜精算の流れ", outcome: "一貫して扱える仕組みに" },
+  { industry: "物販", Icon: Store, problem: "Web予約の伸び悩み", outcome: "動線・AI検索対応で予約増" },
 ];
 const questions = [
   ["何を相談するか、まだまとまっていなくても大丈夫ですか？", "普段の仕事で気になっていることをお聞かせください。困りごとを一つ選び、次の一手を方針メモにまとめます。"],
   ["初回相談の後に必ず申し込む必要がありますか？", "初回相談だけで終了できます。方針メモを持ち帰って、事業所内でご検討いただけます。"],
 ];
 const bookingSteps = [
-  ["LINEまたは法人フォーム", "「初回相談」と送信"],
-  ["60分の初回相談", "オンラインまたは訪問"],
-  ["方針メモをお渡し", "相談のみで終了も可"],
+  { heading: "LINEまたはフォーム", copy: "「初回相談」と送信", icon: "line" as const },
+  { heading: "60分の初回相談", copy: "訪問・オンライン", icon: "video" as const },
+  { heading: "方針メモをお渡し", copy: "相談のみ終了も可", icon: "memo" as const },
 ];
 
 export default function Home() {
@@ -163,19 +187,16 @@ export default function Home() {
             <div className="refresh-shell refresh-home-hero__content">
               <div className="refresh-home-hero__copy">
                 <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
-                <p className="refresh-home-hero__intro" data-hero-item>人を増やさず、裏方の詰まりをほどく。記録・請求・引き継ぎから1業務を選び、本業の拡大に時間を取り戻します。</p>
+                <p className="refresh-home-hero__intro" data-hero-item>人を増やさず、裏方を軽くする。</p>
                 <ul className="refresh-hero-pills" aria-label="導入しやすい3つの特徴" data-hero-item>
-                  <li>高額システム不要（今ある道具のまま）</li>
-                  <li>まず1業務から小さく検証</li>
-                  <li>法人伴走はまず1か月から</li>
+                  <li><ServerOff size={14} aria-hidden="true" />高額システム不要</li>
+                  <li><Layers size={14} aria-hidden="true" />1業務から</li>
+                  <li><CalendarRange size={14} aria-hidden="true" />伴走1か月〜</li>
                 </ul>
                 <div className="refresh-actions" data-hero-item>
                   <ConsultationButton position="home_hero" />
-                  <Button href="#process" variant="secondary">料金と進め方を見る<ArrowDown size={16} aria-hidden="true" /></Button>
+                  <Button href="#process" variant="secondary">料金を見る<ArrowDown size={16} aria-hidden="true" /></Button>
                 </div>
-                <a href="#yohaku-check" className="refresh-hero-sublink" data-hero-item>
-                  30秒でうちの「詰まり＆伸びしろ」を診断する ↓
-                </a>
               </div>
             </div>
           </section>
@@ -183,11 +204,13 @@ export default function Home() {
           <section className="refresh-section refresh-tint refresh-metrics-section" aria-labelledby="metrics-title">
             <div className="refresh-shell" data-reveal>
               <h2 className="refresh-heading refresh-heading--small" id="metrics-title">自社測定の結果</h2>
-              <p className="refresh-section__lead refresh-section__lead--small">請求書づくりや領収書の整理にかかる時間を、自社で測りました。</p>
               <div className="refresh-metrics">
-                {stats.map(({ title, before, prefix, value, suffix, afterPercent, detail }) => (
+                {stats.map(({ title, Icon, before, prefix, value, suffix, afterPercent, detail }) => (
                   <article className="refresh-metric" key={title}>
-                    <h3 className="refresh-metric__title">{title}</h3>
+                    <h3 className="refresh-metric__title">
+                      <span className="refresh-metric__icon" aria-hidden="true"><Icon size={17} /></span>
+                      <span>{title}</span>
+                    </h3>
                     <p className="refresh-metric__value">
                       {prefix && <span className="refresh-metric__unit">{prefix}</span>}
                       <span className="refresh-metric__num">{value}</span>
@@ -204,9 +227,7 @@ export default function Home() {
           <section className="refresh-section" aria-labelledby="concerns-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="concerns-title"><span className="refresh-hero__phrase">困りごとから見る、</span><span className="refresh-hero__phrase">AIの組み合わせ</span></SectionHeading>
-              <p className="refresh-section__lead">気になる困りごとを選ぶと、現場でよく使う組み合わせを表示します。</p>
               <ConcernSwitcher />
-              <p className="refresh-section__note">組み合わせの例は、現場の困りごとに合わせて選べます。対応できる範囲は、初回相談で一緒に確認します。</p>
             </div>
           </section>
 
@@ -215,11 +236,8 @@ export default function Home() {
           <section id="yohaku-check" className="refresh-section" aria-labelledby="yohaku-check-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="yohaku-check-title">
-                30秒・うちの事業所の「詰まり＆伸びしろ」診断
+                30秒「詰まり＆伸びしろ」診断
               </SectionHeading>
-              <p className="refresh-section__lead">
-                「どこから仕組み化すると効果が出やすいか」「費用と進め方の目安」が3タップでわかります。そのまま相談にも、事務局への共有にも使えます。
-              </p>
               <BackofficeMarginCheck placement="home" />
             </div>
           </section>
@@ -229,26 +247,24 @@ export default function Home() {
           <section className="refresh-section refresh-tint" aria-labelledby="dev-support-title">
             <div className="refresh-shell" data-reveal>
               <SectionHeading id="dev-support-title">開発も、教えながら一緒に進めます。</SectionHeading>
-              <p className="refresh-section__lead">現場の人が分かる言葉で、教えながら一緒に作ります。大きく作らず、使う所から小さく始めます。</p>
+              <p className="refresh-section__lead">使う所から小さく始めます。</p>
               <div className="refresh-card refresh-dev-time">
-                <p className="refresh-dev-time__eyebrow">Yazirusiの考え方</p>
+                <p className="refresh-dev-time__eyebrow"><Wrench size={14} aria-hidden="true" />開発の考え方</p>
                 <h3>ツール作りに100時間かけない</h3>
-                <p>100時間の作業に、完璧なツールを作ろうとすると50〜100時間かかってしまう。だから10時間でミニマムなものを作ってスタートします。</p>
                 <p className="refresh-dev-time__legend"><span className="refresh-dev-time__swatch refresh-dev-time__swatch--tool" />ツール作り<span className="refresh-dev-time__swatch refresh-dev-time__swatch--work" />実際の作業</p>
                 <div className="refresh-dev-time__row refresh-dev-time__row--trap">
-                  <p className="refresh-dev-time__row-head"><span>やりがちな形</span><strong>合計 150〜200時間</strong></p>
+                  <p className="refresh-dev-time__row-head"><span>やりがちな形</span><strong>150〜200時間</strong></p>
                   <div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-tool" style={{ width: "50%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--trap-work" style={{ width: "50%" }} /></div>
-                  <p className="refresh-dev-time__row-caption">ツール構築 50〜100時間 ＋ 作業 100時間 ＝ 作業は100時間のまま</p>
+                  <p className="refresh-dev-time__row-caption">構築 50〜100h ＋ 作業 100h</p>
                 </div>
                 <div className="refresh-dev-time__row refresh-dev-time__row--way">
-                  <p className="refresh-dev-time__row-head"><span>Yazirusiのやり方</span><strong>合計 100時間</strong></p>
+                  <p className="refresh-dev-time__row-head"><span>Yazirusi</span><strong>100時間</strong></p>
                   <div className="refresh-dev-time__bar-wrap"><div className="refresh-dev-time__bar"><span className="refresh-dev-time__seg refresh-dev-time__seg--way-tool" style={{ width: "10%" }} /><span className="refresh-dev-time__seg refresh-dev-time__seg--way-work" style={{ width: "90%" }} /></div><span className="refresh-dev-time__save">50〜100時間浮く</span></div>
-                  <p className="refresh-dev-time__row-caption">ツール構築 10時間 ＋ 作業 90時間 ＝ 作業が10時間縮む</p>
+                  <p className="refresh-dev-time__row-caption">構築 10h ＋ 作業 90h</p>
                 </div>
-                <p className="refresh-dev-time__loop">作る（10時間） → 使う → 直す を小さく回す</p>
-                <p className="refresh-dev-time__note">みんなで改善と実行を繰り返すほど、作業が速くなる。（たとえば、100時間の仕事の場合）</p>
+                <p className="refresh-dev-time__loop"><Repeat size={15} aria-hidden="true" /><span>10hで作る → 使う → 直す</span></p>
               </div>
-              <p className="refresh-section__note">アプリ開発・納品は、内容を確認して個別にお見積もりします。</p>
+              <p className="refresh-section__note">※アプリ開発は内容確認後に個別お見積もり</p>
             </div>
           </section>
 
@@ -258,49 +274,43 @@ export default function Home() {
               <ProcessDiagram />
               <div id="pricing" className="refresh-grid refresh-grid--two">
                 <PriceCard title="初回AI活用相談" price={yen(firstSession.price)} terms={`${firstSession.minutes}分／税込`}>
-                  <p>困りごとを一つ選び、改善の方向と次の一手を方針メモにまとめます。</p>
+                  <ul className="refresh-price__chips" aria-label="初回相談の特徴">
+                    <li><FileCheck2 size={14} aria-hidden="true" />方針メモ付</li>
+                    <li><Video size={14} aria-hidden="true" />訪問・オンライン</li>
+                    <li><CheckCircle2 size={14} aria-hidden="true" />相談のみ終了可</li>
+                  </ul>
                   <div className="refresh-price__cta">
                     <ConsultationButton position="home_pricing" />
                   </div>
                 </PriceCard>
-                <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜（税込110,000円）・週1回2時間×月4回（基本）" featured>
-                  <p>現場またはオンラインで、チームの業務改善と定着を支援します。まず1か月から。月末レポート・LINE相談付き。請求書払い・見積書発行に対応。</p>
-                  <p>ご相談に応じて、2週に1回（月5万円・税抜）や月1回（月2万5千円・税抜）の訪問にも対応します。</p>
+                <PriceCard id="business" title="法人伴走" price="月10万円" terms="税抜（税込110,000円）・週1回×月4回" featured>
+                  <ul className="refresh-price__chips refresh-price__chips--dark" aria-label="法人伴走の特徴">
+                    <li><CalendarRange size={14} aria-hidden="true" />1か月〜</li>
+                    <li><Receipt size={14} aria-hidden="true" />請求書払い可</li>
+                    <li><Video size={14} aria-hidden="true" />訪問・オンライン</li>
+                  </ul>
+                  <ul className="refresh-price__tiers" aria-label="頻度別の料金目安（税抜）">
+                    <li><span>週1回</span><strong>月10万</strong></li>
+                    <li><span>隔週</span><strong>月5万</strong></li>
+                    <li><span>月1回</span><strong>月2.5万</strong></li>
+                  </ul>
+                  <p className="refresh-price__tier-note">※税抜</p>
                   <div className="refresh-price__cta">
-                    <LineActionLink className="refresh-button refresh-button--secondary" prefillMessage={LINE_PREFILL_MESSAGES.businessAccompaniment} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>法人伴走について相談する<ArrowUpRight size={16} aria-hidden="true" /></LineActionLink>
+                    <LineActionLink className="refresh-button refresh-button--secondary" prefillMessage={LINE_PREFILL_MESSAGES.businessAccompaniment} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>
+                      <LineBrandIcon variant="plain" size={18} />
+                      <span>法人伴走を相談</span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </LineActionLink>
                   </div>
                 </PriceCard>
               </div>
-              <div className="refresh-staircase-strip" aria-label="1段ずつ進む支援の流れ">
-                <p className="refresh-staircase-strip__title">経営者と現場の双方の目線で、無理なく1段ずつ</p>
-                <ol className="refresh-staircase-strip__list">
-                  <li>
-                    <strong>1. 無料ガイド・30秒診断</strong>
-                    <span>まずバックオフィス向けのNotebookLMガイドやチェックリストを試す（<Link href="/guides">一覧を見る</Link>）</span>
-                  </li>
-                  <li>
-                    <strong>2. 少人数研修 or 初回相談</strong>
-                    <span><Link href="/training">2〜5名のAI・PC研修</Link>（90分 27,500円〜）または初回相談（60分・5,000円）で方向を整理</span>
-                  </li>
-                  <li className="is-main">
-                    <strong>3. 法人伴走（本命）</strong>
-                    <span>月2万5千円／5万円／10万円（税抜）で、チームのバックオフィスと現場の定着まで伴走</span>
-                  </li>
-                </ol>
-              </div>
-              <ExecShareBar
-                placement="home_pricing"
-                targetGuidePath="/guides/policy-memo-accompaniment"
-                heading="事務局・管理職へ「方針メモ見本と法人伴走ガイド」を共有する"
-                description="「まず社内でも検討してみよう」というときに、そのままLINEやメールで渡せます。"
-              />
               <details className="refresh-disclosure refresh-memo-disclosure">
-                <summary>初回相談でお渡しする「方針メモ」の見本を見る（サンプル例）</summary>
+                <summary>「方針メモ」の見本を見る</summary>
                 <div className="refresh-disclosure__body">
                   <PolicyMemoSample compact />
                 </div>
               </details>
-              <p className="refresh-section__note">実践・開発サポート（90分・10,000円・税込）、AI・PC研修（2名から）、お支払い条件は<Link href="/pricing">料金ページ</Link>、60分の流れは<Link href="/consultation">初回相談ページ</Link>をご覧ください。</p>
+              <p className="refresh-section__note">実践サポート・研修は<Link href="/pricing">料金一覧</Link>／60分の流れは<Link href="/consultation">初回相談へ</Link></p>
             </div>
           </section>
 
@@ -308,11 +318,14 @@ export default function Home() {
             <div className="refresh-shell" data-reveal>
               <h2 className="refresh-heading" id="cases-title">対応事例（匿名）</h2>
               <ul className="refresh-case-list">
-                {cases.map((item) => (
-                  <li className="refresh-case-list__item" key={item.industry}>
-                    <span className="refresh-case-list__industry">{item.industry}</span>
-                    <p className="refresh-case-list__problem">{item.problem}</p>
-                    <p className="refresh-case-list__outcome">{item.outcome}</p>
+                {cases.map(({ industry, Icon, problem, outcome }) => (
+                  <li className="refresh-case-list__item" key={industry}>
+                    <span className="refresh-case-list__icon" aria-hidden="true"><Icon size={18} /></span>
+                    <div className="refresh-case-list__body">
+                      <span className="refresh-case-list__industry">{industry}</span>
+                      <p className="refresh-case-list__problem">{problem}</p>
+                      <p className="refresh-case-list__outcome">{outcome}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -327,13 +340,18 @@ export default function Home() {
                 <div>
                   <h3>{siteProfile.name}</h3>
                   <p className="refresh-profile__title">{siteProfile.title}</p>
-                  <p className="refresh-profile__lead">看護師として約15年の現場経験と、国家資格キャリアコンサルタントとして人の定着を支えてきた経験を土台に、AIと今ある道具で現場の事務を整えます。</p>
-                  <p className="refresh-profile__backing"><span>現場を知る裏付け</span>看護師（約15年）・国家資格キャリアコンサルタント／{siteContacts.location}</p>
-                  <p className="refresh-profile__radio">
-                    <Radio size={16} aria-hidden="true" />
-                    <span>沖縄FM21『いえろーかっし〜』のラジオパーソナリティも担当しています。</span>
-                    <Link href="/radio">番組アーカイブを見る →</Link>
-                  </p>
+                  <ul className="refresh-profile__chips" aria-label="保有資格・拠点・活動">
+                    <li><Stethoscope size={14} aria-hidden="true" />看護師 約15年</li>
+                    <li><Award size={14} aria-hidden="true" />国家資格キャリアコンサルタント</li>
+                    <li><MapPin size={14} aria-hidden="true" />{siteContacts.location}</li>
+                    <li>
+                      <Link className="refresh-profile__chip-link" href="/radio">
+                        <Radio size={14} aria-hidden="true" />
+                        <span>FM21『いえろーかっし〜』 →</span>
+                      </Link>
+                    </li>
+                  </ul>
+                  <p className="refresh-profile__lead">現場経験と人の定着支援を土台に、今ある道具とAIで裏方を整えます。</p>
                   <details className="refresh-disclosure refresh-profile__details">
                     <summary>経歴・会社概要を見る</summary>
                     <div className="refresh-disclosure__body refresh-profile__details-grid">
@@ -374,9 +392,20 @@ export default function Home() {
               <div className="refresh-booking__panel">
                 <h2 className="refresh-heading" id="booking-title">申し込みの流れ</h2>
                 <ol className="refresh-booking-steps">
-                  {bookingSteps.map(([heading, copy], i) => (
+                  {bookingSteps.map(({ heading, copy, icon }, i) => (
                     <li className="refresh-booking-steps__item" key={heading}>
-                      <span className="refresh-step">STEP {i + 1}</span>
+                      <div className="refresh-booking-steps__head">
+                        <span className="refresh-booking-steps__icon" aria-hidden="true">
+                          {icon === "line" ? (
+                            <LineBrandIcon variant="plain" size={18} />
+                          ) : icon === "video" ? (
+                            <Video size={18} />
+                          ) : (
+                            <FileCheck2 size={18} />
+                          )}
+                        </span>
+                        <span className="refresh-step">STEP {i + 1}</span>
+                      </div>
                       <strong>{heading}</strong>
                       <p>{copy}</p>
                     </li>
@@ -386,7 +415,7 @@ export default function Home() {
                   <ConsultationButton position="home_booking" />
                   <BusinessInquiry />
                 </div>
-                <p className="refresh-section__note">初回相談の内容や60分の流れは<Link href="/consultation">初回AI活用相談のページ</Link>、LINEでの申し込み方は<Link href="/line">LINE案内のページ</Link>をご覧ください。</p>
+                <p className="refresh-section__note">詳しくは<Link href="/consultation">初回相談</Link>・<Link href="/line">LINE案内</Link></p>
               </div>
             </div>
           </section>

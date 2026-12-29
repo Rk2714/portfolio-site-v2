@@ -54,7 +54,7 @@ export const careerTimeline: TimelineItem[] = [
 
 export const siteProfile = {
   name: "金城竜弥",
-  title: "代表／AI導入・業務改善コンサルタント",
+  title: "医療・介護現場の業務改善パートナー / Yazirusi 代表",
   bio: "病院、訪問看護、介護老人保健施設、オンライン診療の現場で、記録、連絡、情報共有、データ活用にまつわるつまずきを見てきました。AIは目的ではなく、現場を少し楽にするための道具。ラジオや地域活動も含めて、人と現場に次の一歩をつくることを大切にしています。",
   location: "沖縄県中城村",
   heroTagline1: "医療・介護の現場に、",
@@ -279,7 +279,7 @@ export const hosts: Record<string, Host> = {
   },
   kinjo: {
     name: "金城竜弥",
-    role: "代表／AI導入・業務改善コンサルタント",
+    role: "医療・介護現場の業務改善パートナー / Yazirusi 代表",
     links: [{ label: "Instagram", url: siteContacts.instagram }],
   },
   kinchan: {

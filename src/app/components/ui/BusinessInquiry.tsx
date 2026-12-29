@@ -88,7 +88,7 @@ export default function BusinessInquiry() {
     >
       <summary className="refresh-inquiry__trigger">
         <Mail size={17} aria-hidden="true" />
-        <span>法人向けフォームで相談する</span>
+        <span>法人フォームで相談</span>
         <ChevronDown className="refresh-inquiry__chevron" size={16} aria-hidden="true" />
       </summary>
       {status === "success" ? (

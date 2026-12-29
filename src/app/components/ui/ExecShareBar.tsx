@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Mail, MessageCircle, Share2 } from "lucide-react";
+import { Check, Copy, Mail, Send } from "lucide-react";
 import { trackEvent } from "../../../lib/analytics";
 import { SHARE_SITE_URL } from "../../../lib/site-config";
+import LineBrandIcon from "./LineBrandIcon";
 
 export interface ExecShareBarProps {
   placement: "home_notebooklm" | "home_pricing" | "yohaku_result";
@@ -13,15 +14,13 @@ export interface ExecShareBarProps {
   compact?: boolean;
 }
 
-const DEFAULT_HEADING = "事務局・現場担当者へ「これ見てみて」と送る";
-const DEFAULT_DESCRIPTION =
-  "大きなシステム入替なし・今の道具のまま試せることを、そのままLINEやメールで共有できます。";
+const DEFAULT_HEADING = "事務局へ「見てみて」と送る";
 
 export default function ExecShareBar({
   placement,
   targetGuidePath = "/guides/notebooklm-backoffice",
   heading = DEFAULT_HEADING,
-  description = DEFAULT_DESCRIPTION,
+  description,
   compact = false,
 }: ExecShareBarProps) {
   const [copied, setCopied] = useState(false);
@@ -78,47 +77,55 @@ export default function ExecShareBar({
       aria-label="事務局・担当者への共有ボタン"
     >
       <div className="exec-share__copy">
-        <p className="exec-share__eyebrow">
-          <Share2 size={14} aria-hidden="true" />
-          社内共有用｜1タップで送れる
-        </p>
-        <h4>{heading}</h4>
-        <p className="exec-share__desc">{description}</p>
+        {!compact && (
+          <p className="exec-share__eyebrow">
+            <Send size={14} aria-hidden="true" />
+            社内共有用
+          </p>
+        )}
+        <h4 className="exec-share__heading">
+          {compact && <Send size={15} aria-hidden="true" />}
+          <span>{heading}</span>
+        </h4>
+        {description && <p className="exec-share__desc">{description}</p>}
       </div>
       <div className="exec-share__actions">
         <a
           href={lineShareUrl}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LINEで事務局へ送る"
           className="exec-share__btn exec-share__btn--line"
           onClick={() => trackShare("exec_share_line")}
         >
-          <MessageCircle size={15} aria-hidden="true" />
-          LINEで送る
+          <LineBrandIcon variant="inverse" size={18} />
+          <span>LINE</span>
         </a>
         <a
           href={mailShareUrl}
+          aria-label="メールで事務局へ送る"
           className="exec-share__btn exec-share__btn--mail"
           onClick={() => trackShare("exec_share_mail")}
         >
-          <Mail size={15} aria-hidden="true" />
-          メールで送る
+          <Mail size={16} aria-hidden="true" />
+          <span>メール</span>
         </a>
         <button
           type="button"
+          aria-label="紹介文とURLをコピー"
           className="exec-share__btn exec-share__btn--copy"
           onClick={handleCopy}
           aria-live="polite"
         >
           {copied ? (
             <>
-              <Check size={15} aria-hidden="true" />
-              コピーしました
+              <Check size={16} aria-hidden="true" />
+              <span>済</span>
             </>
           ) : (
             <>
-              <Copy size={15} aria-hidden="true" />
-              紹介文ごとコピー
+              <Copy size={16} aria-hidden="true" />
+              <span>コピー</span>
             </>
           )}
         </button>

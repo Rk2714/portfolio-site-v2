@@ -6,11 +6,21 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Briefcase,
+  Building2,
   CheckCircle2,
+  Clock3,
   Coins,
+  FlaskConical,
+  Handshake,
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  TrendingUp,
+  User,
+  UserX,
+  Users,
+  UsersRound,
 } from "lucide-react";
 import { trackEvent } from "../../../lib/analytics";
 import {
@@ -20,9 +30,37 @@ import {
 } from "../../../lib/yohaku-check";
 import ExecShareBar from "./ExecShareBar";
 import LineActionLink from "./LineActionLink";
+import LineBrandIcon from "./LineBrandIcon";
 
 interface BackofficeMarginCheckProps {
   placement: "home" | "guides";
+}
+
+function renderOptionIcon(value: string) {
+  switch (value) {
+    case "manual":
+      return <UserX size={20} />;
+    case "transfer":
+      return <Clock3 size={20} />;
+    case "meeting":
+      return <Briefcase size={20} />;
+    case "scale":
+      return <TrendingUp size={20} />;
+    case "small_1_5":
+      return <User size={20} />;
+    case "mid_6_20":
+      return <Users size={20} />;
+    case "large_20plus":
+      return <Building2 size={20} />;
+    case "pilot":
+      return <FlaskConical size={20} />;
+    case "team_buyin":
+      return <UsersRound size={20} />;
+    case "accompany":
+      return <Handshake size={20} />;
+    default:
+      return <Sparkles size={20} />;
+  }
 }
 
 export default function BackofficeMarginCheck({ placement }: BackofficeMarginCheckProps) {
@@ -102,7 +140,7 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
             {isComplete ? "診断結果" : currentQuestion?.stepLabel}
           </span>
           <span className="yohaku-check__time">
-            {isComplete ? "経営・管理の次の一手" : "3タップ・登録不要・約30秒"}
+            {isComplete ? "最初の一手" : "3タップ・約30秒"}
           </span>
         </div>
         <div
@@ -120,7 +158,9 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
       {!isComplete && currentQuestion && (
         <div key={currentQuestion.key} className="yohaku-check__body">
           <h3 className="yohaku-check__question">{currentQuestion.title}</h3>
-          <p className="yohaku-check__helper">{currentQuestion.helper}</p>
+          {currentQuestion.helper && (
+            <p className="yohaku-check__helper">{currentQuestion.helper}</p>
+          )}
 
           <div className="yohaku-check__options" role="group" aria-label={currentQuestion.title}>
             {currentQuestion.options.map((opt) => {
@@ -133,6 +173,9 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
                   aria-pressed={selected}
                   onClick={() => handleSelect(currentQuestion.key, opt.value)}
                 >
+                  <span className="yohaku-check__option-icon" aria-hidden="true">
+                    {renderOptionIcon(opt.value)}
+                  </span>
                   <span className="yohaku-check__option-main">
                     <strong>{opt.label}</strong>
                     <small>{opt.hint}</small>
@@ -166,7 +209,7 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
             <div className="yohaku-check__result-head">
               <span className="yohaku-check__result-eyebrow">
                 <CheckCircle2 size={15} aria-hidden="true" />
-                最初に着手すべき1テーマ
+                最初の一手
               </span>
               <h3>{result.firstTaskTitle}</h3>
             </div>
@@ -178,14 +221,14 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
                 <div>
                   <dt>
                     <Coins size={14} aria-hidden="true" />
-                    おすすめの進め方と費用感
+                    目安
                   </dt>
                   <dd>{result.costAndPace}</dd>
                 </div>
                 <div>
                   <dt>
                     <ShieldCheck size={14} aria-hidden="true" />
-                    経営リスクの対策（安全ライン）
+                    安全ライン
                   </dt>
                   <dd>{result.riskGuardrail}</dd>
                 </div>
@@ -202,14 +245,17 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
                     cta_target: `line_yohaku_${result.recommendedGuide.id}`,
                   }}
                 >
-                  この結果で相談する（LINE）
+                  <LineBrandIcon variant="badge" size={16} />
+                  <span>
+                    この結果で相談<span className="sr-only">（LINE）</span>
+                  </span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </LineActionLink>
                 <Link
                   className="refresh-button refresh-button--secondary"
                   href={result.recommendedGuide.path}
                 >
-                  事務局へ渡すガイドを見る
+                  ガイドを見る
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
@@ -218,28 +264,19 @@ export default function BackofficeMarginCheck({ placement }: BackofficeMarginChe
                 compact
                 placement="yohaku_result"
                 targetGuidePath={result.recommendedGuide.path}
-                heading="事務局・担当者へ「これ見てみて」と送る"
-                description="選んだテーマに合うガイドを、そのままLINEやメールで共有できます。"
+                heading="事務局へ「見てみて」と送る"
               />
-
-              <div className="yohaku-check__sublinks">
-                <p>
-                  <span>進め方の詳細：</span>
-                  <Link href={result.recommendedStep.href}>{result.recommendedStep.label}</Link>
-                  <span className="yohaku-check__step-note">{result.recommendedStep.detail}</span>
-                </p>
-                <Link href={result.secondaryGuide.path} className="yohaku-check__secondary-guide">
-                  あわせて読む：{result.secondaryGuide.title} →
-                </Link>
-              </div>
             </div>
           </div>
 
-          <div className="yohaku-check__nav">
+          <div className="yohaku-check__nav yohaku-check__nav--split">
             <button type="button" className="yohaku-check__text-btn" onClick={handleReset}>
               <RotateCcw size={15} aria-hidden="true" />
               もう一度試す
             </button>
+            <Link href={result.recommendedStep.href} className="yohaku-check__detail-link">
+              進め方の詳細を見る →
+            </Link>
           </div>
         </div>
       )}

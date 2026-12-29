@@ -86,7 +86,7 @@ export default function ToolList() {
       <div className="refresh-shell" data-reveal>
         <div className="refresh-tools-compact__head">
           <h2 className="refresh-heading refresh-heading--small" id="tools-title">対応ツール</h2>
-          <p className="refresh-tools-compact__lead">今ある道具で手間を減らせる所から進めます。</p>
+          <p className="refresh-tools-compact__lead">今ある道具から始めます。</p>
         </div>
         <ul className="refresh-tools-compact__featured">
           {featuredTools.map((tool, index) => (
@@ -98,7 +98,7 @@ export default function ToolList() {
           ))}
         </ul>
         <details className="refresh-disclosure refresh-tools-compact__more">
-          <summary>対応ツールをすべて見る（全20種類）</summary>
+          <summary>全20ツールを見る</summary>
           <div className="refresh-disclosure__body">
             <div className="refresh-tools-list">
               <div>

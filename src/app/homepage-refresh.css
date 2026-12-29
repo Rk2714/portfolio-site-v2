@@ -1804,7 +1804,7 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
   color: #202c31;
 }
 
-.nlm-diagram__item span {
+.nlm-diagram__item > div > span {
   display: block;
   margin-top: 2px;
   font-size: 0.78rem;
@@ -2352,25 +2352,15 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid #b8cbbd;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   color: #174f34;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 800;
   line-height: 1.35;
 }
 
-.refresh-hero-pills li::before {
-  content: "✓";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  background: #174f34;
-  color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 800;
+.refresh-hero-pills li svg {
+  color: #174f34;
   flex: 0 0 auto;
 }
 
@@ -2471,7 +2461,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .exec-share__btn--line,
 .refresh-site a.exec-share__btn--line,
 .guides-page a.exec-share__btn--line {
-  background: #174f34;
+  background: #06c755;
+  border-color: #06c755;
   color: #ffffff !important;
   text-decoration: none !important;
 }
@@ -2479,7 +2470,8 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
 .exec-share__btn--line:hover,
 .refresh-site a.exec-share__btn--line:hover,
 .guides-page a.exec-share__btn--line:hover {
-  background: #103b27;
+  background: #05b34c;
+  border-color: #05b34c;
   color: #ffffff !important;
 }
 
@@ -2522,3 +2514,395 @@ p.refresh-stat__badge { display: inline-block; margin-top: 10px; padding: 4px 12
     width: 100%;
   }
 }
+
+/* --- 文字量ダイエット（airy Keynote版） --- */
+.nlm-diagram__item--compact {
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.nlm-diagram__item--compact strong {
+  font-size: 0.94rem;
+}
+
+.refresh-notebooklm__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+
+.refresh-notebooklm__guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #174f34;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.refresh-notebooklm__safety {
+  font-size: 0.78rem;
+  color: #52616a;
+}
+
+.exec-share--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: 14px;
+}
+
+.exec-share__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #202c31;
+  line-height: 1.4;
+}
+
+.exec-share--compact .exec-share__heading svg {
+  color: #174f34;
+  flex: 0 0 auto;
+}
+
+.exec-share--compact .exec-share__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.exec-share--compact .exec-share__btn {
+  min-height: 40px;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+}
+
+.yohaku-check__option {
+  min-height: 64px;
+  padding: 13px 16px;
+}
+
+.yohaku-check__nav--split {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.yohaku-check__detail-link {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #174f34;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .exec-share--compact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .exec-share--compact .exec-share__actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    flex-direction: row;
+  }
+  .exec-share--compact .exec-share__btn {
+    padding: 8px 6px;
+    width: 100%;
+  }
+}
+
+/* --- ピクトグラム・公式LINEアイコン・視覚ファースト強化 --- */
+.line-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #ffffff;
+  flex: 0 0 auto;
+}
+
+.line-brand-plain,
+.line-brand-inverse {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.refresh-metric__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.refresh-metric__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #174f34;
+  border: 1px solid #c5d6c9;
+  flex: 0 0 auto;
+}
+
+.refresh-switcher__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.refresh-switcher__tab svg {
+  flex: 0 0 auto;
+}
+
+.refresh-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #c5d6c9;
+  background: #f7f6f1;
+  color: #202c31;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.refresh-tool-plus {
+  color: #174f34;
+  font-weight: 800;
+  padding-inline: 2px;
+}
+
+.nlm-diagram__item-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.refresh-notebooklm__safety {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.yohaku-check__option {
+  justify-content: flex-start;
+}
+
+.yohaku-check__option-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.yohaku-check__option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #e3efe6;
+  color: #174f34;
+  flex: 0 0 auto;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.yohaku-check__option:hover .yohaku-check__option-icon,
+.yohaku-check__option.is-selected .yohaku-check__option-icon {
+  background: #174f34;
+  color: #ffffff;
+}
+
+.refresh-dev-time p.refresh-dev-time__eyebrow,
+.refresh-dev-time p.refresh-dev-time__loop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.refresh-price__chips {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.refresh-price__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2f7f3;
+  border: 1px solid #cde0d2;
+  color: #174f34;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.refresh-price__chips--dark li {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.refresh-price__tiers {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.refresh-price__tiers li {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-align: center;
+}
+
+.refresh-price__tiers li span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #d4e4da;
+  line-height: 1.3;
+}
+
+.refresh-price__tiers li strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.refresh-price p.refresh-price__tier-note {
+  font-size: 0.72rem;
+  color: #d4e4da;
+  margin-top: 4px !important;
+  text-align: right;
+}
+
+.refresh-price__cta .refresh-button {
+  font-size: 0.88rem;
+  padding-inline: 14px;
+}
+
+.refresh-case-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.refresh-case-list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #c5d6c9;
+  color: #174f34;
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.refresh-case-list__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.refresh-profile__chips {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.refresh-profile__chips > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f2f7f3;
+  border: 1px solid #cde0d2;
+  color: #174f34;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.refresh-site a.refresh-profile__chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #174f34;
+  text-decoration: none !important;
+  font-weight: 800;
+}
+
+.refresh-site a.refresh-profile__chip-link:hover {
+  text-decoration: underline !important;
+}
+
+.refresh-booking-steps__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.refresh-booking-steps__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #c5d6c9;
+  color: #174f34;
+  flex: 0 0 auto;
+}
+
+.refresh-booking-steps__head .refresh-step {
+  margin-bottom: 0;
+}
+
+.refresh-profile-compact .refresh-profile__title {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.45;
+}
+
+
