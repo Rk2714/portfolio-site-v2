@@ -6,10 +6,12 @@ import {
   ArrowDown,
   ArrowUpRight,
   Award,
+  Briefcase,
   CalendarRange,
   CheckCircle2,
   FileCheck2,
   FileText,
+  GraduationCap,
   HandHeart,
   HardHat,
   HeartPulse,
@@ -20,6 +22,8 @@ import {
   Receipt,
   Repeat,
   ServerOff,
+  SlidersHorizontal,
+  Sparkles,
   Stethoscope,
   Store,
   Ticket,
@@ -188,8 +192,9 @@ export default function Home() {
               <div className="refresh-home-hero__copy">
                 <h1 id="home-title"><span data-hero-line><span className="refresh-hero__phrase">現場は頑張って</span><span className="refresh-hero__phrase">いるのに、</span></span><span data-hero-line><span className="refresh-hero__phrase">事務が</span><span className="refresh-hero__phrase">追いつかない。</span></span></h1>
                 <p className="refresh-home-hero__intro" data-hero-item>人を増やさず、裏方を軽くする。</p>
-                <ul className="refresh-hero-pills" aria-label="導入しやすい3つの特徴" data-hero-item>
+                <ul className="refresh-hero-pills" aria-label="導入しやすい4つの特徴" data-hero-item>
                   <li><ServerOff size={14} aria-hidden="true" />高額システム不要</li>
+                  <li><GraduationCap size={14} aria-hidden="true" />経営者のAI習得も可</li>
                   <li><Layers size={14} aria-hidden="true" />1業務から</li>
                   <li><CalendarRange size={14} aria-hidden="true" />伴走1か月〜</li>
                 </ul>
@@ -278,6 +283,7 @@ export default function Home() {
                     <li><FileCheck2 size={14} aria-hidden="true" />方針メモ付</li>
                     <li><Video size={14} aria-hidden="true" />訪問・オンライン</li>
                     <li><CheckCircle2 size={14} aria-hidden="true" />相談のみ終了可</li>
+                    <li><GraduationCap size={14} aria-hidden="true" />経営者ご本人の実践可</li>
                   </ul>
                   <div className="refresh-price__cta">
                     <ConsultationButton position="home_pricing" />
@@ -288,13 +294,14 @@ export default function Home() {
                     <li><CalendarRange size={14} aria-hidden="true" />1か月〜</li>
                     <li><Receipt size={14} aria-hidden="true" />請求書払い可</li>
                     <li><Video size={14} aria-hidden="true" />訪問・オンライン</li>
+                    <li><GraduationCap size={14} aria-hidden="true" />経営者＋現場の育成</li>
                   </ul>
                   <ul className="refresh-price__tiers" aria-label="頻度別の料金目安（税抜）">
                     <li><span>週1回</span><strong>月10万</strong></li>
                     <li><span>隔週</span><strong>月5万</strong></li>
                     <li><span>月1回</span><strong>月2.5万</strong></li>
                   </ul>
-                  <p className="refresh-price__tier-note">※税抜</p>
+                  <p className="refresh-price__tier-note">※税抜・頻度や範囲は柔軟に調整可</p>
                   <div className="refresh-price__cta">
                     <LineActionLink className="refresh-button refresh-button--secondary" prefillMessage={LINE_PREFILL_MESSAGES.businessAccompaniment} eventName="contact_cta_click" eventParams={{ page_type: "home", position: "pricing_business", cta_target: "line_business_accompaniment" }}>
                       <LineBrandIcon variant="plain" size={18} />
@@ -303,6 +310,32 @@ export default function Home() {
                     </LineActionLink>
                   </div>
                 </PriceCard>
+              </div>
+              <p className="refresh-flex-note">
+                <SlidersHorizontal size={16} aria-hidden="true" />
+                <span>
+                  <strong>ご予算・規模・進め方は柔軟に対応します。</strong>
+                  記載の料金は目安です。回数や範囲はご状況に合わせて調整できます。
+                </span>
+              </p>
+              <div className="refresh-exec-skill" aria-label="経営者・管理者ご本人向けのAIスキル習得支援">
+                <div className="refresh-exec-skill__body">
+                  <div className="refresh-exec-skill__head">
+                    <span className="refresh-exec-skill__badge">
+                      <GraduationCap size={15} aria-hidden="true" />
+                      経営者・管理者ご本人向け
+                    </span>
+                    <strong>経営者自身のAIスキル習得も、1対1で伴走します。</strong>
+                  </div>
+                  <ul className="refresh-exec-skill__chips">
+                    <li><Briefcase size={14} aria-hidden="true" />判断・方針整理の壁打ち</li>
+                    <li><Presentation size={14} aria-hidden="true" />資料・議事録・メールの時短</li>
+                    <li><Sparkles size={14} aria-hidden="true" />自分で使える型を習得</li>
+                  </ul>
+                </div>
+                <Link className="refresh-exec-skill__link" href="/pricing">
+                  個別・研修の料金を見る →
+                </Link>
               </div>
               <details className="refresh-disclosure refresh-memo-disclosure">
                 <summary>「方針メモ」の見本を見る</summary>
